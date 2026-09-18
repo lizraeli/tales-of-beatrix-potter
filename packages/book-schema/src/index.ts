@@ -1,4 +1,46 @@
-/**
- * Public book contracts and authoring helpers will be implemented in step 2.
- */
-export const BOOK_SCHEMA_VERSION = 1;
+export {
+  defineBook,
+  compileBook,
+  narrationTextFromBlocks,
+  normalizeBlock,
+  normalizeInlineContent,
+  normalizePage,
+  textFromBlock,
+} from './content.js';
+export {
+  assertValidBookManifest,
+  assertValidBookDefinition,
+  BookValidationError,
+  validateBookManifest,
+  validateBookDefinition,
+} from './validation.js';
+export {
+  BOOK_SCHEMA_VERSION,
+  type AlignmentStatus,
+  type AudioTrack,
+  type BlockKind,
+  type BookDefinition,
+  type BookManifest,
+  type BookSchemaVersion,
+  type CssColor,
+  type CssFontSize,
+  type Identifier,
+  type ImageMedia,
+  type InlineContent,
+  type InlineMark,
+  type LineBreak,
+  type NormalizedInlineContent,
+  type NormalizedPage,
+  type NormalizedTextBlock,
+  type OpeningScreen,
+  type PageAudio,
+  type PageDefinition,
+  type PageLayout,
+  type PageMedia,
+  type TextAlign,
+  type TextBlock,
+  type TextRun,
+  type VerticalAlign,
+  type VideoMedia,
+  type WordTiming,
+} from './types.js';

@@ -7,14 +7,25 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./compiler": {
+      "types": "./dist/compiler.d.ts",
+      "import": "./dist/compiler.js"
     }
+  },
+  "bin": {
+    "story-book": "./dist/cli.js"
   },
   "files": [
     "dist"
   ],
   "scripts": {
     "build": "tsc -b",
+    "compile-book": "node --import tsx src/cli.ts compile",
     "test": "vitest run",
     "typecheck": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "tsx": "^4.20.6"
   }
 }

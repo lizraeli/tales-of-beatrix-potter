@@ -9,12 +9,15 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
+    "book:compile": "node --import tsx packages/book-schema/src/cli.ts compile",
     "dev": "npm run dev --workspace @story-engine/peter-rabbit",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
+    "@types/node": "^24.10.1",
     "jsdom": "^29.1.1",
+    "tsx": "^4.20.6",
     "typescript": "~6.0.3",
     "vite": "^8.0.14",
     "vitest": "^4.1.7"

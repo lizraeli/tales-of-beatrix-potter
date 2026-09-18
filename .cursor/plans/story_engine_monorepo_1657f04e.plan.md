@@ -7,7 +7,7 @@ todos:
     status: completed
   - id: define-book-contract
     content: Implement structured book/page/audio types, canonical narration normalization, validation, and source-manifest compilation.
-    status: pending
+    status: completed
   - id: build-audio-aligner
     content: Extract and test the database-free CTC alignment CLI that emits prepared static manifests.
     status: pending
