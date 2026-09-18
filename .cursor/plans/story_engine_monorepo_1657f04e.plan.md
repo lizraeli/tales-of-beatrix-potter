@@ -13,7 +13,7 @@ todos:
     status: completed
   - id: build-browser-engine
     content: Implement complete-page rendering, navigation, audio playback, timed highlighting, theming, and accessibility.
-    status: pending
+    status: completed
   - id: adapt-demo-verify
     content: Convert Peter Rabbit, wire its whole-story recording contract, document the workflow, and run end-to-end verification.
     status: pending

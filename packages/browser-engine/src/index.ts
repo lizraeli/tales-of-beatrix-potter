@@ -1,6 +1,23 @@
 export { BOOK_SCHEMA_VERSION } from '@story-engine/book-schema';
+export {
+  AudioPlayer,
+  type AudioPlayerOptions,
+  type AudioPlayerState,
+  type AudioSegment,
+} from './audio-player.js';
+export {
+  createStoryEngine,
+  type StoryEngine,
+  type StoryEngineOptions,
+  type StoryEngineState,
+} from './controller.js';
+export { findActiveWordIndex } from './timings.js';
+export {
+  buildSizeMap,
+  DEFAULT_SIZE_MAP,
+  deriveTextColor,
+  resolveColor,
+  resolveSize,
+} from './theme.js';
 
-/**
- * The framework-free reader API will be implemented in step 4.
- */
 export const BROWSER_ENGINE_VERSION = '0.0.0';

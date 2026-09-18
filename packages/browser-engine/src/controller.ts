@@ -1,0 +1,259 @@
+import {
+  assertValidBookManifest,
+  type BookManifest,
+  type NormalizedPage,
+} from '@story-engine/book-schema';
+
+import { AudioPlayer } from './audio-player.js';
+import { prefetchNextPageMedia } from './prefetch-media.js';
+import { createRenderer, type StoryRenderer } from './renderer.js';
+import type { PageDirection } from './view-transition.js';
+
+export type StoryEngineOptions = {
+  container: HTMLElement;
+  book: unknown;
+  audioPlayer?: AudioPlayer;
+};
+
+export type StoryEngineState = {
+  started: boolean;
+  pageIndex: number | null;
+  pageId: string | null;
+};
+
+export type StoryEngine = {
+  start: () => void;
+  next: () => void;
+  previous: () => void;
+  goTo: (pageId: string) => void;
+  home: () => void;
+  restart: () => void;
+  getState: () => StoryEngineState;
+  destroy: () => void;
+};
+
+function isInteractiveTarget(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest(
+      'button, a, input, textarea, select, [contenteditable="true"]',
+    ) !== null
+  );
+}
+
+export function createStoryEngine({
+  container,
+  book: input,
+  audioPlayer = new AudioPlayer(),
+}: StoryEngineOptions): StoryEngine {
+  assertValidBookManifest(input);
+  const book: BookManifest = input;
+  const tracksById = new Map(
+    (book.audioTracks ?? []).map((track) => [track.id, track]),
+  );
+
+  let started = false;
+  let currentPageIndex: number | null = null;
+  let hasStartedController = false;
+  let renderer: StoryRenderer;
+
+  function pageIndexFromHash(): number | null {
+    const rawId = window.location.hash.slice(1);
+    if (!rawId) {
+      return null;
+    }
+    let pageId: string;
+    try {
+      pageId = decodeURIComponent(rawId);
+    } catch {
+      return null;
+    }
+    const index = book.pages.findIndex((page) => page.id === pageId);
+    return index < 0 ? null : index;
+  }
+
+  function replaceHash(pageId: string | null): void {
+    const url = pageId
+      ? `#${encodeURIComponent(pageId)}`
+      : `${window.location.pathname}${window.location.search}`;
+    history.replaceState(null, '', url);
+  }
+
+  function audioSegmentForPage(page: NormalizedPage) {
+    if (!page.audio) {
+      return null;
+    }
+    const track = tracksById.get(page.audio.trackId);
+    if (!track) {
+      return null;
+    }
+    return {
+      src: track.src,
+      startMs: page.audio.startMs,
+      endMs: page.audio.endMs,
+    };
+  }
+
+  function renderPageAt(
+    pageIndex: number,
+    requestedDirection?: PageDirection,
+    updateHash = true,
+  ): void {
+    if (!started || pageIndex < 0 || pageIndex >= book.pages.length) {
+      return;
+    }
+
+    const previousIndex = currentPageIndex;
+    const direction =
+      requestedDirection ??
+      (previousIndex === null
+        ? 'none'
+        : pageIndex > previousIndex
+          ? 'forward'
+          : pageIndex < previousIndex
+            ? 'backward'
+            : 'none');
+    const page = book.pages[pageIndex]!;
+
+    audioPlayer.pause();
+    renderer.renderPage(page, pageIndex, direction);
+    currentPageIndex = pageIndex;
+    audioPlayer.setSegment(audioSegmentForPage(page));
+    prefetchNextPageMedia(book, pageIndex);
+
+    if (updateHash) {
+      replaceHash(page.id);
+    }
+  }
+
+  function begin(): void {
+    if (started) {
+      return;
+    }
+    started = true;
+    renderPageAt(0, 'none');
+  }
+
+  function next(): void {
+    if (currentPageIndex === null) {
+      return;
+    }
+    renderPageAt(currentPageIndex + 1, 'forward');
+  }
+
+  function previous(): void {
+    if (currentPageIndex === null) {
+      return;
+    }
+    renderPageAt(currentPageIndex - 1, 'backward');
+  }
+
+  function home(): void {
+    audioPlayer.setSegment(null);
+    currentPageIndex = null;
+    replaceHash(null);
+
+    if (book.opening) {
+      started = false;
+      renderer.renderOpening(book.opening);
+    } else {
+      started = true;
+      renderPageAt(0, 'none');
+    }
+  }
+
+  function restart(): void {
+    started = true;
+    renderPageAt(0, 'backward');
+  }
+
+  function goTo(pageId: string): void {
+    const pageIndex = book.pages.findIndex((page) => page.id === pageId);
+    if (pageIndex < 0) {
+      throw new RangeError(`Unknown page ID: ${pageId}`);
+    }
+    started = true;
+    renderPageAt(pageIndex);
+  }
+
+  renderer = createRenderer(container, book, {
+    onStart: begin,
+    onPrevious: previous,
+    onNext: next,
+    onHome: home,
+    onRestart: restart,
+    onToggleAudio: () => audioPlayer.toggle(),
+  });
+
+  const unsubscribeAudio = audioPlayer.subscribe((state) => {
+    renderer.setAudioState(state);
+    renderer.updateNarration(state.currentTimeMs);
+  });
+
+  function handleKeyDown(event: KeyboardEvent): void {
+    if (!started || isInteractiveTarget(event.target)) {
+      return;
+    }
+    if (event.key === 'ArrowRight' || event.key === ' ') {
+      event.preventDefault();
+      next();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      previous();
+    }
+  }
+
+  function handleHashChange(): void {
+    const pageIndex = pageIndexFromHash();
+    if (pageIndex === null || pageIndex === currentPageIndex) {
+      return;
+    }
+    started = true;
+    renderPageAt(pageIndex, undefined, false);
+  }
+
+  function start(): void {
+    if (hasStartedController) {
+      return;
+    }
+    hasStartedController = true;
+    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('hashchange', handleHashChange);
+
+    const deepLinkedPage = pageIndexFromHash();
+    if (deepLinkedPage !== null) {
+      started = true;
+      renderPageAt(deepLinkedPage, 'none', false);
+    } else if (book.opening) {
+      renderer.renderOpening(book.opening);
+    } else {
+      started = true;
+      renderPageAt(0, 'none');
+    }
+  }
+
+  return {
+    start,
+    next,
+    previous,
+    goTo,
+    home,
+    restart,
+    getState() {
+      return {
+        started,
+        pageIndex: currentPageIndex,
+        pageId:
+          currentPageIndex === null ? null : book.pages[currentPageIndex]!.id,
+      };
+    },
+    destroy() {
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('hashchange', handleHashChange);
+      unsubscribeAudio();
+      audioPlayer.destroy();
+      renderer.destroy();
+      hasStartedController = false;
+    },
+  };
+}

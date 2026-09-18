@@ -1,0 +1,288 @@
+import type {
+  BookManifest,
+  NormalizedPage,
+  OpeningScreen,
+  PageMedia,
+} from '@story-engine/book-schema';
+
+import type { AudioPlayerState } from './audio-player.js';
+import {
+  renderNarratedBlocks,
+  type RenderedNarration,
+} from './narrated-text.js';
+import { createTextFitter } from './text-fit.js';
+import {
+  buildSizeMap,
+  deriveTextColor,
+  resolveColor,
+} from './theme.js';
+import {
+  withPageTransition,
+  type PageDirection,
+} from './view-transition.js';
+
+export type RendererCallbacks = {
+  onStart: () => void;
+  onPrevious: () => void;
+  onNext: () => void;
+  onHome: () => void;
+  onRestart: () => void;
+  onToggleAudio: () => void;
+};
+
+export type StoryRenderer = {
+  renderOpening: (opening: OpeningScreen) => void;
+  renderPage: (
+    page: NormalizedPage,
+    pageIndex: number,
+    direction: PageDirection,
+  ) => void;
+  setAudioState: (state: Readonly<AudioPlayerState>) => void;
+  updateNarration: (currentTimeMs: number) => void;
+  destroy: () => void;
+};
+
+function createButton(className: string, label: string): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.setAttribute('aria-label', label);
+  return button;
+}
+
+function renderMedia(container: HTMLElement, mediaItems: readonly PageMedia[]): void {
+  container.replaceChildren();
+  for (const media of mediaItems) {
+    if (media.type === 'video') {
+      const element = document.createElement('video');
+      element.className = `story-media story-media--${media.role}`;
+      element.src = media.src;
+      element.autoplay = media.autoplay ?? false;
+      element.loop = media.loop ?? false;
+      element.muted = media.muted ?? false;
+      element.playsInline = true;
+      element.setAttribute('aria-label', media.label);
+      container.appendChild(element);
+    } else {
+      const element = document.createElement('img');
+      element.className = `story-media story-media--${media.role}`;
+      element.src = media.src;
+      element.alt = media.alt;
+      container.appendChild(element);
+    }
+  }
+}
+
+export function createRenderer(
+  container: HTMLElement,
+  book: BookManifest,
+  callbacks: RendererCallbacks,
+): StoryRenderer {
+  container.classList.add('story-engine');
+  container.dataset.book = book.id;
+
+  const background = document.createElement('div');
+  background.className = 'story-background';
+  background.setAttribute('aria-hidden', 'true');
+
+  const media = document.createElement('div');
+  media.className = 'story-media-layer';
+
+  const main = document.createElement('main');
+  main.className = 'story-main';
+  main.tabIndex = -1;
+
+  const text = document.createElement('article');
+  text.className = 'story-text';
+  main.appendChild(text);
+
+  const previous = createButton('story-nav story-nav--previous', 'Previous page');
+  previous.innerHTML = '<span aria-hidden="true">‹</span>';
+  previous.addEventListener('click', callbacks.onPrevious);
+
+  const next = createButton('story-nav story-nav--next', 'Next page');
+  next.innerHTML = '<span aria-hidden="true">›</span>';
+  next.addEventListener('click', callbacks.onNext);
+
+  const footer = document.createElement('footer');
+  footer.className = 'story-toolbar';
+
+  const home = createButton('story-title', `Return to ${book.title} cover`);
+  home.textContent = book.title;
+  home.addEventListener('click', callbacks.onHome);
+
+  const actions = document.createElement('div');
+  actions.className = 'story-toolbar__actions';
+
+  const audio = createButton('story-audio', 'Play narration');
+  audio.textContent = '▶';
+  audio.addEventListener('click', callbacks.onToggleAudio);
+
+  const restart = createButton('story-restart', 'Read again');
+  restart.textContent = 'Read again';
+  restart.addEventListener('click', callbacks.onRestart);
+
+  const indicator = document.createElement('span');
+  indicator.className = 'story-page-indicator';
+
+  const audioStatus = document.createElement('span');
+  audioStatus.className = 'story-visually-hidden';
+  audioStatus.setAttribute('role', 'status');
+  audioStatus.setAttribute('aria-live', 'polite');
+
+  actions.append(audio, restart, indicator);
+  footer.append(home, actions);
+
+  const pageAnnouncement = document.createElement('div');
+  pageAnnouncement.className = 'story-visually-hidden';
+  pageAnnouncement.setAttribute('aria-live', 'polite');
+  pageAnnouncement.setAttribute('aria-atomic', 'true');
+
+  container.replaceChildren(
+    background,
+    media,
+    main,
+    previous,
+    next,
+    footer,
+    pageAnnouncement,
+    audioStatus,
+  );
+
+  const sizeMap = buildSizeMap(book.sizeMap);
+  const textFitter = createTextFitter(text, main);
+  let renderedNarration: RenderedNarration | null = null;
+  let activePageClasses: string[] = [];
+
+  function setPageClasses(className?: string): void {
+    for (const activeClass of activePageClasses) {
+      container.classList.remove(activeClass);
+    }
+    activePageClasses = className?.split(/\s+/).filter(Boolean) ?? [];
+    for (const activeClass of activePageClasses) {
+      container.classList.add(activeClass);
+    }
+  }
+
+  function setColors(backgroundColor?: string, textColor?: string): void {
+    const resolvedBackground = resolveColor(
+      backgroundColor ?? '#fffaf0',
+      book.palette,
+    );
+    background.style.backgroundColor = resolvedBackground;
+    container.style.color = textColor
+      ? resolveColor(textColor, book.palette)
+      : deriveTextColor(resolvedBackground);
+  }
+
+  function showReadingControls(visible: boolean): void {
+    previous.hidden = !visible;
+    next.hidden = !visible;
+    footer.hidden = !visible;
+  }
+
+  function renderOpening(opening: OpeningScreen): void {
+    renderedNarration?.clear();
+    renderedNarration = null;
+    setPageClasses();
+    setColors(opening.background, opening.color);
+    renderMedia(media, opening.media ? [opening.media] : []);
+    text.replaceChildren();
+    text.className = 'story-text story-opening';
+    delete container.dataset.page;
+    container.dataset.opening = 'true';
+    showReadingControls(false);
+
+    const heading = document.createElement('h1');
+    heading.className = 'story-opening__title';
+    heading.textContent = opening.title ?? book.title;
+    text.appendChild(heading);
+
+    if (opening.subtitle) {
+      const subtitle = document.createElement('p');
+      subtitle.className = 'story-opening__subtitle';
+      subtitle.textContent = opening.subtitle;
+      text.appendChild(subtitle);
+    }
+
+    const start = createButton('story-start', opening.startLabel ?? 'Begin');
+    start.textContent = opening.startLabel ?? 'Begin';
+    start.addEventListener('click', callbacks.onStart, { once: true });
+    text.appendChild(start);
+    main.scrollTop = 0;
+  }
+
+  function renderPage(
+    page: NormalizedPage,
+    pageIndex: number,
+    direction: PageDirection,
+  ): void {
+    const update = () => {
+      delete container.dataset.opening;
+      container.dataset.page = page.id;
+      container.dataset.layout = page.layout ?? 'full';
+      container.dataset.textAlign = page.textAlign ?? 'left';
+      container.dataset.verticalAlign = page.verticalAlign ?? 'center';
+      text.className = 'story-text';
+      setPageClasses(page.className);
+      setColors(page.background, page.color);
+      renderMedia(media, page.media ?? []);
+      showReadingControls(true);
+
+      renderedNarration?.clear();
+      renderedNarration = renderNarratedBlocks({
+        container: text,
+        blocks: page.blocks,
+        timings: page.audio?.wordTimings ?? [],
+        sizeMap,
+        scrollContainer: main,
+      });
+
+      main.scrollTop = 0;
+      previous.disabled = pageIndex === 0;
+      next.disabled = pageIndex === book.pages.length - 1;
+      audio.hidden = page.audio === undefined;
+      restart.hidden =
+        pageIndex !== book.pages.length - 1 || book.allowRestart === false;
+      indicator.textContent = `${pageIndex + 1} / ${book.pages.length}`;
+      pageAnnouncement.textContent = `Page ${pageIndex + 1} of ${book.pages.length}`;
+      textFitter.fit();
+    };
+
+    withPageTransition(update, direction);
+  }
+
+  function setAudioState(state: Readonly<AudioPlayerState>): void {
+    audio.textContent = state.isPlaying ? '❚❚' : '▶';
+    audio.setAttribute(
+      'aria-label',
+      state.isPlaying ? 'Pause narration' : 'Play narration',
+    );
+    audio.title = state.isPlaying ? 'Pause narration' : 'Play narration';
+    audio.dataset.buffering = String(state.isBuffering);
+    audio.setAttribute('aria-pressed', String(state.isPlaying));
+    audioStatus.textContent = state.error ?? (state.isBuffering ? 'Buffering narration' : '');
+  }
+
+  return {
+    renderOpening,
+    renderPage,
+    setAudioState,
+    updateNarration(currentTimeMs) {
+      renderedNarration?.update(currentTimeMs);
+    },
+    destroy() {
+      renderedNarration?.clear();
+      textFitter.destroy();
+      container.replaceChildren();
+      container.classList.remove('story-engine', ...activePageClasses);
+      delete container.dataset.book;
+      delete container.dataset.page;
+      delete container.dataset.opening;
+      delete container.dataset.layout;
+      delete container.dataset.textAlign;
+      delete container.dataset.verticalAlign;
+      container.style.removeProperty('color');
+    },
+  };
+}

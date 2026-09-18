@@ -1,0 +1,131 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { AudioPlayer } from '../src/audio-player';
+import { createStoryEngine, type StoryEngine } from '../src/controller';
+import { makeBook } from './fixtures';
+
+const engines: StoryEngine[] = [];
+
+afterEach(() => {
+  for (const engine of engines.splice(0)) {
+    engine.destroy();
+  }
+  document.body.replaceChildren();
+  history.replaceState(null, '', '/');
+});
+
+function createContainer(): HTMLElement {
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  return container;
+}
+
+describe('story controller', () => {
+  it('gates navigation behind the opening then uses edge buttons', () => {
+    const container = createContainer();
+    const engine = createStoryEngine({
+      container,
+      book: makeBook({ opening: true }),
+    });
+    engines.push(engine);
+    engine.start();
+
+    expect(engine.getState()).toEqual({
+      started: false,
+      pageIndex: null,
+      pageId: null,
+    });
+    expect(container.querySelector('.story-opening__title')?.textContent).toBe(
+      'Test Book',
+    );
+    expect(container.querySelector<HTMLButtonElement>('.story-nav--next')?.hidden).toBe(
+      true,
+    );
+
+    container.querySelector<HTMLButtonElement>('.story-start')?.click();
+    expect(engine.getState().pageId).toBe('page-1');
+    expect(location.hash).toBe('#page-1');
+
+    container.querySelector<HTMLButtonElement>('.story-nav--next')?.click();
+    expect(engine.getState().pageId).toBe('page-2');
+    expect(container.querySelector('img')?.alt).toBe('The second page');
+
+    container.querySelector<HTMLButtonElement>('.story-nav--previous')?.click();
+    expect(engine.getState().pageId).toBe('page-1');
+  });
+
+  it('supports stable deep links and keyboard navigation', () => {
+    history.replaceState(null, '', '#page-2');
+    const container = createContainer();
+    const engine = createStoryEngine({ container, book: makeBook() });
+    engines.push(engine);
+    engine.start();
+
+    expect(engine.getState().pageId).toBe('page-2');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+    expect(engine.getState().pageId).toBe('page-1');
+
+    const title = container.querySelector<HTMLButtonElement>('.story-title')!;
+    title.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+    );
+    expect(engine.getState().pageId).toBe('page-1');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    expect(engine.getState().pageId).toBe('page-2');
+  });
+
+  it('exposes accessible controls and page announcements', () => {
+    const container = createContainer();
+    const engine = createStoryEngine({ container, book: makeBook() });
+    engines.push(engine);
+    engine.start();
+
+    expect(
+      container.querySelector('button[aria-label="Previous page"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('button[aria-label="Next page"]'),
+    ).not.toBeNull();
+    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe(
+      'Page 1 of 2',
+    );
+  });
+
+  it('plays page audio and pauses it during navigation', async () => {
+    class FakeAudio extends EventTarget {
+      currentTime = 0;
+      preload = '';
+      readonly play = vi.fn(async () => undefined);
+      readonly pause = vi.fn();
+      readonly load = vi.fn();
+      readonly removeAttribute = vi.fn();
+    }
+    const audio = new FakeAudio();
+    const player = new AudioPlayer({
+      createAudio: () => audio as unknown as HTMLAudioElement,
+      requestFrame: () => 1,
+      cancelFrame: () => undefined,
+    });
+    const container = createContainer();
+    const engine = createStoryEngine({
+      container,
+      book: makeBook({ audio: true }),
+      audioPlayer: player,
+    });
+    engines.push(engine);
+    engine.start();
+
+    const play = container.querySelector<HTMLButtonElement>('.story-audio')!;
+    expect(play.hidden).toBe(false);
+    play.click();
+    await Promise.resolve();
+    expect(audio.play).toHaveBeenCalled();
+    expect(play.getAttribute('aria-pressed')).toBe('true');
+
+    container.querySelector<HTMLButtonElement>('.story-nav--next')?.click();
+    expect(audio.pause).toHaveBeenCalled();
+    expect(play.hidden).toBe(true);
+  });
+});
