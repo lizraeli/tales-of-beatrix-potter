@@ -16,6 +16,7 @@ const engine = createStoryEngine({
   container: document.querySelector('#app')!,
   book,
   autoAdvanceOnAudioEnd: true,
+  autoAdvanceDelayMs: 500,
 });
 
 engine.start();
@@ -29,7 +30,9 @@ Narrated pages seek to their prepared start time when Play is pressed and stop
 at their end time. Changing pages with the edge controls or keyboard always
 pauses and resets narration. Pass `autoAdvanceOnAudioEnd: true` to turn to the
 next page automatically when a playing slice ends and continue if that page has
-audio. Audio tracks shared by many pages reuse the same browser audio element.
+audio. `autoAdvanceDelayMs` waits that many milliseconds after the slice ends
+before turning; it is ignored unless auto-advance is enabled. Audio tracks
+shared by many pages reuse the same browser audio element.
 
 ## Styling
 

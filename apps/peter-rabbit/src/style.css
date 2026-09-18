@@ -19,7 +19,7 @@ body {
 #app {
   --story-font-family: Georgia, 'Times New Roman', serif;
   --story-highlight: rgba(224, 156, 45, 0.42);
-  --story-control-background: #27231d;
+  --story-control-background: darkgray;
   --story-control-color: #fffaf0;
 }
 

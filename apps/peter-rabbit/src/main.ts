@@ -44,5 +44,6 @@ const engine = createStoryEngine({
   container: app,
   book,
   autoAdvanceOnAudioEnd: true,
+  autoAdvanceDelayMs: 1000,
 });
 engine.start();

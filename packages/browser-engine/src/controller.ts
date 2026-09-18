@@ -14,6 +14,7 @@ export type StoryEngineOptions = {
   book: unknown;
   audioPlayer?: AudioPlayer;
   autoAdvanceOnAudioEnd?: boolean;
+  autoAdvanceDelayMs?: number;
 };
 
 export type StoryEngineState = {
@@ -47,6 +48,7 @@ export function createStoryEngine({
   book: input,
   audioPlayer = new AudioPlayer(),
   autoAdvanceOnAudioEnd = false,
+  autoAdvanceDelayMs,
 }: StoryEngineOptions): StoryEngine {
   assertValidBookManifest(input);
   const book: BookManifest = input;
@@ -58,6 +60,15 @@ export function createStoryEngine({
   let currentPageIndex: number | null = null;
   let hasStartedController = false;
   let renderer: StoryRenderer;
+  let autoAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
+
+  function clearAutoAdvanceTimer(): void {
+    if (autoAdvanceTimer === null) {
+      return;
+    }
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = null;
+  }
 
   function pageIndexFromHash(): number | null {
     const rawId = window.location.hash.slice(1);
@@ -102,6 +113,7 @@ export function createStoryEngine({
     updateHash = true,
     play = false,
   ): void {
+    clearAutoAdvanceTimer();
     if (!started || pageIndex < 0 || pageIndex >= book.pages.length) {
       return;
     }
@@ -133,7 +145,34 @@ export function createStoryEngine({
     if (!autoAdvanceOnAudioEnd || currentPageIndex === null) {
       return;
     }
-    renderPageAt(currentPageIndex + 1, 'forward', true, true);
+
+    const fromIndex = currentPageIndex;
+    const nextIndex = fromIndex + 1;
+    if (nextIndex >= book.pages.length) {
+      return;
+    }
+
+    const delayMs =
+      typeof autoAdvanceDelayMs === 'number' &&
+      Number.isFinite(autoAdvanceDelayMs)
+        ? Math.max(0, autoAdvanceDelayMs)
+        : 0;
+
+    const advance = (): void => {
+      autoAdvanceTimer = null;
+      if (currentPageIndex !== fromIndex) {
+        return;
+      }
+      renderPageAt(nextIndex, 'forward', true, true);
+    };
+
+    if (delayMs === 0) {
+      advance();
+      return;
+    }
+
+    clearAutoAdvanceTimer();
+    autoAdvanceTimer = setTimeout(advance, delayMs);
   }
 
   function begin(): void {
@@ -159,6 +198,7 @@ export function createStoryEngine({
   }
 
   function home(): void {
+    clearAutoAdvanceTimer();
     audioPlayer.setSegment(null);
     currentPageIndex = null;
     replaceHash(null);
@@ -262,6 +302,7 @@ export function createStoryEngine({
     destroy() {
       document.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('hashchange', handleHashChange);
+      clearAutoAdvanceTimer();
       unsubscribeAudio();
       audioPlayer.destroy();
       renderer.destroy();

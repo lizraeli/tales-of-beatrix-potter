@@ -7,6 +7,7 @@ import { makeBook } from './fixtures';
 const engines: StoryEngine[] = [];
 
 afterEach(() => {
+  vi.useRealTimers();
   for (const engine of engines.splice(0)) {
     engine.destroy();
   }
@@ -179,5 +180,57 @@ describe('story controller', () => {
 
     expect(engine.getState().pageId).toBe('page-2');
     expect(player.state.isPlaying).toBe(false);
+  });
+
+  it('waits autoAdvanceDelayMs before turning the page', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+    class FakeAudio extends EventTarget {
+      currentTime = 0;
+      preload = '';
+      readonly play = vi.fn(async () => undefined);
+      readonly pause = vi.fn();
+      readonly load = vi.fn();
+      readonly removeAttribute = vi.fn();
+    }
+    const audio = new FakeAudio();
+    const frames: FrameRequestCallback[] = [];
+    const player = new AudioPlayer({
+      createAudio: () => audio as unknown as HTMLAudioElement,
+      requestFrame: (callback) => {
+        frames.push(callback);
+        return frames.length;
+      },
+      cancelFrame: () => undefined,
+    });
+    const container = createContainer();
+    const engine = createStoryEngine({
+      container,
+      book: makeBook({ audio: true, audioOnEveryPage: true }),
+      audioPlayer: player,
+      autoAdvanceOnAudioEnd: true,
+      autoAdvanceDelayMs: 500,
+    });
+    engines.push(engine);
+    engine.start();
+
+    container.querySelector<HTMLButtonElement>('.story-audio')?.click();
+    await Promise.resolve();
+
+    audio.currentTime = 0.95;
+    frames.at(-1)?.(0);
+    await Promise.resolve();
+
+    expect(engine.getState().pageId).toBe('page-1');
+    expect(player.state.isPlaying).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(499);
+    expect(engine.getState().pageId).toBe('page-1');
+
+    await vi.advanceTimersByTimeAsync(1);
+    await Promise.resolve();
+
+    expect(engine.getState().pageId).toBe('page-2');
+    expect(player.state.isPlaying).toBe(true);
   });
 });

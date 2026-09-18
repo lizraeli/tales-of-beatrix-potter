@@ -87,8 +87,8 @@ npm run dev
 The app loads `public/generated/book.json` when aligned narration is available.
 If it is absent or structurally invalid, the same application falls back to the
 typed text-only book. Individual imperfect word timings do not discard the rest
-of the prepared narration. While narration is playing, the reader turns the
-page and continues when a page’s audio ends.
+of the prepared narration. While narration is playing, the reader waits 500ms
+after a page’s audio ends, then turns the page and continues.
 
 ## Authoring another book
 
