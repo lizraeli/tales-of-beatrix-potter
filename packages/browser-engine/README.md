@@ -15,6 +15,7 @@ const book: unknown = await response.json();
 const engine = createStoryEngine({
   container: document.querySelector('#app')!,
   book,
+  autoAdvanceOnAudioEnd: true,
 });
 
 engine.start();
@@ -25,8 +26,10 @@ URL fragments. Left and right edge buttons, ArrowLeft, ArrowRight, and Space
 navigate; controls and links never trigger page turns.
 
 Narrated pages seek to their prepared start time when Play is pressed and stop
-at their end time. Changing pages always pauses and resets narration. Audio
-tracks shared by many pages reuse the same browser audio element.
+at their end time. Changing pages with the edge controls or keyboard always
+pauses and resets narration. Pass `autoAdvanceOnAudioEnd: true` to turn to the
+next page automatically when a playing slice ends and continue if that page has
+audio. Audio tracks shared by many pages reuse the same browser audio element.
 
 ## Styling
 

@@ -4,6 +4,7 @@ export {
   type AudioPlayerOptions,
   type AudioPlayerState,
   type AudioSegment,
+  type SetSegmentOptions,
 } from './audio-player.js';
 export {
   createStoryEngine,

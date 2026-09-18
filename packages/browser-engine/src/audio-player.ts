@@ -15,6 +15,11 @@ export type AudioPlayerOptions = {
   createAudio?: (src: string) => HTMLAudioElement;
   requestFrame?: (callback: FrameRequestCallback) => number;
   cancelFrame?: (handle: number) => void;
+  onSegmentEnd?: () => void;
+};
+
+export type SetSegmentOptions = {
+  play?: boolean;
 };
 
 const INITIAL_STATE: AudioPlayerState = {
@@ -25,6 +30,7 @@ const INITIAL_STATE: AudioPlayerState = {
 };
 
 export class AudioPlayer {
+  onSegmentEnd: (() => void) | null;
   readonly #createAudio: (src: string) => HTMLAudioElement;
   readonly #requestFrame: (callback: FrameRequestCallback) => number;
   readonly #cancelFrame: (handle: number) => void;
@@ -40,6 +46,7 @@ export class AudioPlayer {
       options.requestFrame ?? ((callback) => requestAnimationFrame(callback));
     this.#cancelFrame =
       options.cancelFrame ?? ((handle) => cancelAnimationFrame(handle));
+    this.onSegmentEnd = options.onSegmentEnd ?? null;
   }
 
   get state(): Readonly<AudioPlayerState> {
@@ -52,8 +59,15 @@ export class AudioPlayer {
     return () => this.#listeners.delete(listener);
   }
 
-  setSegment(segment: AudioSegment | null): void {
-    this.pause();
+  setSegment(
+    segment: AudioSegment | null,
+    options: SetSegmentOptions = {},
+  ): void {
+    const continuePlaying = options.play === true && segment !== null;
+    if (!continuePlaying) {
+      this.pause();
+    }
+
     const sourceChanged = segment?.src !== this.#segment?.src;
     this.#segment = segment;
 
@@ -72,11 +86,15 @@ export class AudioPlayer {
 
     this.#seek(segment.startMs);
     this.#setState({
-      isPlaying: false,
+      isPlaying: continuePlaying,
       isBuffering: false,
       currentTimeMs: segment.startMs,
       error: null,
     });
+
+    if (continuePlaying) {
+      void this.play();
+    }
   }
 
   async play(): Promise<void> {
@@ -139,6 +157,7 @@ export class AudioPlayer {
   }
 
   destroy(): void {
+    this.onSegmentEnd = null;
     this.#listeners.clear();
     this.#segment = null;
     this.#disposeAudio();
@@ -196,18 +215,37 @@ export class AudioPlayer {
 
     const currentTimeMs = this.#audio.currentTime * 1_000;
     if (currentTimeMs >= this.#segment.endMs) {
-      this.#seek(this.#segment.endMs);
-      this.pause();
-      this.#setState({
-        ...this.#state,
-        currentTimeMs: this.#segment.endMs,
-      });
+      this.#completeSegment();
       return;
     }
 
     this.#setState({ ...this.#state, currentTimeMs });
     this.#frame = this.#requestFrame(this.#tick);
   };
+
+  #completeSegment(): void {
+    const completed = this.#segment;
+    if (!completed) {
+      this.pause();
+      return;
+    }
+
+    this.onSegmentEnd?.();
+
+    if (this.#segment !== completed) {
+      if (this.#state.isPlaying) {
+        this.#startTicking();
+      }
+      return;
+    }
+
+    this.#seek(completed.endMs);
+    this.pause();
+    this.#setState({
+      ...this.#state,
+      currentTimeMs: completed.endMs,
+    });
+  }
 
   #handleWaiting = (): void => {
     this.#setState({ ...this.#state, isBuffering: true });
@@ -218,7 +256,7 @@ export class AudioPlayer {
   };
 
   #handleEnded = (): void => {
-    this.pause();
+    this.#completeSegment();
   };
 
   #handleError = (): void => {

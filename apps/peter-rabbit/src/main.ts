@@ -40,5 +40,9 @@ async function loadBook() {
 }
 
 const book = await loadBook();
-const engine = createStoryEngine({ container: app, book });
+const engine = createStoryEngine({
+  container: app,
+  book,
+  autoAdvanceOnAudioEnd: true,
+});
 engine.start();

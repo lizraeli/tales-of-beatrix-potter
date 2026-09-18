@@ -88,4 +88,27 @@ describe('AudioPlayer', () => {
       error: null,
     });
   });
+
+  it('continues into the next slice when a segment-end handler advances', async () => {
+    const { player, audios, frames } = setupPlayer();
+    player.onSegmentEnd = () => {
+      player.setSegment(
+        { src: 'story.mp3', startMs: 2_000, endMs: 3_000 },
+        { play: true },
+      );
+    };
+    player.setSegment({ src: 'story.mp3', startMs: 1_000, endMs: 2_000 });
+    await player.play();
+
+    audios[0]!.currentTime = 2.05;
+    frames.at(-1)!(0);
+    await Promise.resolve();
+
+    expect(audios).toHaveLength(1);
+    expect(audios[0]?.currentTime).toBe(2);
+    expect(player.state).toMatchObject({
+      isPlaying: true,
+      currentTimeMs: 2_000,
+    });
+  });
 });

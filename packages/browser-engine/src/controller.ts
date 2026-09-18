@@ -13,6 +13,7 @@ export type StoryEngineOptions = {
   container: HTMLElement;
   book: unknown;
   audioPlayer?: AudioPlayer;
+  autoAdvanceOnAudioEnd?: boolean;
 };
 
 export type StoryEngineState = {
@@ -45,6 +46,7 @@ export function createStoryEngine({
   container,
   book: input,
   audioPlayer = new AudioPlayer(),
+  autoAdvanceOnAudioEnd = false,
 }: StoryEngineOptions): StoryEngine {
   assertValidBookManifest(input);
   const book: BookManifest = input;
@@ -98,6 +100,7 @@ export function createStoryEngine({
     pageIndex: number,
     requestedDirection?: PageDirection,
     updateHash = true,
+    play = false,
   ): void {
     if (!started || pageIndex < 0 || pageIndex >= book.pages.length) {
       return;
@@ -114,16 +117,23 @@ export function createStoryEngine({
             ? 'backward'
             : 'none');
     const page = book.pages[pageIndex]!;
+    const segment = audioSegmentForPage(page);
 
-    audioPlayer.pause();
     renderer.renderPage(page, pageIndex, direction);
     currentPageIndex = pageIndex;
-    audioPlayer.setSegment(audioSegmentForPage(page));
+    audioPlayer.setSegment(segment, { play: play && segment !== null });
     prefetchNextPageMedia(book, pageIndex);
 
     if (updateHash) {
       replaceHash(page.id);
     }
+  }
+
+  function handleSegmentEnd(): void {
+    if (!autoAdvanceOnAudioEnd || currentPageIndex === null) {
+      return;
+    }
+    renderPageAt(currentPageIndex + 1, 'forward', true, true);
   }
 
   function begin(): void {
@@ -175,6 +185,8 @@ export function createStoryEngine({
     started = true;
     renderPageAt(pageIndex);
   }
+
+  audioPlayer.onSegmentEnd = handleSegmentEnd;
 
   renderer = createRenderer(container, book, {
     onStart: begin,

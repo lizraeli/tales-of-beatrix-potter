@@ -6,6 +6,7 @@ import {
 export function makeBook(options: {
   opening?: boolean;
   audio?: boolean;
+  audioOnEveryPage?: boolean;
 } = {}): BookManifest {
   const source = compileBook({
     id: 'test-book',
@@ -62,7 +63,7 @@ export function makeBook(options: {
     ],
   });
 
-  if (!options.audio) {
+  if (!options.audio && !options.audioOnEveryPage) {
     return source;
   }
 
@@ -83,7 +84,22 @@ export function makeBook(options: {
           ],
         },
       },
-      source.pages[1]!,
+      options.audioOnEveryPage
+        ? {
+            ...source.pages[1]!,
+            audio: {
+              trackId: 'story',
+              startMs: 900,
+              endMs: 1_600,
+              confidence: 1,
+              status: 'aligned',
+              wordTimings: [
+                { charStart: 0, charEnd: 3, startMs: 950, endMs: 1_200 },
+                { charStart: 4, charEnd: 16, startMs: 1_250, endMs: 1_550 },
+              ],
+            },
+          }
+        : source.pages[1]!,
     ],
   };
 }

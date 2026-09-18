@@ -128,4 +128,56 @@ describe('story controller', () => {
     expect(audio.pause).toHaveBeenCalled();
     expect(play.hidden).toBe(true);
   });
+
+  it('auto-advances and keeps playing when a page slice ends', async () => {
+    class FakeAudio extends EventTarget {
+      currentTime = 0;
+      preload = '';
+      readonly play = vi.fn(async () => undefined);
+      readonly pause = vi.fn();
+      readonly load = vi.fn();
+      readonly removeAttribute = vi.fn();
+    }
+    const audio = new FakeAudio();
+    const frames: FrameRequestCallback[] = [];
+    const player = new AudioPlayer({
+      createAudio: () => audio as unknown as HTMLAudioElement,
+      requestFrame: (callback) => {
+        frames.push(callback);
+        return frames.length;
+      },
+      cancelFrame: () => undefined,
+    });
+    const container = createContainer();
+    const engine = createStoryEngine({
+      container,
+      book: makeBook({ audio: true, audioOnEveryPage: true }),
+      audioPlayer: player,
+      autoAdvanceOnAudioEnd: true,
+    });
+    engines.push(engine);
+    engine.start();
+
+    container.querySelector<HTMLButtonElement>('.story-audio')?.click();
+    await Promise.resolve();
+    expect(engine.getState().pageId).toBe('page-1');
+
+    audio.currentTime = 0.95;
+    frames.at(-1)?.(0);
+    await Promise.resolve();
+
+    expect(engine.getState().pageId).toBe('page-2');
+    expect(player.state.isPlaying).toBe(true);
+    expect(audio.currentTime).toBe(0.9);
+    expect(
+      container.querySelector<HTMLButtonElement>('.story-audio')?.hidden,
+    ).toBe(false);
+
+    audio.currentTime = 1.7;
+    frames.at(-1)?.(0);
+    await Promise.resolve();
+
+    expect(engine.getState().pageId).toBe('page-2');
+    expect(player.state.isPlaying).toBe(false);
+  });
 });
