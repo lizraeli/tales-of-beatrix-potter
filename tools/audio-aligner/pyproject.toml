@@ -10,6 +10,10 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.optional-dependencies]
+alignment = [
+  "ctc-forced-aligner @ git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git@e23e1525bae810f0582b6e539ce7aec63fd01196",
+  "torch==2.10.0",
+]
 dev = [
   "pytest>=8.3,<9",
 ]
@@ -20,6 +24,9 @@ story-align = "story_audio_aligner.cli:main"
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/story_audio_aligner"]

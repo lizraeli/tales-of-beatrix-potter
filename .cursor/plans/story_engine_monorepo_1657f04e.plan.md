@@ -10,7 +10,7 @@ todos:
     status: completed
   - id: build-audio-aligner
     content: Extract and test the database-free CTC alignment CLI that emits prepared static manifests.
-    status: pending
+    status: completed
   - id: build-browser-engine
     content: Implement complete-page rendering, navigation, audio playback, timed highlighting, theming, and accessibility.
     status: pending

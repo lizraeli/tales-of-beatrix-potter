@@ -14,4 +14,6 @@ __pycache__/
 *.source.json
 apps/peter-rabbit/public/generated/
 apps/peter-rabbit/public/audio/*.mp3
+examples/*/book.json
+examples/*/audio/*.mp3
 tools/audio-aligner/.cache/

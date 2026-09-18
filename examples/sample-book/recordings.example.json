@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "tracks": [
+    {
+      "trackId": "story",
+      "file": "audio/the-little-lantern.mp3",
+      "pageIds": [
+        "page-1",
+        "page-2"
+      ]
+    }
+  ]
+}
