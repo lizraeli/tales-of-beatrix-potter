@@ -4,7 +4,7 @@ overview: Build a framework-free TypeScript page-book engine and a separately ru
 todos:
   - id: scaffold-workspaces
     content: Scaffold npm workspaces, the Python tool package, shared configuration, and root scripts.
-    status: pending
+    status: completed
   - id: define-book-contract
     content: Implement structured book/page/audio types, canonical narration normalization, validation, and source-manifest compilation.
     status: pending
@@ -40,7 +40,7 @@ Use npm workspaces for TypeScript packages/apps and an isolated Python virtual e
 
 ## 1. Scaffold independent workspace packages
 
-- Add root workspace scripts and shared TypeScript/Vitest configuration in [`package.json`](package.json), [`tsconfig.base.json`](tsconfig.base.json), and [`vitest.workspace.ts`](vitest.workspace.ts).
+- Add root workspace scripts and shared TypeScript/Vitest configuration in [`package.json`](package.json), [`tsconfig.base.json`](tsconfig.base.json), and [`vitest.config.ts`](vitest.config.ts).
 - Create [`packages/book-schema`](packages/book-schema) for public types, deterministic content normalization, `defineBook`, validation, and compilation from authored TypeScript to normalized JSON.
 - Create [`packages/browser-engine`](packages/browser-engine) as the dependency-free runtime library, [`tools/audio-aligner`](tools/audio-aligner) as the Python CLI/package, and [`apps/peter-rabbit`](apps/peter-rabbit) as the Vite demonstration app.
 - Keep generated manifests and audio files out of source control where appropriate, while tracking examples and recording metadata.

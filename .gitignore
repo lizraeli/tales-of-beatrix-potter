@@ -1,2 +1,16 @@
 inspiration/
 .DS_Store
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Generated book artifacts and local narration recordings.
+apps/peter-rabbit/public/generated/
+apps/peter-rabbit/public/audio/*.mp3
+tools/audio-aligner/.cache/
