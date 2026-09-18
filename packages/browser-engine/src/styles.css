@@ -8,8 +8,8 @@
 .story-engine {
   --story-font-family: Georgia, 'Times New Roman', serif;
   --story-highlight: rgba(255, 194, 72, 0.45);
-  --story-control-background: rgba(255, 255, 255, 0.78);
-  --story-control-color: #29261f;
+  --story-control-background: #29261f;
+  --story-control-color: #fffdf7;
   --story-control-size: 2.75rem;
   position: relative;
   display: flex;
@@ -254,9 +254,12 @@
 .story-audio {
   width: var(--story-control-size);
   height: var(--story-control-size);
+  border: 2px solid var(--story-control-color);
   border-radius: 50%;
   background: var(--story-control-background);
   color: var(--story-control-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  font-size: 1.15rem;
   line-height: 1;
 }
 

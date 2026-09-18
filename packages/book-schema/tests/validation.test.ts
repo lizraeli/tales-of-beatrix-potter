@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  assertValidBookManifest,
   BookValidationError,
   compileBook,
   validateBookDefinition,
@@ -108,5 +109,85 @@ describe('book validation', () => {
         ),
       ]),
     );
+  });
+
+  it('accepts zero-length and touching CTC word timestamps', () => {
+    const manifest = compileBook({
+      id: 'timed-book',
+      title: 'Timed Book',
+      author: 'Author',
+      language: 'en',
+      audioTracks: [{ id: 'story', src: './story.mp3' }],
+      pages: [
+        {
+          id: 'page-1',
+          blocks: [{ kind: 'paragraph', content: ['Hello world'] }],
+        },
+      ],
+    });
+
+    const prepared = {
+      ...manifest,
+      pages: [
+        {
+          ...manifest.pages[0],
+          audio: {
+            trackId: 'story',
+            startMs: 0,
+            endMs: 1000,
+            confidence: 1,
+            status: 'aligned',
+            wordTimings: [
+              { charStart: 0, charEnd: 5, startMs: 100, endMs: 100 },
+              { charStart: 6, charEnd: 11, startMs: 100, endMs: 400 },
+            ],
+          },
+        },
+      ],
+    };
+
+    expect(validateBookManifest(prepared)).toEqual([]);
+    expect(() => assertValidBookManifest(prepared)).not.toThrow();
+  });
+
+  it('still loads a prepared book when one word timing is imperfect', () => {
+    const manifest = compileBook({
+      id: 'timed-book',
+      title: 'Timed Book',
+      author: 'Author',
+      language: 'en',
+      audioTracks: [{ id: 'story', src: './story.mp3' }],
+      pages: [
+        {
+          id: 'page-1',
+          blocks: [{ kind: 'paragraph', content: ['Hello world'] }],
+        },
+      ],
+    });
+
+    const prepared = {
+      ...manifest,
+      pages: [
+        {
+          ...manifest.pages[0],
+          audio: {
+            trackId: 'story',
+            startMs: 0,
+            endMs: 1000,
+            confidence: 1,
+            status: 'aligned',
+            wordTimings: [
+              { charStart: 0, charEnd: 5, startMs: 150, endMs: 80 },
+              { charStart: 6, charEnd: 11, startMs: 200, endMs: 400 },
+            ],
+          },
+        },
+      ],
+    };
+
+    expect(validateBookManifest(prepared).some((issue) =>
+      issue.includes('wordTimings[0] timestamps'),
+    )).toBe(true);
+    expect(() => assertValidBookManifest(prepared)).not.toThrow();
   });
 });

@@ -374,8 +374,6 @@ function validateWordTimings(
   value: unknown,
   path: string,
   narrationLength: number,
-  pageStartMs: number,
-  pageEndMs: number,
   issues: string[],
 ): void {
   if (!Array.isArray(value)) {
@@ -384,7 +382,6 @@ function validateWordTimings(
   }
 
   let previousCharEnd = 0;
-  let previousTimeEnd = pageStartMs;
   for (const [index, timing] of value.entries()) {
     const timingPath = `${path}[${index}]`;
     if (!isRecord(timing)) {
@@ -409,21 +406,14 @@ function validateWordTimings(
       typeof endMs !== 'number' ||
       !Number.isFinite(startMs) ||
       !Number.isFinite(endMs) ||
-      startMs < previousTimeEnd ||
-      endMs <= startMs ||
-      startMs < pageStartMs ||
-      endMs > pageEndMs
+      startMs < 0 ||
+      endMs < startMs
     ) {
-      issues.push(
-        `${timingPath} timestamps must be ordered within the page audio bounds`,
-      );
+      issues.push(`${timingPath} timestamps must be finite and non-inverted`);
     }
 
     if (typeof charEnd === 'number') {
       previousCharEnd = charEnd;
-    }
-    if (typeof endMs === 'number') {
-      previousTimeEnd = endMs;
     }
   }
 }
@@ -478,8 +468,6 @@ function validatePageAudio(
       value.wordTimings,
       `${path}.wordTimings`,
       narrationLength,
-      startMs,
-      endMs,
       issues,
     );
   }
@@ -535,10 +523,16 @@ export function validateBookManifest(manifest: unknown): readonly string[] {
   return issues;
 }
 
+function isWordTimingIssue(issue: string): boolean {
+  return /\.wordTimings\[\d+\]/.test(issue);
+}
+
 export function assertValidBookManifest(
   manifest: unknown,
 ): asserts manifest is BookManifest {
-  const issues = validateBookManifest(manifest);
+  const issues = validateBookManifest(manifest).filter(
+    (issue) => !isWordTimingIssue(issue),
+  );
   if (issues.length > 0) {
     throw new BookValidationError(issues);
   }

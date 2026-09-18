@@ -12,6 +12,11 @@ export function findActiveWordIndex(
     const timing = timings[middle]!;
     if (currentTimeMs < timing.startMs) {
       high = middle - 1;
+    } else if (timing.endMs <= timing.startMs) {
+      if (currentTimeMs === timing.startMs) {
+        return middle;
+      }
+      low = middle + 1;
     } else if (currentTimeMs >= timing.endMs) {
       low = middle + 1;
     } else {

@@ -15,6 +15,21 @@ describe('narrated text', () => {
     expect(findActiveWordIndex(timings, 450)).toBe(1);
   });
 
+  it('treats a zero-length word as active at its start time', () => {
+    expect(
+      findActiveWordIndex(
+        [{ charStart: 0, charEnd: 1, startMs: 200, endMs: 200 }],
+        200,
+      ),
+    ).toBe(0);
+    expect(
+      findActiveWordIndex(
+        [{ charStart: 0, charEnd: 1, startMs: 200, endMs: 200 }],
+        201,
+      ),
+    ).toBe(-1);
+  });
+
   it('preserves inline formatting while activating timed spans', () => {
     const page = makeBook({ audio: true }).pages[0]!;
     const container = document.createElement('article');

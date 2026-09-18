@@ -11,6 +11,10 @@
     "build": "npm run build --workspaces --if-present",
     "book:compile": "npm run build --workspace @story-engine/book-schema && node --import tsx packages/book-schema/src/cli.ts compile",
     "dev": "npm run dev --workspace @story-engine/peter-rabbit",
+    "peter:align": "tools/audio-aligner/.venv/bin/python -m story_audio_aligner align --book apps/peter-rabbit/public/generated/book.source.json --recordings apps/peter-rabbit/recordings.json --out apps/peter-rabbit/public/generated/book.json",
+    "peter:compile": "npm run book:compile -- apps/peter-rabbit/src/book.ts --out apps/peter-rabbit/public/generated/book.source.json",
+    "peter:prepare": "npm run peter:compile && npm run peter:align",
+    "peter:validate-audio": "tools/audio-aligner/.venv/bin/python -m story_audio_aligner validate --book apps/peter-rabbit/public/generated/book.source.json --recordings apps/peter-rabbit/recordings.json",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },

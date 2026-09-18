@@ -5,6 +5,7 @@ from story_audio_aligner.timings import (
     fix_preamble_outliers,
     join_page_texts,
     map_words_to_pages,
+    normalize_word_timings,
     postprocess_page_boundaries,
 )
 
@@ -72,6 +73,20 @@ def test_fix_preamble_outliers_moves_only_leading_large_gaps():
     assert fix_preamble_outliers(timings) == 1
     assert (timings[0].start_ms, timings[0].end_ms) == (4_800, 5_000)
     assert (timings[1].start_ms, timings[1].end_ms) == (5_000, 5_200)
+
+
+def test_normalize_word_timings_expands_zero_length_without_overtaking_the_next_word():
+    timings = [
+        WordTiming(0, 1, 100, 100),
+        WordTiming(2, 5, 100, 250),
+        WordTiming(6, 9, 400, 300),
+    ]
+
+    normalize_word_timings(timings)
+
+    assert (timings[0].start_ms, timings[0].end_ms) == (100, 100)
+    assert (timings[1].start_ms, timings[1].end_ms) == (100, 250)
+    assert (timings[2].start_ms, timings[2].end_ms) == (300, 400)
 
 
 def test_postprocessing_rejects_overlapping_spoken_words():

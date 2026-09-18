@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -b && vite build",
+    "predev": "npm run build --workspace @story-engine/book-schema && npm run build --workspace @story-engine/browser-engine",
     "dev": "vite",
     "preview": "vite preview",
     "test": "vitest run",

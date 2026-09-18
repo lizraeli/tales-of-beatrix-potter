@@ -33,6 +33,22 @@ def fix_preamble_outliers(
     return fixed_count
 
 
+def normalize_word_timings(timings: list[WordTiming]) -> None:
+    """Keep CTC output playable without inventing overlap between neighbors."""
+    for index, timing in enumerate(timings):
+        start_ms = max(0, timing.start_ms)
+        end_ms = timing.end_ms
+        if end_ms < start_ms:
+            start_ms, end_ms = max(0, end_ms), start_ms
+        next_start = timings[index + 1].start_ms if index + 1 < len(timings) else None
+        if end_ms <= start_ms:
+            end_ms = start_ms + 1
+            if next_start is not None and end_ms > next_start:
+                end_ms = max(start_ms, next_start)
+        timing.start_ms = start_ms
+        timing.end_ms = end_ms
+
+
 def map_words_to_pages(
     track_id: str,
     track_timings: list[WordTiming],
@@ -67,6 +83,7 @@ def map_words_to_pages(
         if expected_count == 0 or not page_word_timings:
             results.append(None)
         else:
+            normalize_word_timings(page_word_timings)
             results.append(
                 PageTiming(
                     page_id=page.page_id,
