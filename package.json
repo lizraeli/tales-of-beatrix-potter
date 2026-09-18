@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "book:compile": "node --import tsx packages/book-schema/src/cli.ts compile",
+    "book:compile": "npm run build --workspace @story-engine/book-schema && node --import tsx packages/book-schema/src/cli.ts compile",
     "dev": "npm run dev --workspace @story-engine/peter-rabbit",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
