@@ -10,7 +10,7 @@
   --story-highlight: rgba(255, 194, 72, 0.45);
   --story-control-background: #29261f;
   --story-control-color: #fffdf7;
-  --story-control-size: 2.75rem;
+  --story-control-size: 2.25rem;
   --story-page-background: #fffaf0;
   position: relative;
   display: flex;
@@ -222,13 +222,12 @@
   bottom: 0;
   left: 0;
   display: flex;
-  opacity: 0.95;
-  min-height: 4.75rem;
+  opacity: 0.9;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem clamp(1rem, 3vw, 2rem);
-  padding-top: 0.4rem;
+  padding-top: 0.2rem;
   background: var(--story-page-background);
   pointer-events: none;
 }
@@ -262,7 +261,7 @@
   background: var(--story-control-background);
   color: var(--story-control-color);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
-  font-size: 1.15rem;
+  font-size: 1rem;
   line-height: 1;
 }
 

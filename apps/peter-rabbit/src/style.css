@@ -47,7 +47,7 @@ body {
   right: 2vw;
   left: auto;
   width: 52vw;
-  height: calc(100% - 5rem);
+  height: calc(100% - 10rem);
 }
 
 @media (max-width: 50rem) {
