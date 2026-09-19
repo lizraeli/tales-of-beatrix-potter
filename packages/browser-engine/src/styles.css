@@ -230,6 +230,7 @@
   padding-top: 0.2rem;
   background: var(--story-page-background);
   pointer-events: none;
+  view-transition-name: story-toolbar;
 }
 
 .story-title,
@@ -330,6 +331,13 @@
   ::view-transition-old(story-media),
   ::view-transition-new(story-media) {
     animation-duration: 250ms;
+  }
+
+  ::view-transition-group(story-toolbar),
+  ::view-transition-old(story-toolbar),
+  ::view-transition-new(story-toolbar) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 
   html:active-view-transition-type(page-forward)::view-transition-old(
