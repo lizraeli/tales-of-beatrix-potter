@@ -63,7 +63,7 @@ function storyPaths(story) {
     root,
     book: path.join(root, 'src', 'book.ts'),
     public: path.join(root, 'public'),
-    recordings: path.join(root, 'recordings.json'),
+    recordings: path.join(root, 'public', 'generated', 'recordings.json'),
     source: path.join(root, 'public', 'generated', 'book.source.json'),
     prepared: path.join(root, 'public', 'generated', 'book.json'),
   };
@@ -122,6 +122,10 @@ async function compileStory(paths) {
     paths.book,
     '--out',
     paths.source,
+    '--recordings',
+    paths.recordings,
+    '--public',
+    paths.public,
   ]);
 }
 
@@ -135,7 +139,9 @@ async function runAligner(subcommand, paths, extraArgs) {
   }
 
   if (!existsSync(paths.recordings)) {
-    usage(`Missing recordings manifest: ${path.relative(repoRoot, paths.recordings)}`);
+    usage(
+      `Missing recordings manifest: ${path.relative(repoRoot, paths.recordings)}. Run \`npm run compile -- <story>\` first.`,
+    );
     return 1;
   }
 

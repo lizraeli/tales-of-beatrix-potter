@@ -129,3 +129,18 @@ export type BookManifest = Omit<BookDefinition, 'pages'> & {
   schemaVersion: BookSchemaVersion;
   pages: readonly NormalizedPage[];
 };
+
+export const RECORDINGS_SCHEMA_VERSION = 1 as const;
+export type RecordingsSchemaVersion = typeof RECORDINGS_SCHEMA_VERSION;
+
+export type RecordingTrack = {
+  trackId: Identifier;
+  file: string;
+  pageIds: readonly Identifier[];
+};
+
+export type RecordingsManifest = {
+  schemaVersion: RecordingsSchemaVersion;
+  tracks: readonly RecordingTrack[];
+};
+

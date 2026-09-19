@@ -29,6 +29,12 @@ export default defineBook({
       alt: 'Mrs. Tabitha Twitchit and her kittens in the garden.',
     },
   },
+  audioTracks: [
+    {
+      id: 'story',
+      src: '/audio/childrensshortworks021_tomkitten_tk_64kb.mp3',
+    },
+  ],
   pages: [
     {
       id: 'page-01',
@@ -95,9 +101,7 @@ export default defineBook({
       blocks: [
         {
           kind: 'paragraph',
-          content: [
-            'First she scrubbed their faces (this one is Moppet).',
-          ],
+          content: ['First she scrubbed their faces (this one is Moppet).'],
           size: 'lg',
         },
       ],
@@ -121,9 +125,7 @@ export default defineBook({
       blocks: [
         {
           kind: 'paragraph',
-          content: [
-            'Then she brushed their fur, (this one is Mittens).',
-          ],
+          content: ['Then she brushed their fur, (this one is Mittens).'],
           size: 'lg',
         },
       ],

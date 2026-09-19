@@ -33,8 +33,11 @@ their own text from the authored TypeScript.
 
 ## Audio
 
-The source manifest declares reusable audio tracks. An alignment tool may add a
-page `audio` object containing a track ID, page bounds, confidence/status, and
-word timings. Character offsets are page-relative; timestamps are absolute
-within the referenced track. This supports both one shared story recording and
-one recording per page without changing the browser API.
+The source manifest declares reusable audio tracks. Compile maps a single
+whole-story track onto every page and writes `recordings.json` next to
+`book.source.json`, resolving `/audio/story.mp3` to the file in `public/`.
+Hand-write a recordings manifest only when pages are split across files.
+
+An alignment tool may add a page `audio` object containing a track ID, page
+bounds, confidence/status, and word timings. Character offsets are page-relative;
+timestamps are absolute within the referenced track.

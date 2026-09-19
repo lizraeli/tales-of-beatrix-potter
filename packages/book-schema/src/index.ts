@@ -16,6 +16,7 @@ export {
 } from './validation.js';
 export {
   BOOK_SCHEMA_VERSION,
+  RECORDINGS_SCHEMA_VERSION,
   type AlignmentStatus,
   type AudioTrack,
   type BlockKind,
@@ -37,6 +38,9 @@ export {
   type PageDefinition,
   type PageLayout,
   type PageMedia,
+  type RecordingTrack,
+  type RecordingsManifest,
+  type RecordingsSchemaVersion,
   type TextAlign,
   type TextBlock,
   type TextRun,

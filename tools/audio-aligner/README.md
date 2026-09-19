@@ -34,8 +34,11 @@ Model downloads may also require a Hugging Face access token.
 
 ## Recording manifest
 
-The browser-facing audio URL is declared in the authored book. A separate
-recording manifest maps that track ID to a local file and its narrated pages:
+The browser-facing audio URL is declared in the authored book. Compile writes a
+recording manifest next to `book.source.json` for the usual one-MP3 case,
+mapping that track onto every page and resolving `/audio/story.mp3` to a local
+file. The aligner still accepts a hand-written manifest when pages are split
+across files:
 
 ```json
 {
@@ -43,7 +46,7 @@ recording manifest maps that track ID to a local file and its narrated pages:
   "tracks": [
     {
       "trackId": "story",
-      "file": "audio/story.mp3",
+      "file": "../audio/story.mp3",
       "pageIds": ["page-1", "page-2"]
     }
   ]
@@ -80,7 +83,7 @@ or equivalently:
 ```bash
 python -m story_audio_aligner align \
   --book apps/peter-rabbit/public/generated/book.source.json \
-  --recordings apps/peter-rabbit/recordings.json \
+  --recordings apps/peter-rabbit/public/generated/recordings.json \
   --out apps/peter-rabbit/public/generated/book.json
 ```
 

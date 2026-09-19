@@ -40,9 +40,8 @@ npm run build
 
 Each story lives in `apps/<story-id>` and is expected to provide:
 
-- `src/book.ts` — typed `defineBook(...)` source
-- `recordings.json` — local audio files and the page order they narrate
-- `public/generated/` — compiler and aligner output (`book.source.json`, `book.json`)
+- `src/book.ts` — typed `defineBook(...)` source, including `audioTracks` when narration exists
+- `public/generated/` — compiler and aligner output (`book.source.json`, `recordings.json`, `book.json`)
 
 Root commands take the story directory name after `--`. If the name is omitted,
 the command lists the stories that currently exist.
@@ -88,7 +87,7 @@ cd ../..
 npm run compile -- peter-rabbit
 python -m story_audio_aligner align \
   --book apps/peter-rabbit/public/generated/book.source.json \
-  --recordings apps/peter-rabbit/recordings.json \
+  --recordings apps/peter-rabbit/public/generated/recordings.json \
   --out apps/peter-rabbit/public/generated/book.json
 ```
 
@@ -151,7 +150,6 @@ rest of the Vite app:
 - `vite.config.mjs` that calls `storyAppConfig()` from `scripts/vite-story.mjs`
 - `src/book.ts` whose default export is `defineBook(...)`
 - `src/main.ts` that loads `/generated/book.json` and starts the reader
-- `recordings.json` mapping audio tracks to local files and page IDs
 - `index.html` and any public artwork or narration files
 
 Each page contains its complete structured blocks and optional media. Compile
@@ -168,8 +166,9 @@ npm run book:compile -- path/to/book.ts --out path/to/book.source.json
 ```
 
 The compiler generates canonical `narrationText`; do not manually reproduce or
-edit that string. Create a recording manifest which maps declared audio track
-IDs to local files and ordered page IDs, then use:
+edit that string. When the book declares a single `audioTracks` entry whose
+`src` is a public URL (`/audio/...`), compile also writes
+`public/generated/recordings.json` mapping that file onto every page. Then use:
 
 ```bash
 npm run validate-audio -- <story-id>
