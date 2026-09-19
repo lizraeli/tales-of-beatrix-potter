@@ -221,10 +221,10 @@
   right: 0;
   bottom: 0;
   left: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   opacity: 0.9;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem clamp(1rem, 3vw, 2rem);
   padding-top: 0.2rem;
@@ -239,8 +239,9 @@
 }
 
 .story-title {
-  max-width: min(50vw, 30rem);
+  max-width: 100%;
   overflow: hidden;
+  justify-self: start;
   padding: 0.4rem;
   background: transparent;
   font-style: italic;
@@ -251,6 +252,7 @@
 .story-toolbar__actions {
   display: flex;
   align-items: center;
+  justify-self: center;
   gap: 0.65rem;
 }
 
@@ -279,6 +281,7 @@
 
 .story-page-indicator {
   min-width: 3.25rem;
+  justify-self: end;
   text-align: end;
   opacity: 0.72;
 }

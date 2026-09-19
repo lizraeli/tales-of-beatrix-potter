@@ -130,8 +130,8 @@ export function createRenderer(
   audioStatus.setAttribute('role', 'status');
   audioStatus.setAttribute('aria-live', 'polite');
 
-  actions.append(audio, restart, indicator);
-  footer.append(home, actions);
+  actions.append(audio, restart);
+  footer.append(home, actions, indicator);
 
   const pageAnnouncement = document.createElement('div');
   pageAnnouncement.className = 'story-visually-hidden';
