@@ -18,12 +18,13 @@ The browser reader and offline audio tooling are intentionally separate:
 - Node.js 22.12 or newer
 - Python 3.12 (PyTorch for the aligner is not currently installed on 3.13)
 - FFmpeg on `PATH` (used by the CTC aligner to decode MP3s)
+- ImageMagick `magick` on `PATH` (optional; used to knock white paper out of illustrations)
 - Enough local disk space for PyTorch and the CTC alignment model
 
 On macOS:
 
 ```bash
-brew install ffmpeg
+brew install ffmpeg imagemagick
 ```
 
 ## Install and test
@@ -52,13 +53,17 @@ npm run compile -- peter-rabbit
 npm run align -- peter-rabbit
 npm run prepare-book -- peter-rabbit
 npm run validate-audio -- peter-rabbit
+npm run transparent-images -- peter-rabbit
 ```
 
 `npm run dev -- <story>` starts that book’s Vite app and resolves the shared
 engine packages from source, so TypeScript and CSS edits in
 `packages/book-schema` and `packages/browser-engine` reload without a separate
 build. Pass extra aligner flags through after the story name, for example
-`npm run align -- peter-rabbit --force`.
+`npm run align -- peter-rabbit --force`. `npm run transparent-images -- <story>`
+converts JPEG/GIF plates in that story’s `public/` directory to transparent
+PNGs and rewrites matching paths in `book.ts`. Pass `--keep-originals` to leave
+the source files in place.
 
 `prepare-book` is named that way because npm treats a script named `prepare` as
 an install lifecycle hook.
@@ -132,7 +137,15 @@ npm run import-gutenberg -- path/to/pg.html \
 
 That copies nearby images into `apps/<story-id>/public` when the output path is
 `src/book.ts`. The result still needs editorial review: alt text, opening
-artwork, and layout. Then create the rest of the Vite app:
+artwork, and layout. After the JPEG plates are in `public/`, knock out the
+white paper and switch `book.ts` paths to PNG with:
+
+```bash
+npm run transparent-images -- <story-id>
+```
+
+Pass `--keep-originals` to leave the JPEG/GIF files in place. Then create the
+rest of the Vite app:
 
 - `package.json` depending on `@story-engine/book-schema` and `@story-engine/browser-engine`
 - `vite.config.mjs` that calls `storyAppConfig()` from `scripts/vite-story.mjs`

@@ -15,6 +15,7 @@
     "dev": "node scripts/story.mjs dev",
     "import-gutenberg": "node --import tsx packages/gutenberg-import/src/cli.ts",
     "prepare-book": "node scripts/story.mjs prepare-book",
+    "transparent-images": "node scripts/story.mjs transparent-images",
     "validate-audio": "node scripts/story.mjs validate-audio",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"

@@ -9,8 +9,9 @@ only to the following paragraph. Front matter before the first paragraph is
 skipped, except the last pre-story image which becomes the opening
 illustration. `THE END` is appended to the last page.
 
-Alt text, image format conversion, audio, and layout polish are left for
-hand editing.
+Alt text, audio, and layout polish are left for hand editing. After import,
+`npm run transparent-images -- <story-id>` converts JPEG/GIF plates in
+`public/` to transparent PNGs and updates `book.ts` paths.
 
 ```bash
 npm run import-gutenberg -- path/to/pg.html --out apps/tom-kitten/src/book.ts --id tom-kitten

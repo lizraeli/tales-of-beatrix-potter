@@ -2,6 +2,7 @@
 
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,6 +11,7 @@ const COMMANDS = [
   'compile',
   'align',
   'prepare-book',
+  'transparent-images',
   'validate-audio',
 ];
 
@@ -60,6 +62,7 @@ function storyPaths(story) {
   return {
     root,
     book: path.join(root, 'src', 'book.ts'),
+    public: path.join(root, 'public'),
     recordings: path.join(root, 'recordings.json'),
     source: path.join(root, 'public', 'generated', 'book.source.json'),
     prepared: path.join(root, 'public', 'generated', 'book.json'),
@@ -157,6 +160,48 @@ async function devStory(paths) {
   return run(process.execPath, [vite], paths.root);
 }
 
+async function rewritePublicImageExtensions(paths) {
+  const pngs = new Set(
+    readdirSync(paths.public).filter((name) => name.toLowerCase().endsWith('.png')),
+  );
+  if (pngs.size === 0) {
+    return;
+  }
+
+  const sources = [paths.book, path.join(paths.root, 'src', 'book.test.ts')];
+  const pattern = /(['"])(\/[^'"]+)\.(jpg|jpeg|gif)\1/gi;
+
+  for (const file of sources) {
+    if (!existsSync(file)) {
+      continue;
+    }
+    const original = await readFile(file, 'utf8');
+    const next = original.replace(pattern, (match, quote, base) => {
+      const pngName = `${path.basename(base)}.png`;
+      return pngs.has(pngName) ? `${quote}${base}.png${quote}` : match;
+    });
+    if (next !== original) {
+      await writeFile(file, next);
+      process.stdout.write(`Updated image paths in ${path.relative(repoRoot, file)}\n`);
+    }
+  }
+}
+
+async function transparentImages(paths, extraArgs) {
+  if (!existsSync(paths.public)) {
+    usage(`Missing public directory: ${path.relative(repoRoot, paths.public)}`);
+    return 1;
+  }
+
+  const script = path.join(repoRoot, 'scripts', 'make-images-transparent.sh');
+  const code = await run('bash', [script, paths.public, ...extraArgs]);
+  if (code !== 0) {
+    return code;
+  }
+  await rewritePublicImageExtensions(paths);
+  return 0;
+}
+
 async function main(argv) {
   const [command, story, ...extraArgs] = argv;
 
@@ -192,6 +237,8 @@ async function main(argv) {
     }
     case 'dev':
       return devStory(paths);
+    case 'transparent-images':
+      return transparentImages(paths, extraArgs);
     default:
       usage(`Unknown command "${command}".`);
       return 1;

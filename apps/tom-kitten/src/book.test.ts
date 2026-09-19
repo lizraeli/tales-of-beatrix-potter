@@ -26,8 +26,8 @@ describe('Tom Kitten book', () => {
         (item) => item.type !== 'image' || item.alt.trim().length > 0,
       ),
     ).toBe(true);
-    expect(manifest.opening?.media?.src).toBe('/tom04.jpg');
-    expect(manifest.pages[0]?.media?.[0]?.src).toBe('/tom11.jpg');
-    expect(manifest.pages[4]?.media?.[0]?.src).toBe('/tom15.jpg');
+    expect(manifest.opening?.media?.src).toBe('/tom04.png');
+    expect(manifest.pages[0]?.media?.[0]?.src).toBe('/tom11.png');
+    expect(manifest.pages[4]?.media?.[0]?.src).toBe('/tom15.png');
   });
 });

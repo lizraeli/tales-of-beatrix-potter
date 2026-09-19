@@ -25,7 +25,7 @@ export default defineBook({
     media: {
       type: 'image',
       role: 'illustration',
-      src: '/tom04.jpg',
+      src: '/tom04.png',
       alt: 'Mrs. Tabitha Twitchit and her kittens in the garden.',
     },
   },
@@ -50,7 +50,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom11.jpg',
+          src: '/tom11.png',
           alt: 'Mittens, Tom Kitten, and Moppet playing on the doorstep.',
         },
       ],
@@ -110,7 +110,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom12.jpg',
+          src: '/tom12.png',
           alt: 'Mrs. Tabitha scrubbing Moppet’s face.',
         },
       ],
@@ -136,7 +136,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom15.jpg',
+          src: '/tom15.png',
           alt: 'Mrs. Tabitha brushing Mittens.',
         },
       ],
@@ -162,7 +162,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom16.jpg',
+          src: '/tom16.png',
           alt: 'Mrs. Tabitha combing Tom Kitten’s tail and whiskers.',
         },
       ],
@@ -203,7 +203,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom19.jpg',
+          src: '/tom19.png',
           alt: 'Mrs. Tabitha taking clothes from a chest of drawers to dress Tom.',
         },
       ],
@@ -229,7 +229,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom20.jpg',
+          src: '/tom20.png',
           alt: 'Tom Kitten bursting the buttons of his fine clothes.',
         },
       ],
@@ -272,7 +272,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom23.jpg',
+          src: '/tom23.png',
           alt: 'Mrs. Tabitha sending the kittens into the garden.',
         },
       ],
@@ -298,7 +298,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom24.jpg',
+          src: '/tom24.png',
           alt: 'Moppet and Mittens walking unsteadily down the garden path.',
         },
       ],
@@ -356,7 +356,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom27.jpg',
+          src: '/tom27.png',
           alt: 'The kittens climbing the rockery with their pinafores back to front.',
         },
       ],
@@ -399,7 +399,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom28.jpg',
+          src: '/tom28.png',
           alt: 'Tom Kitten in pieces at the top of the wall, his hat falling off.',
         },
       ],
@@ -425,7 +425,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom31.jpg',
+          src: '/tom31.png',
           alt: 'Moppet and Mittens trying to pull Tom together.',
         },
       ],
@@ -451,7 +451,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom32.jpg',
+          src: '/tom32.png',
           alt: 'The three Puddle-Ducks marching along the road.',
         },
       ],
@@ -477,7 +477,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom35.jpg',
+          src: '/tom35.png',
           alt: 'The Puddle-Ducks staring up at the kittens.',
         },
       ],
@@ -503,7 +503,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom36.jpg',
+          src: '/tom36.png',
           alt: 'Rebeccah and Jemima Puddle-Duck putting on the hat and tucker.',
         },
       ],
@@ -529,7 +529,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom39.jpg',
+          src: '/tom39.png',
           alt: 'Mittens falling off the wall, with Moppet and Tom following.',
         },
       ],
@@ -572,7 +572,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom40.jpg',
+          src: '/tom40.png',
           alt: 'Mr. Drake Puddle-Duck picking up Tom’s clothes.',
         },
       ],
@@ -604,7 +604,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom43.jpg',
+          src: '/tom43.png',
           alt: 'Mr. Drake Puddle-Duck wearing Tom Kitten’s clothes.',
         },
       ],
@@ -645,7 +645,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom44.jpg',
+          src: '/tom44.png',
           alt: 'The Puddle-Ducks setting off up the road in Tom’s clothes.',
         },
       ],
@@ -671,7 +671,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom47.jpg',
+          src: '/tom47.png',
           alt: 'Mrs. Tabitha finding the kittens on the wall with no clothes on.',
         },
       ],
@@ -697,7 +697,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom48.jpg',
+          src: '/tom48.png',
           alt: 'Mrs. Tabitha pulling the kittens off the wall.',
         },
       ],
@@ -740,7 +740,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom51.jpg',
+          src: '/tom51.png',
           alt: 'Mrs. Tabitha telling her friends the kittens are in bed with the measles.',
         },
       ],
@@ -772,7 +772,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom52.jpg',
+          src: '/tom52.png',
           alt: 'The three kittens making a commotion upstairs.',
         },
       ],
@@ -798,7 +798,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom55.jpg',
+          src: '/tom55.png',
           alt: 'The tea party disturbed by noises overhead.',
         },
       ],
@@ -856,7 +856,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom57.jpg',
+          src: '/tom57.png',
           alt: 'The Puddle-Ducks in a pond as the clothes come off.',
         },
       ],
@@ -888,7 +888,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/tom58.jpg',
+          src: '/tom58.png',
           alt: 'The Puddle-Ducks looking for the lost clothes.',
         },
       ],
