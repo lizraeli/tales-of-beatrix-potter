@@ -9,6 +9,7 @@ The browser reader and offline audio tooling are intentionally separate:
 
 - `packages/book-schema` defines typed book sources and normalized manifests.
 - `packages/browser-engine` is the framework-free browser reader.
+- `packages/gutenberg-import` turns saved Project Gutenberg HTML into a draft `book.ts`.
 - `tools/audio-aligner` prepares page boundaries and word timings from audio.
 - `apps/<story>` contains one Vite book application per story.
 
@@ -120,7 +121,18 @@ page’s audio ends, then turns the page and continues.
 
 ## Authoring another book
 
-Create `apps/<story-id>` as a Vite app with at least:
+A saved Project Gutenberg HTML ebook can be turned into a first-draft
+`book.ts`:
+
+```bash
+npm run import-gutenberg -- path/to/pg.html \
+  --out apps/<story-id>/src/book.ts \
+  --id <story-id>
+```
+
+That copies nearby images into `apps/<story-id>/public` when the output path is
+`src/book.ts`. The result still needs editorial review: alt text, opening
+artwork, and layout. Then create the rest of the Vite app:
 
 - `package.json` depending on `@story-engine/book-schema` and `@story-engine/browser-engine`
 - `vite.config.mjs` that calls `storyAppConfig()` from `scripts/vite-story.mjs`
