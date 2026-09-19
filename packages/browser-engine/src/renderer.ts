@@ -170,6 +170,7 @@ export function createRenderer(
       book.palette,
     );
     background.style.backgroundColor = resolvedBackground;
+    container.style.setProperty('--story-page-background', resolvedBackground);
     container.style.color = textColor
       ? resolveColor(textColor, book.palette)
       : deriveTextColor(resolvedBackground);

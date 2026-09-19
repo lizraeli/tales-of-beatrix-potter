@@ -11,6 +11,7 @@
   --story-control-background: #29261f;
   --story-control-color: #fffdf7;
   --story-control-size: 2.75rem;
+  --story-page-background: #fffaf0;
   position: relative;
   display: flex;
   width: 100%;
@@ -221,12 +222,14 @@
   bottom: 0;
   left: 0;
   display: flex;
+  opacity: 0.95;
   min-height: 4.75rem;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem clamp(1rem, 3vw, 2rem);
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.12));
+  padding-top: 0.4rem;
+  background: var(--story-page-background);
   pointer-events: none;
 }
 
@@ -330,19 +333,27 @@
     animation-duration: 250ms;
   }
 
-  html:active-view-transition-type(page-forward)::view-transition-old(story-text) {
+  html:active-view-transition-type(page-forward)::view-transition-old(
+      story-text
+    ) {
     animation: 250ms ease both story-slide-out-left;
   }
 
-  html:active-view-transition-type(page-forward)::view-transition-new(story-text) {
+  html:active-view-transition-type(page-forward)::view-transition-new(
+      story-text
+    ) {
     animation: 250ms ease both story-slide-in-right;
   }
 
-  html:active-view-transition-type(page-backward)::view-transition-old(story-text) {
+  html:active-view-transition-type(page-backward)::view-transition-old(
+      story-text
+    ) {
     animation: 250ms ease both story-slide-out-right;
   }
 
-  html:active-view-transition-type(page-backward)::view-transition-new(story-text) {
+  html:active-view-transition-type(page-backward)::view-transition-new(
+      story-text
+    ) {
     animation: 250ms ease both story-slide-in-left;
   }
 }

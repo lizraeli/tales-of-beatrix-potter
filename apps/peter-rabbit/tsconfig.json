@@ -3,11 +3,13 @@
   "compilerOptions": {
     "composite": true,
     "noEmit": true,
-    "tsBuildInfoFile": "node_modules/.cache/tsconfig.tsbuildinfo"
+    "tsBuildInfoFile": "node_modules/.cache/tsconfig.tsbuildinfo",
+    "types": [
+      "node"
+    ]
   },
   "include": [
-    "src",
-    "vite.config.ts"
+    "src"
   ],
   "references": [
     {

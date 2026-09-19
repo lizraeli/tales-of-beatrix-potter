@@ -69,7 +69,13 @@ python -m story_audio_aligner align \
   --out path/to/book.json
 ```
 
-Peter Rabbit uses:
+Peter Rabbit, from the repository root:
+
+```bash
+npm run align -- peter-rabbit
+```
+
+or equivalently:
 
 ```bash
 python -m story_audio_aligner align \

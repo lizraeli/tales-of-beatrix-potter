@@ -10,7 +10,7 @@ The browser reader and offline audio tooling are intentionally separate:
 - `packages/book-schema` defines typed book sources and normalized manifests.
 - `packages/browser-engine` is the framework-free browser reader.
 - `tools/audio-aligner` prepares page boundaries and word timings from audio.
-- `apps/peter-rabbit` is the reference book and Vite application.
+- `apps/<story>` contains one Vite book application per story.
 
 ## Requirements
 
@@ -34,6 +34,34 @@ npm run typecheck
 npm run build
 ```
 
+## Stories
+
+Each story lives in `apps/<story-id>` and is expected to provide:
+
+- `src/book.ts` — typed `defineBook(...)` source
+- `recordings.json` — local audio files and the page order they narrate
+- `public/generated/` — compiler and aligner output (`book.source.json`, `book.json`)
+
+Root commands take the story directory name after `--`. If the name is omitted,
+the command lists the stories that currently exist.
+
+```bash
+npm run dev -- peter-rabbit
+npm run compile -- peter-rabbit
+npm run align -- peter-rabbit
+npm run prepare-book -- peter-rabbit
+npm run validate-audio -- peter-rabbit
+```
+
+`npm run dev -- <story>` starts that book’s Vite app and resolves the shared
+engine packages from source, so TypeScript and CSS edits in
+`packages/book-schema` and `packages/browser-engine` reload without a separate
+build. Pass extra aligner flags through after the story name, for example
+`npm run align -- peter-rabbit --force`.
+
+`prepare-book` is named that way because npm treats a script named `prepare` as
+an install lifecycle hook.
+
 ## Align audio
 
 Create a virtual environment inside the aligner package, activate it, and
@@ -46,20 +74,20 @@ source .venv/bin/activate
 pip install -e '.[dev,alignment]'
 ```
 
-Return to the repository root. Keep the virtual environment active, then run
-the aligner as a Python module:
+Return to the repository root. Keep the virtual environment active, then compile
+and align a story:
 
 ```bash
 cd ../..
-npm run peter:compile
+npm run compile -- peter-rabbit
 python -m story_audio_aligner align \
   --book apps/peter-rabbit/public/generated/book.source.json \
   --recordings apps/peter-rabbit/recordings.json \
   --out apps/peter-rabbit/public/generated/book.json
 ```
 
-Pass `--force` to replace an existing `book.json`. After the virtual
-environment exists, `npm run peter:align` is a shortcut for the same command.
+After the virtual environment exists, `npm run align -- peter-rabbit` is a
+shortcut for the same command. Pass `--force` to replace an existing `book.json`.
 
 `python -m story_audio_aligner` works because `pip install -e` registered the
 package in the active environment. You do not need to invoke a binary from
@@ -81,19 +109,34 @@ Audio and generated manifests are ignored by Git.
 Start the reader:
 
 ```bash
-npm run dev
+npm run dev -- peter-rabbit
 ```
 
 The app loads `public/generated/book.json` when aligned narration is available.
 If it is absent or structurally invalid, the same application falls back to the
 typed text-only book. Individual imperfect word timings do not discard the rest
-of the prepared narration. While narration is playing, the reader waits 500ms
-after a page’s audio ends, then turns the page and continues.
+of the prepared narration. While narration is playing, the reader waits after a
+page’s audio ends, then turns the page and continues.
 
 ## Authoring another book
 
-Create a TypeScript module with a default `defineBook(...)` export. Each page
-contains its complete structured blocks and optional media. Compile it with:
+Create `apps/<story-id>` as a Vite app with at least:
+
+- `package.json` depending on `@story-engine/book-schema` and `@story-engine/browser-engine`
+- `vite.config.mjs` that calls `storyAppConfig()` from `scripts/vite-story.mjs`
+- `src/book.ts` whose default export is `defineBook(...)`
+- `src/main.ts` that loads `/generated/book.json` and starts the reader
+- `recordings.json` mapping audio tracks to local files and page IDs
+- `index.html` and any public artwork or narration files
+
+Each page contains its complete structured blocks and optional media. Compile
+with:
+
+```bash
+npm run compile -- <story-id>
+```
+
+or with explicit paths:
 
 ```bash
 npm run book:compile -- path/to/book.ts --out path/to/book.source.json
@@ -101,18 +144,11 @@ npm run book:compile -- path/to/book.ts --out path/to/book.source.json
 
 The compiler generates canonical `narrationText`; do not manually reproduce or
 edit that string. Create a recording manifest which maps declared audio track
-IDs to local files and ordered page IDs. With the aligner virtual environment
-activated, run:
+IDs to local files and ordered page IDs, then use:
 
 ```bash
-python -m story_audio_aligner validate \
-  --book path/to/book.source.json \
-  --recordings path/to/recordings.json
-
-python -m story_audio_aligner align \
-  --book path/to/book.source.json \
-  --recordings path/to/recordings.json \
-  --out path/to/book.json
+npm run validate-audio -- <story-id>
+npm run align -- <story-id>
 ```
 
 The aligner reports pages below the confidence threshold as `lowConfidence`.

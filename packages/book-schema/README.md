@@ -12,6 +12,7 @@ Raw HTML is intentionally unsupported.
 Compile a definition into normalized JSON from the repository root:
 
 ```bash
+npm run compile -- <story-id>
 npm run book:compile -- path/to/book.ts --out path/to/book.source.json
 ```
 
