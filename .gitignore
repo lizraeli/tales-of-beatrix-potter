@@ -10,10 +10,9 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 
-# Generated book artifacts and local narration recordings.
+# Generated book artifacts
 *.source.json
-apps/peter-rabbit/public/generated/
-apps/peter-rabbit/public/audio/*.mp3
+apps/*/public/generated/
 examples/*/book.json
 examples/*/audio/*.mp3
 tools/audio-aligner/.cache/
