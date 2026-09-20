@@ -70,7 +70,6 @@ body {
 
   .peter-page--illustrated .story-text {
     max-width: 100%;
-    padding: 1rem;
     border-radius: 0.5rem;
     background: rgba(255, 250, 240, 0.9);
   }
