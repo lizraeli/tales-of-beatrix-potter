@@ -1,25 +1,22 @@
 # Story Engine
 
-Story Engine is a monorepo for building tap-based web books with synchronized
-narration. Books render one complete page at a time, navigate through accessible
-left/right edge controls or the keyboard, and can highlight each word as a
-prepared recording plays.
+Story Engine is a monorepo for tap-based web books with synchronized narration. The user turns the page with taps or the keyboard, and when a prepared recording exists, the reader plays it and highlights each word as it plays.
 
-The browser reader and offline audio tooling are intentionally separate:
+Each story is a small Vite app under `apps/`. The shared pieces live in `packages/`:
 
-- `packages/book-schema` defines typed book sources and normalized manifests.
-- `packages/browser-engine` is the framework-free browser reader.
-- `packages/gutenberg-import` turns saved Project Gutenberg HTML into a draft `book.ts`.
-- `tools/audio-aligner` prepares page boundaries and word timings from audio.
-- `apps/<story>` contains one Vite book application per story.
+- `book-schema` — typed `book.ts` sources and the compiled JSON manifest
+- `browser-engine` — the tap-based book reader
+- `gutenberg-import` — turns saved Project Gutenberg HTML into a draft `book.ts`
+- `tools/audio-aligner` — offline CTC alignment; writes word timings into `book.json`
+
+The browser loads static files from `public/`.
 
 ## Requirements
 
-- Node.js 22.12 or newer
-- Python 3.12 (PyTorch for the aligner is not currently installed on 3.13)
-- FFmpeg on `PATH` (used by the CTC aligner to decode MP3s)
-- ImageMagick `magick` on `PATH` (optional; used to knock white paper out of illustrations)
-- Enough local disk space for PyTorch and the CTC alignment model
+- Node.js 22.12+
+- Python 3.12 for the aligner (PyTorch)
+- FFmpeg on `PATH` (the aligner uses it to decode MP3s)
+- ImageMagick `magick` on `PATH` (optional — converts illustration backgrounds to transparency)
 
 On macOS:
 
@@ -27,158 +24,206 @@ On macOS:
 brew install ffmpeg imagemagick
 ```
 
-## Install and test
+Clone the repo, then:
 
 ```bash
 npm install
-npm test
-npm run typecheck
-npm run build
 ```
 
-## Stories
+## Try a book locally
 
-Each story lives in `apps/<story-id>` and is expected to provide:
-
-- `src/book.ts` — typed `defineBook(...)` source, including `audioTracks` when narration exists
-- `public/generated/` — compiler and aligner output (`book.source.json`, `recordings.json`, `book.json`)
-
-Root commands take the story directory name after `--`. If the name is omitted,
-the command lists the stories that currently exist.
+Stories are picked by name. Omitting the name lists what exists:
 
 ```bash
 npm run dev -- peter-rabbit
-npm run compile -- peter-rabbit
-npm run align -- peter-rabbit
-npm run prepare-book -- peter-rabbit
-npm run validate-audio -- peter-rabbit
-npm run transparent-images -- peter-rabbit
+npm run dev -- tom-kitten
 ```
 
-`npm run dev -- <story>` starts that book’s Vite app and resolves the shared
-engine packages from source, so TypeScript and CSS edits in
-`packages/book-schema` and `packages/browser-engine` reload without a separate
-build. Pass extra aligner flags through after the story name, for example
-`npm run align -- peter-rabbit --force`. `npm run transparent-images -- <story>`
-converts JPEG/GIF plates in that story’s `public/` directory to transparent
-PNGs and rewrites matching paths in `book.ts`. Pass `--keep-originals` to leave
-the source files in place.
+That starts the story’s Vite dev server (usually http://localhost:5173). In dev, the shared packages resolve from source, so edits to `packages/browser-engine` or `packages/book-schema` reload without a separate build step.
 
-`prepare-book` is named that way because npm treats a script named `prepare` as
-an install lifecycle hook.
+The reader tries to load `/generated/book.json` first. If that file is missing or broken, it falls back to the text-only book compiled from `src/book.ts`. A few bad word timings will still leave the play button available; the rest of the narration still loads.
 
-## Align audio
+## Story commands
 
-Create a virtual environment inside the aligner package, activate it, and
-install the package plus its alignment extras:
+Most repo commands take the story id after `--`:
+
+```bash
+npm run dev -- <story>
+npm run compile -- <story>
+npm run align -- <story>
+npm run prepare-book -- <story>      # compile + align
+npm run validate-audio -- <story>
+npm run transparent-images -- <story>
+```
+
+Examples:
+
+```bash
+npm run compile -- tom-kitten
+npm run align -- tom-kitten --force
+npm run transparent-images -- tom-kitten --keep-originals
+```
+
+The script is named `prepare-book` rather than `prepare` so npm does not run it as an install lifecycle hook.
+
+## Build a book for the web
+
+A story app is a static site. The build expects prepared assets in `public/` — images, audio, and (for narration) `public/generated/book.json`.
+
+```bash
+npm run compile -- tom-kitten
+npm run align -- tom-kitten          # skip if book.json is already up to date
+npm run build --workspace @story-engine/tom-kitten
+```
+
+The output is in `apps/tom-kitten/dist/`. Upload that folder to any static host (Netlify, Cloudflare Pages, S3, nginx, etc.).
+
+To preview the build locally:
+
+```bash
+npm run preview --workspace @story-engine/tom-kitten
+```
+
+Preview requires an HTTP server because the reader fetches `/generated/book.json` at runtime.
+
+To build everything in the monorepo (both stories plus the packages):
+
+```bash
+npm run build
+```
+
+That runs `build` in every workspace. To build one story, use `--workspace` as above.
+
+**Subpath hosting:** asset URLs are rooted at `/` (`/audio/...`, `/generated/book.json`). For a URL like `example.com/books/tom-kitten/`, set Vite’s `base` in that app’s config first.
+
+## Align audio (one-time setup)
+
+The aligner runs in a Python venv inside `tools/audio-aligner`. Set this up once:
 
 ```bash
 cd tools/audio-aligner
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -e '.[dev,alignment]'
+cd ../..
 ```
 
-Return to the repository root. Keep the virtual environment active, then compile
-and align a story:
+Keep that venv active when aligning. From the repo root:
 
 ```bash
-cd ../..
-npm run compile -- peter-rabbit
-python -m story_audio_aligner align \
-  --book apps/peter-rabbit/public/generated/book.source.json \
-  --recordings apps/peter-rabbit/public/generated/recordings.json \
-  --out apps/peter-rabbit/public/generated/book.json
+npm run compile -- tom-kitten
+npm run align -- tom-kitten
 ```
 
-After the virtual environment exists, `npm run align -- peter-rabbit` is a
-shortcut for the same command. Pass `--force` to replace an existing `book.json`.
+Compile writes `public/generated/book.source.json` and, when the book declares `audioTracks`, also `public/generated/recordings.json`. Align reads those and writes `public/generated/book.json` with page boundaries and word timings.
 
-`python -m story_audio_aligner` works because `pip install -e` registered the
-package in the active environment. You do not need to invoke a binary from
-inside `.venv/bin`.
+If `book.json` already exists, pass `--force` to replace it:
 
-Model downloads may also require a Hugging Face access token.
+```bash
+npm run align -- tom-kitten --force
+```
 
-## Peter Rabbit
+The aligner can also be invoked directly (same as `npm run align`):
 
-The authored book is in `apps/peter-rabbit/src/book.ts`. Its recording manifest
-maps all pages to one local narration:
+```bash
+python -m story_audio_aligner align \
+  --book apps/tom-kitten/public/generated/book.source.json \
+  --recordings apps/tom-kitten/public/generated/recordings.json \
+  --out apps/tom-kitten/public/generated/book.json
+```
+
+Model downloads may need a Hugging Face token. Pages the aligner marks as `lowConfidence` should be checked against the recording before publishing.
+
+## What goes in a story folder
+
+Each story under `apps/<story-id>/` looks roughly like this:
 
 ```text
-apps/peter-rabbit/public/audio/peter_rabbit.mp3
+apps/tom-kitten/
+  src/book.ts              # the book (defineBook)
+  src/main.ts              # starts the reader
+  public/                  # static assets (copied into dist/ on build)
+    tom04.png              # illustrations
+    audio/                 # narration MP3
+    generated/
+      book.source.json     # compiled text manifest (from compile)
+      recordings.json      # maps audio file → page ids (from compile)
+      book.json            # text + word timings (from align)
 ```
 
-Audio and generated manifests are ignored by Git.
+In `book.ts`, declare narration with `audioTracks`:
 
-Start the reader:
+```ts
+audioTracks: [
+  {
+    id: 'story',
+    src: '/audio/childrensshortworks021_tomkitten_tk_64kb.mp3',
+  },
+],
+```
+
+Place the MP3 at `public/audio/...` to match that URL. Compile writes `recordings.json` from the track and page list. Hand-edit the manifest only when audio is split across multiple files.
+
+Audio and generated manifests are gitignored. Keep them locally or in the deploy pipeline.
+
+## Adding a new book
+
+**1. Draft from Gutenberg HTML** (optional):
 
 ```bash
-npm run dev -- peter-rabbit
+npm run import-gutenberg -- path/to/pg14837-images.html \
+  --out apps/my-story/src/book.ts \
+  --id my-story
 ```
 
-The app loads `public/generated/book.json` when aligned narration is available.
-If it is absent or structurally invalid, the same application falls back to the
-typed text-only book. Individual imperfect word timings do not discard the rest
-of the prepared narration. While narration is playing, the reader waits after a
-page’s audio ends, then turns the page and continues.
+This produces a first-pass `book.ts` and copies images into `public/`. The draft still needs editorial work: trim front matter, fix image pairing, polish alt text.
 
-## Authoring another book
-
-A saved Project Gutenberg HTML ebook can be turned into a first-draft
-`book.ts`:
+**2. Convert JPEG plate backgrounds to transparency:**
 
 ```bash
-npm run import-gutenberg -- path/to/pg.html \
-  --out apps/<story-id>/src/book.ts \
-  --id <story-id>
+npm run transparent-images -- my-story
 ```
 
-That copies nearby images into `apps/<story-id>/public` when the output path is
-`src/book.ts`. The result still needs editorial review: alt text, opening
-artwork, and layout. After the JPEG plates are in `public/`, knock out the
-white paper and switch `book.ts` paths to PNG with:
+**3. Scaffold the Vite app** — copy an existing story (`peter-rabbit` or `tom-kitten`): `package.json`, `vite.config.mjs`, `index.html`, `src/main.ts`, `src/style.css`. Wire `vite.config.mjs` through `storyAppConfig()` from `scripts/vite-story.mjs`.
+
+**4. Add narration** — add an MP3 under `public/audio/`, add `audioTracks` to `book.ts`, then compile and align as above.
+
+**5. Run it:**
 
 ```bash
-npm run transparent-images -- <story-id>
+npm run dev -- my-story
 ```
 
-Pass `--keep-originals` to leave the JPEG/GIF files in place. Then create the
-rest of the Vite app:
+## Peter Rabbit and Tom Kitten
 
-- `package.json` depending on `@story-engine/book-schema` and `@story-engine/browser-engine`
-- `vite.config.mjs` that calls `storyAppConfig()` from `scripts/vite-story.mjs`
-- `src/book.ts` whose default export is `defineBook(...)`
-- `src/main.ts` that loads `/generated/book.json` and starts the reader
-- `index.html` and any public artwork or narration files
+Both are fully wired examples:
 
-Each page contains its complete structured blocks and optional media. Compile
-with:
+| Story        | App folder              | Package name                    |
+|--------------|-------------------------|---------------------------------|
+| Peter Rabbit | `apps/peter-rabbit`     | `@story-engine/peter-rabbit`    |
+| Tom Kitten   | `apps/tom-kitten`       | `@story-engine/tom-kitten`      |
+
+Peter Rabbit’s narration is a single MP3 mapped to all 34 pages. Tom Kitten has 37 pages and a LibriVox recording. Extra intro or outro in the MP3 can misalign the first and last pages; trimming the audio to story-only often improves alignment.
+
+## Tests and typecheck
+
+From the repo root:
 
 ```bash
-npm run compile -- <story-id>
+npm test
+npm run typecheck
 ```
 
-or with explicit paths:
+Per-workspace, same pattern as build:
 
 ```bash
-npm run book:compile -- path/to/book.ts --out path/to/book.source.json
+npm run test --workspace @story-engine/book-schema
+npm run typecheck --workspace @story-engine/tom-kitten
 ```
 
-The compiler generates canonical `narrationText`; do not manually reproduce or
-edit that string. When the book declares a single `audioTracks` entry whose
-`src` is a public URL (`/audio/...`), compile also writes
-`public/generated/recordings.json` mapping that file onto every page. Then use:
+## More detail
 
-```bash
-npm run validate-audio -- <story-id>
-npm run align -- <story-id>
-```
-
-The aligner reports pages below the confidence threshold as `lowConfidence`.
-Review those pages against the recording before publishing. Character offsets
-in the result are page-relative; timestamps are absolute within the referenced
-track, allowing a single recording to span an entire story.
-
-See `packages/book-schema/README.md`, `packages/browser-engine/README.md`, and
-`tools/audio-aligner/README.md` for package-level details.
+- `packages/book-schema/README.md` — authoring, `narrationText`, compile output
+- `packages/browser-engine/README.md` — reader API and behavior
+- `packages/gutenberg-import/README.md` — importer flags and limits
+- `tools/audio-aligner/README.md` — aligner CLI, recording manifest format
