@@ -39,9 +39,29 @@ npm run dev -- peter-rabbit
 npm run dev -- tom-kitten
 ```
 
-That starts the story’s Vite dev server (usually http://localhost:5173). In dev, the shared packages resolve from source, so edits to `packages/browser-engine` or `packages/book-schema` reload without a separate build step.
+Each story is served under its id (http://localhost:5173/peter-rabbit/, http://localhost:5173/tom-kitten/). In dev, the shared packages resolve from source, so edits to `packages/browser-engine` or `packages/book-schema` reload without a separate build step.
 
-The reader tries to load `/generated/book.json` first. If that file is missing or broken, it falls back to the text-only book compiled from `src/book.ts`. A few bad word timings will still leave the play button available; the rest of the narration still loads.
+The reader loads `generated/book.json` from that story’s base path. If that file is missing or broken, it falls back to the text-only book compiled from `src/book.ts`. A few bad word timings will still leave the play button available; the rest of the narration still loads.
+
+## Gallery
+
+`apps/gallery` is the combined site’s home page. It lists every story that has a `src/book.ts`. The catalog is generated from those books (`id`, `title`, `author`, opening cover) and written to `apps/gallery/public/library.json`.
+
+```bash
+npm run catalog
+npm run dev --workspace @story-engine/gallery
+```
+
+That shows the grid at http://localhost:5173/. Cover images are served from each story’s `public/` folder. Opening a card needs the assembled site (the gallery dev server does not compile each reader).
+
+Build one static tree — gallery at `/`, each story at `/<story-id>/`:
+
+```bash
+npm run build-site
+npm run preview-site
+```
+
+The output is `dist/`. Upload that folder to a static host. Add a new story by creating `apps/<story-id>/` as today; the next `build-site` includes it in the catalog.
 
 ## Story commands
 
@@ -76,25 +96,23 @@ npm run align -- tom-kitten          # skip if book.json is already up to date
 npm run build --workspace @story-engine/tom-kitten
 ```
 
-The output is in `apps/tom-kitten/dist/`. Upload that folder to any static host (Netlify, Cloudflare Pages, S3, nginx, etc.).
+The output is in `apps/tom-kitten/dist/`. That build is rooted at `/tom-kitten/`. For a site that includes the gallery and every story, use `npm run build-site` (see Gallery above).
 
-To preview the build locally:
+To preview one story:
 
 ```bash
 npm run preview --workspace @story-engine/tom-kitten
 ```
 
-Preview requires an HTTP server because the reader fetches `/generated/book.json` at runtime.
+Open the story path (http://localhost:4173/tom-kitten/). Preview requires an HTTP server because the reader fetches `generated/book.json` at runtime.
 
-To build everything in the monorepo (both stories plus the packages):
+To build every workspace package (not the combined site):
 
 ```bash
 npm run build
 ```
 
 That runs `build` in every workspace. To build one story, use `--workspace` as above.
-
-**Subpath hosting:** asset URLs are rooted at `/` (`/audio/...`, `/generated/book.json`). For a URL like `example.com/books/tom-kitten/`, set Vite’s `base` in that app’s config first.
 
 ## Align audio - requires setuop
 
@@ -184,7 +202,7 @@ This produces a first-pass `book.ts` and copies images into `public/`. The draft
 npm run transparent-images -- my-story
 ```
 
-**3. Scaffold the Vite app** — copy an existing story (`peter-rabbit` or `tom-kitten`): `package.json`, `vite.config.mjs`, `index.html`, `src/main.ts`, `src/style.css`. Wire `vite.config.mjs` through `storyAppConfig()` from `scripts/vite-story.mjs`.
+**3. Scaffold the Vite app** — copy an existing story (`peter-rabbit` or `tom-kitten`): `package.json`, `vite.config.mjs`, `index.html`, `src/main.ts`, `src/style.css`. Wire `vite.config.mjs` through `storyAppConfig()` from `scripts/vite-story.mjs`. The Vite `base` is `/<folder-name>/` so the story can sit next to the gallery.
 
 **4. Add narration** — add an MP3 under `public/audio/`, add `audioTracks` to `book.ts`, then compile and align as above.
 
@@ -200,6 +218,7 @@ Both are fully wired examples:
 
 | Story        | App folder              | Package name                    |
 |--------------|-------------------------|---------------------------------|
+| Gallery      | `apps/gallery`          | `@story-engine/gallery`         |
 | Peter Rabbit | `apps/peter-rabbit`     | `@story-engine/peter-rabbit`    |
 | Tom Kitten   | `apps/tom-kitten`       | `@story-engine/tom-kitten`      |
 

@@ -13,6 +13,7 @@ __pycache__/
 # Generated book artifacts
 *.source.json
 apps/*/public/generated/
+apps/gallery/public/library.json
 examples/*/book.json
 examples/*/audio/*.mp3
 tools/audio-aligner/.cache/

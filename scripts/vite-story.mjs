@@ -5,10 +5,16 @@ import { defineConfig } from 'vite';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-export function storyAppConfig() {
+export function storyAppConfig(options = {}) {
+  const appDir = path.basename(process.cwd());
+  const base = options.base ?? `/${appDir}/`;
+
   return defineConfig({
+    base,
+    plugins: options.plugins,
     server: {
       port: 5173,
+      open: base,
       fs: {
         allow: [repoRoot],
       },

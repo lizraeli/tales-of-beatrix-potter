@@ -1,10 +1,6 @@
 import { createStoryEngine } from '@story-engine/browser-engine';
 import '@story-engine/browser-engine/styles.css';
-import {
-  assertValidBookManifest,
-  compileBook,
-  validateBookManifest,
-} from '@story-engine/book-schema';
+import { loadStoryBook } from '@story-engine/book-schema';
 
 import bookDefinition from './book';
 import './style.css';
@@ -14,32 +10,7 @@ if (!app) {
   throw new Error('Missing #app container');
 }
 
-async function loadBook() {
-  try {
-    const response = await fetch('/generated/book.json', { cache: 'no-store' });
-    if (!response.ok) {
-      throw new Error(`Prepared book returned ${response.status}`);
-    }
-    const preparedBook: unknown = await response.json();
-    const issues = validateBookManifest(preparedBook);
-    if (issues.length > 0) {
-      console.warn(
-        'Prepared book has word-timing issues; loading narration anyway.',
-        issues,
-      );
-    }
-    assertValidBookManifest(preparedBook);
-    return preparedBook;
-  } catch (error) {
-    console.info(
-      'Prepared narration is unavailable; loading the text-only book.',
-      error,
-    );
-    return compileBook(bookDefinition);
-  }
-}
-
-const book = await loadBook();
+const book = await loadStoryBook(bookDefinition, import.meta.env.BASE_URL);
 const engine = createStoryEngine({
   container: app,
   book,

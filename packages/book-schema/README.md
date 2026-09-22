@@ -38,6 +38,9 @@ whole-story track onto every page and writes `recordings.json` next to
 `book.source.json`, resolving `/audio/story.mp3` to the file in `public/`.
 Hand-write a recordings manifest only when pages are split across files.
 
+Reader apps prefix those public URLs with Vite’s `base` at load time so a story
+can be served from `/<story-id>/` on a combined site.
+
 An alignment tool may add a page `audio` object containing a track ID, page
 bounds, confidence/status, and word timings. Character offsets are page-relative;
 timestamps are absolute within the referenced track.

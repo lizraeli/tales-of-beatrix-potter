@@ -15,6 +15,19 @@ export {
   validateBookDefinition,
 } from './validation.js';
 export {
+  loadStoryBook,
+} from './load-story-book.js';
+export {
+  LIBRARY_SCHEMA_VERSION,
+  libraryEntryFromManifest,
+  resolveBookPublicUrls,
+  resolvePublicSrc,
+  serializeLibraryCatalog,
+  type LibraryCatalog,
+  type LibraryCover,
+  type LibraryStory,
+} from './library.js';
+export {
   BOOK_SCHEMA_VERSION,
   RECORDINGS_SCHEMA_VERSION,
   type AlignmentStatus,
