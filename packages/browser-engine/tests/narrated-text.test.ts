@@ -1,8 +1,31 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { renderNarratedBlocks } from '../src/narrated-text';
 import { findActiveWordIndex } from '../src/timings';
 import { makeBook } from './fixtures';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+function mockRect(
+  element: HTMLElement,
+  rect: Pick<DOMRect, 'top' | 'bottom'>,
+): void {
+  vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({
+    x: 0,
+    y: rect.top,
+    width: 100,
+    height: rect.bottom - rect.top,
+    top: rect.top,
+    right: 100,
+    bottom: rect.bottom,
+    left: 0,
+    toJSON() {
+      return {};
+    },
+  });
+}
 
 describe('narrated text', () => {
   it('finds active words using half-open timing ranges', () => {
@@ -58,5 +81,62 @@ describe('narrated text', () => {
 
     narration.update(900);
     expect(container.querySelector('.story-word--active')).toBeNull();
+  });
+
+  it('scrolls a word into view when it sits behind the overlay', () => {
+    const page = makeBook({ audio: true }).pages[0]!;
+    const container = document.createElement('article');
+    const scrollContainer = document.createElement('main');
+    const overlay = document.createElement('footer');
+    scrollContainer.appendChild(container);
+
+    const narration = renderNarratedBlocks({
+      container,
+      blocks: page.blocks,
+      timings: page.audio!.wordTimings,
+      sizeMap: { body: '20px' },
+      scrollContainer,
+      overlay,
+    });
+
+    const word = container.querySelector<HTMLElement>('[data-word-index="1"]')!;
+    const scrollIntoView = vi.fn();
+    word.scrollIntoView = scrollIntoView;
+    mockRect(scrollContainer, { top: 0, bottom: 800 });
+    mockRect(overlay, { top: 700, bottom: 800 });
+    mockRect(word, { top: 720, bottom: 748 });
+
+    narration.update(500);
+    expect(scrollIntoView).toHaveBeenCalledWith({
+      block: 'center',
+      behavior: 'smooth',
+    });
+  });
+
+  it('leaves a word in place when it is above the overlay', () => {
+    const page = makeBook({ audio: true }).pages[0]!;
+    const container = document.createElement('article');
+    const scrollContainer = document.createElement('main');
+    const overlay = document.createElement('footer');
+    scrollContainer.appendChild(container);
+
+    const narration = renderNarratedBlocks({
+      container,
+      blocks: page.blocks,
+      timings: page.audio!.wordTimings,
+      sizeMap: { body: '20px' },
+      scrollContainer,
+      overlay,
+    });
+
+    const word = container.querySelector<HTMLElement>('[data-word-index="1"]')!;
+    const scrollIntoView = vi.fn();
+    word.scrollIntoView = scrollIntoView;
+    mockRect(scrollContainer, { top: 0, bottom: 800 });
+    mockRect(overlay, { top: 700, bottom: 800 });
+    mockRect(word, { top: 400, bottom: 428 });
+
+    narration.update(500);
+    expect(scrollIntoView).not.toHaveBeenCalled();
   });
 });

@@ -8,15 +8,17 @@ import type {
 import { findActiveWordIndex } from './timings.js';
 import { resolveSize } from './theme.js';
 
-function markedNode(text: string, marks: readonly InlineMark[] | undefined): Node {
+function markedNode(
+  text: string,
+  marks: readonly InlineMark[] | undefined,
+): Node {
   let node: Node = document.createTextNode(text);
   for (const mark of marks ?? []) {
-    const wrapper = document.createElement(
-      mark === 'strong' ? 'strong' : 'em',
-    );
+    const wrapper = document.createElement(mark === 'strong' ? 'strong' : 'em');
     wrapper.appendChild(node);
     node = wrapper;
   }
+
   return node;
 }
 
@@ -33,6 +35,7 @@ function appendTextRun(
     if (timing.charEnd <= runStart || timing.charStart >= runEnd) {
       continue;
     }
+
     boundaries.add(Math.max(0, timing.charStart - runStart));
     boundaries.add(Math.min(run.text.length, timing.charEnd - runStart));
   }
@@ -65,9 +68,11 @@ function createBlockElement(block: NormalizedTextBlock): HTMLElement {
   if (block.kind === 'heading') {
     return document.createElement('h2');
   }
+
   if (block.kind === 'quote') {
     return document.createElement('blockquote');
   }
+
   return document.createElement('p');
 }
 
@@ -76,18 +81,35 @@ export type RenderedNarration = {
   clear: () => void;
 };
 
+function readingBottom({
+  scrollContainer,
+  overlay,
+}: {
+  scrollContainer: HTMLElement;
+  overlay?: HTMLElement | undefined;
+}): number {
+  const scrollBottom = scrollContainer.getBoundingClientRect().bottom;
+  if (!overlay || overlay.hidden) {
+    return scrollBottom - 50;
+  }
+
+  return Math.min(scrollBottom - 50, overlay.getBoundingClientRect().top);
+}
+
 export function renderNarratedBlocks({
   container,
   blocks,
   timings,
   sizeMap,
   scrollContainer,
+  overlay,
 }: {
   container: HTMLElement;
   blocks: readonly NormalizedTextBlock[];
   timings: readonly WordTiming[];
   sizeMap: Readonly<Record<string, string>>;
   scrollContainer: HTMLElement;
+  overlay?: HTMLElement;
 }): RenderedNarration {
   container.replaceChildren();
   let characterOffset = 0;
@@ -123,6 +145,7 @@ export function renderNarratedBlocks({
         characterOffset += content.text.length;
       }
     }
+
     container.appendChild(element);
     if (blockIndex < blocks.length - 1) {
       characterOffset += 2;
@@ -135,9 +158,12 @@ export function renderNarratedBlocks({
     if (index < 0) {
       return;
     }
+
     container
       .querySelectorAll<HTMLElement>(`[data-word-index="${index}"]`)
-      .forEach((element) => element.classList.toggle('story-word--active', active));
+      .forEach((element) =>
+        element.classList.toggle('story-word--active', active),
+      );
   }
 
   return {
@@ -154,14 +180,18 @@ export function renderNarratedBlocks({
       const activeElement = container.querySelector<HTMLElement>(
         `[data-word-index="${activeIndex}"]`,
       );
-      if (!activeElement || typeof activeElement.scrollIntoView !== 'function') {
+      if (
+        !activeElement ||
+        typeof activeElement.scrollIntoView !== 'function'
+      ) {
         return;
       }
+
       const activeRect = activeElement.getBoundingClientRect();
       const scrollRect = scrollContainer.getBoundingClientRect();
       if (
         activeRect.top < scrollRect.top ||
-        activeRect.bottom > scrollRect.bottom
+        activeRect.bottom > readingBottom({ scrollContainer, overlay })
       ) {
         activeElement.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }

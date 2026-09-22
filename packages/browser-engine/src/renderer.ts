@@ -154,6 +154,18 @@ export function createRenderer(
   let renderedNarration: RenderedNarration | null = null;
   let activePageClasses: string[] = [];
 
+  function syncToolbarHeight(): void {
+    const height = footer.hidden ? 0 : footer.offsetHeight;
+    container.style.setProperty('--story-toolbar-height', `${height}px`);
+  }
+
+  const toolbarObserver =
+    typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(syncToolbarHeight);
+  toolbarObserver?.observe(footer);
+  syncToolbarHeight();
+
   function setPageClasses(className?: string): void {
     for (const activeClass of activePageClasses) {
       container.classList.remove(activeClass);
@@ -180,6 +192,7 @@ export function createRenderer(
     previous.hidden = !visible;
     next.hidden = !visible;
     footer.hidden = !visible;
+    syncToolbarHeight();
   }
 
   function renderOpening(opening: OpeningScreen): void {
@@ -237,6 +250,7 @@ export function createRenderer(
         timings: page.audio?.wordTimings ?? [],
         sizeMap,
         scrollContainer: main,
+        overlay: footer,
       });
 
       main.scrollTop = 0;
@@ -275,6 +289,7 @@ export function createRenderer(
     destroy() {
       renderedNarration?.clear();
       textFitter.destroy();
+      toolbarObserver?.disconnect();
       container.replaceChildren();
       container.classList.remove('story-engine', ...activePageClasses);
       delete container.dataset.book;
@@ -284,6 +299,7 @@ export function createRenderer(
       delete container.dataset.textAlign;
       delete container.dataset.verticalAlign;
       container.style.removeProperty('color');
+      container.style.removeProperty('--story-toolbar-height');
     },
   };
 }
