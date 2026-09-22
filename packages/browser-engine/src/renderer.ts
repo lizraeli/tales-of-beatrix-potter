@@ -209,6 +209,9 @@ export function createRenderer(
     text.replaceChildren();
     text.className = 'story-text story-opening';
     delete container.dataset.page;
+    delete container.dataset.layout;
+    delete container.dataset.textAlign;
+    delete container.dataset.verticalAlign;
     container.dataset.opening = 'true';
     showReadingControls(false);
 

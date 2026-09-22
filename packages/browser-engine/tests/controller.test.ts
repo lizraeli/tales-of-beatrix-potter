@@ -71,6 +71,59 @@ describe('story controller', () => {
     expect(library?.getAttribute('href')).toBe('/');
   });
 
+  it('clears page layout attributes when returning to the cover', () => {
+    const container = createContainer();
+    const book = makeBook({ opening: true });
+    book.pages[0] = {
+      ...book.pages[0]!,
+      layout: 'illustrated',
+      media: [
+        {
+          type: 'image',
+          role: 'illustration',
+          src: './images/page.png',
+          alt: 'Page illustration',
+        },
+      ],
+    };
+    const engine = createStoryEngine({ container, book });
+    engines.push(engine);
+    engine.start();
+
+    container.querySelector<HTMLButtonElement>('.story-start')?.click();
+    expect(container.dataset.layout).toBe('illustrated');
+
+    engine.home();
+
+    expect(container.dataset.opening).toBe('true');
+    expect(container.dataset.layout).toBeUndefined();
+    expect(container.dataset.textAlign).toBeUndefined();
+    expect(container.dataset.verticalAlign).toBeUndefined();
+    expect(container.dataset.page).toBeUndefined();
+  });
+
+  it('sets data-layout to illustrated for illustrated pages', () => {
+    const container = createContainer();
+    const book = makeBook();
+    book.pages[0] = {
+      ...book.pages[0]!,
+      layout: 'illustrated',
+      media: [
+        {
+          type: 'image',
+          role: 'illustration',
+          src: './images/page.png',
+          alt: 'Page illustration',
+        },
+      ],
+    };
+    const engine = createStoryEngine({ container, book });
+    engines.push(engine);
+    engine.start();
+
+    expect(container.dataset.layout).toBe('illustrated');
+  });
+
   it('renders the opening illustration in the cover text flow', () => {
     const container = createContainer();
     const book = makeBook({ opening: true });

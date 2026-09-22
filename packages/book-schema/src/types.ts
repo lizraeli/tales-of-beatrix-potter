@@ -58,7 +58,7 @@ export type VideoMedia = MediaBase & {
 
 export type PageMedia = ImageMedia | VideoMedia;
 
-export type PageLayout = 'full' | 'prose' | 'narrow';
+export type PageLayout = 'full' | 'prose' | 'narrow' | 'illustrated';
 export type VerticalAlign = 'top' | 'center';
 
 export type PageDefinition = {

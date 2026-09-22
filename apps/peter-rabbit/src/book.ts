@@ -13,7 +13,7 @@ export default defineBook({
     ink: '#27231d',
   },
   sizeMap: {
-    lg: 'clamp(1.25rem, 3vw, 2.15rem)',
+    lg: 'clamp(1.2rem, 2.5vw, 2rem)',
     large: 'clamp(1.8rem, 5vw, 3.5rem)',
   },
   opening: {
@@ -86,7 +86,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -97,7 +97,6 @@ export default defineBook({
           alt: 'The rabbit family beneath the roots of a fir tree.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-03',
@@ -112,7 +111,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -123,7 +122,6 @@ export default defineBook({
           alt: 'Mrs. Rabbit warning her children about Mr. McGregor.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-04',
@@ -138,7 +136,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -149,7 +147,6 @@ export default defineBook({
           alt: 'Mrs. Rabbit setting out with her basket and umbrella.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-05',
@@ -164,7 +161,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -175,7 +172,6 @@ export default defineBook({
           alt: 'Mrs. Rabbit walking through the wood to the baker.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-06',
@@ -190,7 +186,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -201,7 +197,6 @@ export default defineBook({
           alt: 'Flopsy, Mopsy, and Cotton-tail gathering blackberries.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-07',
@@ -216,7 +211,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -227,7 +222,6 @@ export default defineBook({
           alt: 'Peter Rabbit squeezing beneath the garden gate.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-08',
@@ -242,7 +236,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -253,7 +247,6 @@ export default defineBook({
           alt: 'Peter eating vegetables in Mr. McGregor’s garden.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-09',
@@ -268,7 +261,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -279,7 +272,6 @@ export default defineBook({
           alt: 'Peter looking among the garden plants for parsley.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-10',
@@ -294,7 +286,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -305,7 +297,6 @@ export default defineBook({
           alt: 'Peter encountering Mr. McGregor in the garden.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-11',
@@ -320,7 +311,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -331,7 +322,6 @@ export default defineBook({
           alt: 'Mr. McGregor chasing Peter with a rake.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-12',
@@ -346,7 +336,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -357,7 +347,6 @@ export default defineBook({
           alt: 'A frightened Peter running through the garden.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-13',
@@ -389,7 +378,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'top',
       media: [
@@ -400,7 +389,6 @@ export default defineBook({
           alt: 'Peter caught by his jacket buttons in a gooseberry net.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-15',
@@ -415,7 +403,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -426,7 +414,6 @@ export default defineBook({
           alt: 'Sparrows encouraging Peter to free himself.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-16',
@@ -441,7 +428,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -452,7 +439,6 @@ export default defineBook({
           alt: 'Peter escaping as Mr. McGregor approaches with a sieve.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-17',
@@ -467,7 +453,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -478,7 +464,6 @@ export default defineBook({
           alt: 'Peter hiding in a watering can inside the tool shed.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-18',
@@ -493,7 +478,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -504,7 +489,6 @@ export default defineBook({
           alt: 'Mr. McGregor searching beneath flowerpots.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-19',
@@ -519,7 +503,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -530,7 +514,6 @@ export default defineBook({
           alt: 'Peter fleeing Mr. McGregor after sneezing.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-20',
@@ -562,7 +545,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -573,7 +556,6 @@ export default defineBook({
           alt: 'A damp and exhausted Peter resting.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-22',
@@ -605,7 +587,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -616,7 +598,6 @@ export default defineBook({
           alt: 'An old mouse carrying peas and beans.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-24',
@@ -648,7 +629,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'top',
       media: [
@@ -659,7 +640,6 @@ export default defineBook({
           alt: 'A white cat watching goldfish beside the pond.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-26',
@@ -674,7 +654,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'top',
       media: [
@@ -685,7 +665,6 @@ export default defineBook({
           alt: 'Peter peeping over a wheelbarrow toward the gate.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-27',
@@ -700,7 +679,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -711,7 +690,6 @@ export default defineBook({
           alt: 'Peter running toward safety beyond the garden gate.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-28',
@@ -726,7 +704,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -737,7 +715,6 @@ export default defineBook({
           alt: 'Peter’s jacket and shoes hung as a scarecrow.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-29',
@@ -769,7 +746,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'top',
       media: [
@@ -780,7 +757,6 @@ export default defineBook({
           alt: 'Peter returning home exhausted to the rabbit hole.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-31',
@@ -795,7 +771,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -806,7 +782,6 @@ export default defineBook({
           alt: 'Peter tucked into bed while his mother tends him.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
     {
       id: 'page-32',
@@ -859,7 +834,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -870,7 +845,6 @@ export default defineBook({
           alt: 'Flopsy, Mopsy, and Cotton-tail eating their supper.',
         },
       ],
-      className: 'peter-page--illustrated',
     },
   ],
 });

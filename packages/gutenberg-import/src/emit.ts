@@ -24,7 +24,7 @@ export function toBookDefinition(imported: GutenbergImport): BookDefinition {
       })),
       background: 'paper',
       color: 'ink',
-      layout: page.asset ? 'prose' : hasLineBreaks ? 'narrow' : 'prose',
+      layout: page.asset ? 'illustrated' : hasLineBreaks ? 'narrow' : 'prose',
       textAlign: hasLineBreaks && !page.asset ? 'center' : 'left',
       verticalAlign: 'center',
     };
@@ -38,7 +38,6 @@ export function toBookDefinition(imported: GutenbergImport): BookDefinition {
           alt: page.asset.alt,
         },
       ];
-      definition.className = 'illustrated';
     }
 
     return definition;
@@ -56,7 +55,7 @@ export function toBookDefinition(imported: GutenbergImport): BookDefinition {
       ink: '#27231d',
     },
     sizeMap: {
-      lg: 'clamp(1.25rem, 3vw, 2.15rem)',
+      lg: 'clamp(1.2rem, 2.5vw, 2rem)',
       large: 'clamp(1.8rem, 5vw, 3.5rem)',
     },
     opening: {
@@ -123,7 +122,10 @@ function printValue(value: unknown, indent: number): string {
       return '{}';
     }
     const fields = entries
-      .map(([key, entry]) => `${inner}${printKey(key)}: ${printValue(entry, indent + 1)},`)
+      .map(
+        ([key, entry]) =>
+          `${inner}${printKey(key)}: ${printValue(entry, indent + 1)},`,
+      )
       .join('\n');
     return `{\n${fields}\n${pad}}`;
   }

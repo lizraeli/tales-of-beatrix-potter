@@ -13,7 +13,7 @@ export default defineBook({
     ink: '#27231d',
   },
   sizeMap: {
-    lg: 'clamp(1.25rem, 3vw, 2.15rem)',
+    lg: 'clamp(1.2rem, 2.5vw, 2rem)',
     large: 'clamp(1.8rem, 5vw, 3.5rem)',
   },
   opening: {
@@ -49,7 +49,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -60,7 +60,6 @@ export default defineBook({
           alt: 'Mittens, Tom Kitten, and Moppet playing on the doorstep.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-02',
@@ -107,7 +106,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -118,7 +117,6 @@ export default defineBook({
           alt: 'Mrs. Tabitha scrubbing Moppet’s face.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-05',
@@ -131,7 +129,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -142,7 +140,6 @@ export default defineBook({
           alt: 'Mrs. Tabitha brushing Mittens.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-06',
@@ -157,7 +154,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -168,7 +165,6 @@ export default defineBook({
           alt: 'Mrs. Tabitha combing Tom Kitten’s tail and whiskers.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-07',
@@ -198,7 +194,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -209,7 +205,6 @@ export default defineBook({
           alt: 'Mrs. Tabitha taking clothes from a chest of drawers to dress Tom.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-09',
@@ -224,7 +219,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -235,7 +230,6 @@ export default defineBook({
           alt: 'Tom Kitten bursting the buttons of his fine clothes.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-10',
@@ -267,7 +261,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -278,7 +272,6 @@ export default defineBook({
           alt: 'Mrs. Tabitha sending the kittens into the garden.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-12',
@@ -293,7 +286,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -304,7 +297,6 @@ export default defineBook({
           alt: 'Moppet and Mittens walking unsteadily down the garden path.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-13',
@@ -351,7 +343,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -362,7 +354,6 @@ export default defineBook({
           alt: 'The kittens climbing the rockery with their pinafores back to front.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-16',
@@ -394,7 +385,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -405,7 +396,6 @@ export default defineBook({
           alt: 'Tom Kitten in pieces at the top of the wall, his hat falling off.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-18',
@@ -420,7 +410,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -431,7 +421,6 @@ export default defineBook({
           alt: 'Moppet and Mittens trying to pull Tom together.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-19',
@@ -446,7 +435,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -457,7 +446,6 @@ export default defineBook({
           alt: 'The three Puddle-Ducks marching along the road.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-20',
@@ -472,7 +460,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -483,7 +471,6 @@ export default defineBook({
           alt: 'The Puddle-Ducks staring up at the kittens.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-21',
@@ -498,7 +485,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -509,7 +496,6 @@ export default defineBook({
           alt: 'Rebeccah and Jemima Puddle-Duck putting on the hat and tucker.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-22',
@@ -524,7 +510,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -535,7 +521,6 @@ export default defineBook({
           alt: 'Mittens falling off the wall, with Moppet and Tom following.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-23',
@@ -567,7 +552,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -578,7 +563,6 @@ export default defineBook({
           alt: 'Mr. Drake Puddle-Duck picking up Tom’s clothes.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-25',
@@ -599,7 +583,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -610,7 +594,6 @@ export default defineBook({
           alt: 'Mr. Drake Puddle-Duck wearing Tom Kitten’s clothes.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-26',
@@ -640,7 +623,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -651,7 +634,6 @@ export default defineBook({
           alt: 'The Puddle-Ducks setting off up the road in Tom’s clothes.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-28',
@@ -666,7 +648,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -677,7 +659,6 @@ export default defineBook({
           alt: 'Mrs. Tabitha finding the kittens on the wall with no clothes on.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-29',
@@ -692,7 +673,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -703,7 +684,6 @@ export default defineBook({
           alt: 'Mrs. Tabitha pulling the kittens off the wall.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-30',
@@ -735,7 +715,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -746,7 +726,6 @@ export default defineBook({
           alt: 'Mrs. Tabitha telling her friends the kittens are in bed with the measles.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-32',
@@ -767,7 +746,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -778,7 +757,6 @@ export default defineBook({
           alt: 'The three kittens making a commotion upstairs.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-33',
@@ -793,7 +771,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -804,7 +782,6 @@ export default defineBook({
           alt: 'The tea party disturbed by noises overhead.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-34',
@@ -851,7 +828,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -862,7 +839,6 @@ export default defineBook({
           alt: 'The Puddle-Ducks in a pond as the clothes come off.',
         },
       ],
-      className: 'illustrated',
     },
     {
       id: 'page-37',
@@ -883,7 +859,7 @@ export default defineBook({
       ],
       background: 'paper',
       color: 'ink',
-      layout: 'prose',
+      layout: 'illustrated',
       textAlign: 'left',
       verticalAlign: 'center',
       media: [
@@ -894,7 +870,6 @@ export default defineBook({
           alt: 'The Puddle-Ducks looking for the lost clothes.',
         },
       ],
-      className: 'illustrated',
     },
   ],
 });

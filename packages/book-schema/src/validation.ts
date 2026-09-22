@@ -4,7 +4,7 @@ const IDENTIFIER_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const BLOCK_KINDS = new Set(['paragraph', 'heading', 'quote']);
 const INLINE_MARKS = new Set(['emphasis', 'strong']);
 const MEDIA_ROLES = new Set(['background', 'illustration']);
-const PAGE_LAYOUTS = new Set(['full', 'prose', 'narrow']);
+const PAGE_LAYOUTS = new Set(['full', 'prose', 'narrow', 'illustrated']);
 const TEXT_ALIGNS = new Set(['left', 'center', 'right']);
 const VERTICAL_ALIGNS = new Set(['top', 'center']);
 
@@ -220,7 +220,7 @@ function validatePage(
     value.layout !== undefined &&
     !PAGE_LAYOUTS.has(String(value.layout))
   ) {
-    issues.push(`${path}.layout must be "full", "prose", or "narrow"`);
+    issues.push(`${path}.layout must be "full", "prose", "narrow", or "illustrated"`);
   }
   if (
     value.textAlign !== undefined &&

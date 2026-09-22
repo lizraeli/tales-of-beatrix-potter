@@ -67,7 +67,7 @@ describe('Gutenberg import', () => {
     const source = await readFile(outPath, 'utf8');
     expect(source).toContain("import { defineBook } from '@story-engine/book-schema'");
     expect(source).toContain("id: \"sample-rabbit\"");
-    expect(source).toContain('className: "illustrated"');
+    expect(source).toContain('layout: "illustrated"');
   });
 
   it('refuses to overwrite an existing book without --force', async () => {
