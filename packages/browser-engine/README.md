@@ -24,7 +24,9 @@ engine.start();
 
 The engine validates the manifest before rendering. Page IDs are used as stable
 URL fragments. Left and right edge buttons, ArrowLeft, ArrowRight, and Space
-navigate; controls and links never trigger page turns.
+navigate; controls and links never trigger page turns. Pass `libraryHref` to
+show an “All stories” link on the cover that returns to the gallery (for
+example `'/'` on the combined site).
 
 Narrated pages seek to their prepared start time when Play is pressed and stop
 at their end time. Changing pages with the edge controls or keyboard always

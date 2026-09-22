@@ -16,5 +16,6 @@ const engine = createStoryEngine({
   book,
   autoAdvanceOnAudioEnd: true,
   autoAdvanceDelayMs: 1000,
+  libraryHref: '/',
 });
 engine.start();

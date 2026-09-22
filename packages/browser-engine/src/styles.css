@@ -186,6 +186,16 @@
   font-weight: 500;
 }
 
+.story-library {
+  display: block;
+  margin-top: 1rem;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .story-nav {
   position: absolute;
   z-index: 4;
@@ -290,6 +300,7 @@
 }
 
 .story-start:focus-visible,
+.story-library:focus-visible,
 .story-restart:focus-visible,
 .story-audio:focus-visible,
 .story-title:focus-visible,

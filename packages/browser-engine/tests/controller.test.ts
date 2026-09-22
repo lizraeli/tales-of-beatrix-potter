@@ -39,6 +39,7 @@ describe('story controller', () => {
     expect(container.querySelector('.story-opening__title')?.textContent).toBe(
       'Test Book',
     );
+    expect(container.querySelector('.story-library')).toBeNull();
     expect(container.querySelector<HTMLButtonElement>('.story-nav--next')?.hidden).toBe(
       true,
     );
@@ -53,6 +54,21 @@ describe('story controller', () => {
 
     container.querySelector<HTMLButtonElement>('.story-nav--previous')?.click();
     expect(engine.getState().pageId).toBe('page-1');
+  });
+
+  it('links the cover back to the library when libraryHref is set', () => {
+    const container = createContainer();
+    const engine = createStoryEngine({
+      container,
+      book: makeBook({ opening: true }),
+      libraryHref: '/',
+    });
+    engines.push(engine);
+    engine.start();
+
+    const library = container.querySelector<HTMLAnchorElement>('.story-library');
+    expect(library?.textContent).toBe('All stories');
+    expect(library?.getAttribute('href')).toBe('/');
   });
 
   it('supports stable deep links and keyboard navigation', () => {

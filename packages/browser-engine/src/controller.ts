@@ -15,6 +15,7 @@ export type StoryEngineOptions = {
   audioPlayer?: AudioPlayer;
   autoAdvanceOnAudioEnd?: boolean;
   autoAdvanceDelayMs?: number;
+  libraryHref?: string;
 };
 
 export type StoryEngineState = {
@@ -49,6 +50,7 @@ export function createStoryEngine({
   audioPlayer = new AudioPlayer(),
   autoAdvanceOnAudioEnd = false,
   autoAdvanceDelayMs,
+  libraryHref,
 }: StoryEngineOptions): StoryEngine {
   assertValidBookManifest(input);
   const book: BookManifest = input;
@@ -235,7 +237,7 @@ export function createStoryEngine({
     onHome: home,
     onRestart: restart,
     onToggleAudio: () => audioPlayer.toggle(),
-  });
+  }, { ...(libraryHref ? { libraryHref } : {}) });
 
   const unsubscribeAudio = audioPlayer.subscribe((state) => {
     renderer.setAudioState(state);

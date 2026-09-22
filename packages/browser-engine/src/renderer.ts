@@ -73,10 +73,15 @@ function renderMedia(container: HTMLElement, mediaItems: readonly PageMedia[]): 
   }
 }
 
+export type RendererOptions = {
+  libraryHref?: string;
+};
+
 export function createRenderer(
   container: HTMLElement,
   book: BookManifest,
   callbacks: RendererCallbacks,
+  options: RendererOptions = {},
 ): StoryRenderer {
   container.classList.add('story-engine');
   container.dataset.book = book.id;
@@ -223,6 +228,15 @@ export function createRenderer(
     start.textContent = opening.startLabel ?? 'Begin';
     start.addEventListener('click', callbacks.onStart, { once: true });
     text.appendChild(start);
+
+    if (options.libraryHref) {
+      const library = document.createElement('a');
+      library.className = 'story-library';
+      library.href = options.libraryHref;
+      library.textContent = 'All stories';
+      text.appendChild(library);
+    }
+
     main.scrollTop = 0;
   }
 
