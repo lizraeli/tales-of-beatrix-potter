@@ -205,7 +205,7 @@ export function createRenderer(
     renderedNarration = null;
     setPageClasses();
     setColors(opening.background, opening.color);
-    renderMedia(media, opening.media ? [opening.media] : []);
+    renderMedia(media, []);
     text.replaceChildren();
     text.className = 'story-text story-opening';
     delete container.dataset.page;
@@ -235,6 +235,14 @@ export function createRenderer(
       library.href = options.libraryHref;
       library.textContent = 'All stories';
       text.appendChild(library);
+    }
+
+    if (opening.media) {
+      const illustration = document.createElement('img');
+      illustration.className = 'story-opening__media';
+      illustration.src = opening.media.src;
+      illustration.alt = opening.media.alt;
+      text.appendChild(illustration);
     }
 
     main.scrollTop = 0;

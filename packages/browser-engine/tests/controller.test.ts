@@ -71,6 +71,25 @@ describe('story controller', () => {
     expect(library?.getAttribute('href')).toBe('/');
   });
 
+  it('renders the opening illustration in the cover text flow', () => {
+    const container = createContainer();
+    const book = makeBook({ opening: true });
+    book.opening!.media = {
+      type: 'image',
+      role: 'illustration',
+      src: './images/cover.png',
+      alt: 'Cover illustration',
+    };
+    const engine = createStoryEngine({ container, book });
+    engines.push(engine);
+    engine.start();
+
+    const illustration = container.querySelector<HTMLImageElement>('.story-opening__media');
+    expect(illustration?.getAttribute('src')).toBe('./images/cover.png');
+    expect(illustration?.closest('.story-opening')).not.toBeNull();
+    expect(container.querySelector('.story-media-layer img')).toBeNull();
+  });
+
   it('supports stable deep links and keyboard navigation', () => {
     history.replaceState(null, '', '#page-2');
     const container = createContainer();

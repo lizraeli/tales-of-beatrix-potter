@@ -1,76 +1,24 @@
 :root {
-  font-family: Georgia, 'Times New Roman', serif;
-  color: #27231d;
-  background: #fffaf0;
+  color-scheme: light;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  font-size: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  line-height: 1.55;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 html,
 body,
 #app {
-  width: 100%;
-  height: 100%;
-  margin: 0;
+  min-height: 100%;
 }
 
 body {
-  overflow: hidden;
+  margin: 0;
 }
 
-#app {
-  --story-font-family: Georgia, 'Times New Roman', serif;
-  --story-highlight: rgba(224, 156, 45, 0.42);
-  --story-control-background: darkgray;
-  --story-control-color: #fffaf0;
-}
-
-#app[data-opening='true'] .story-main {
-  padding-top: 4rem;
-  padding-bottom: min(48vh, 27rem);
-}
-
-#app[data-opening='true'] .story-media--illustration {
-  top: auto;
-  bottom: 1rem;
-  height: min(44vh, 24rem);
-}
-
-.peter-page--illustrated .story-main {
-  padding-right: max(52vw, 28rem);
-  padding-left: clamp(5rem, 10vw, 10rem);
-}
-
-.peter-page--illustrated .story-text {
-  max-width: 34rem;
-}
-
-.peter-page--illustrated .story-media--illustration {
-  right: 2vw;
-  left: auto;
-  width: 52vw;
-  height: calc(100% - 10rem);
-}
-
-@media (max-width: 50rem) {
-  #app[data-opening='true'] .story-main {
-    padding-inline: 4.25rem;
-  }
-
-  .peter-page--illustrated .story-media--illustration {
-    top: 0.5rem;
-    right: 4.25rem;
-    bottom: auto;
-    left: 4.25rem;
-    width: calc(100% - 8.5rem);
-    height: 42vh;
-  }
-
-  .peter-page--illustrated .story-main {
-    padding: calc(42vh + 1.5rem) 4.25rem 6rem;
-  }
-
-  .peter-page--illustrated .story-text {
-    max-width: 100%;
-    border-radius: 0.5rem;
-    background: rgba(255, 250, 240, 0.9);
-  }
+.story-text {
+  max-width: 36rem;
 }

@@ -90,6 +90,24 @@
   view-transition-name: story-text;
 }
 
+.story-engine[data-opening='true'] .story-text {
+  margin-top: 0;
+  margin-bottom: auto;
+}
+
+.story-engine[data-opening='true'] .story-main {
+  padding-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+.story-opening__media {
+  display: block;
+  width: 100%;
+  max-height: min(44vh, 24rem);
+  margin: 2rem auto 0;
+  object-fit: contain;
+}
+
 .story-engine[data-vertical-align='top'] .story-text {
   margin-top: 0;
   margin-bottom: auto;
@@ -154,7 +172,7 @@
 
 .story-opening__title {
   margin: 0;
-  font-size: clamp(1.5rem, 8vw, 6rem);
+  font-size: clamp(1.5rem, 8vw, 4rem);
   line-height: 1;
 }
 
