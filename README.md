@@ -51,7 +51,7 @@ Most repo commands take the story id after `--`:
 npm run dev -- <story>
 npm run compile -- <story>
 npm run align -- <story>
-npm run prepare-book -- <story>      # compile + align
+npm run prepare-book -- <story>      # compile and align
 npm run validate-audio -- <story>
 npm run transparent-images -- <story>
 ```
@@ -96,7 +96,7 @@ That runs `build` in every workspace. To build one story, use `--workspace` as a
 
 **Subpath hosting:** asset URLs are rooted at `/` (`/audio/...`, `/generated/book.json`). For a URL like `example.com/books/tom-kitten/`, set Vite’s `base` in that app’s config first.
 
-## Align audio (one-time setup)
+## Align audio - requires setuop
 
 The aligner runs in a Python venv inside `tools/audio-aligner`. Set this up once:
 

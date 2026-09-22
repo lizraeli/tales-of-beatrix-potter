@@ -32,7 +32,7 @@ export default defineBook({
   audioTracks: [
     {
       id: 'story',
-      src: '/audio/childrensshortworks021_tomkitten_tk_64kb.mp3',
+      src: '/audio/peterrabbitandothertales_02_potter_128kb.mp3',
     },
   ],
   pages: [
