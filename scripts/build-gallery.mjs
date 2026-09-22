@@ -7,7 +7,10 @@ import { fileURLToPath } from 'node:url';
 
 import { listStories, writeLibraryCatalog } from './catalog.mjs';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+);
 const siteRoot = path.join(repoRoot, 'dist');
 
 function run(command, args) {
@@ -33,7 +36,12 @@ process.stdout.write(
   `Catalog: ${catalog.stories.length} stories → ${path.relative(repoRoot, outPath)}\n`,
 );
 
-let code = await run('npm', ['run', 'build', '--workspace', '@story-engine/gallery']);
+let code = await run('npm', [
+  'run',
+  'build',
+  '--workspace',
+  '@story-engine/gallery',
+]);
 if (code !== 0) {
   process.exit(code);
 }
@@ -64,4 +72,4 @@ for (const storyId of listStories()) {
   );
 }
 
-process.stdout.write(`Site written to ${siteRoot}\n`);
+process.stdout.write(`Gallery created in ${siteRoot}\n`);

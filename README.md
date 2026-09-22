@@ -57,11 +57,11 @@ That shows the grid at http://localhost:5173/. Cover images are served from each
 Build one static tree — gallery at `/`, each story at `/<story-id>/`:
 
 ```bash
-npm run build-site
-npm run preview-site
+npm run build-gallery
+npm run preview-gallery
 ```
 
-The output is `dist/`. Upload that folder to a static host. Add a new story by creating `apps/<story-id>/` as today; the next `build-site` includes it in the catalog.
+The output is `dist/`. Upload that folder to a static host. Add a new story by creating `apps/<story-id>/` as today; the next `build-gallery` includes it in the catalog.
 
 ## Story commands
 
@@ -96,7 +96,7 @@ npm run align -- tom-kitten          # skip if book.json is already up to date
 npm run build --workspace @story-engine/tom-kitten
 ```
 
-The output is in `apps/tom-kitten/dist/`. That build is rooted at `/tom-kitten/`. For a site that includes the gallery and every story, use `npm run build-site` (see Gallery above).
+The output is in `apps/tom-kitten/dist/`. That build is rooted at `/tom-kitten/`. For a site that includes the gallery and every story, use `npm run build-gallery` (see Gallery above).
 
 To preview one story:
 
@@ -106,7 +106,7 @@ npm run preview --workspace @story-engine/tom-kitten
 
 Open the story path (http://localhost:4173/tom-kitten/). Preview requires an HTTP server because the reader fetches `generated/book.json` at runtime.
 
-To build every workspace package (not the combined site):
+To build every workspace package (not the combined gallery):
 
 ```bash
 npm run build
