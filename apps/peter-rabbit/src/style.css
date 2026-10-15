@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  font-family:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   font-size: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
   line-height: 1.55;
   font-kerning: normal;
@@ -16,10 +17,15 @@ body {
 }
 
 #app {
-  --story-font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  --story-font-family:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
   --story-highlight: rgba(224, 156, 45, 0.42);
   --story-control-background: darkgray;
   --story-control-color: #fffaf0;
+}
+
+:root {
+  --story-page-transition-duration: 750ms;
 }
 
 .story-text {

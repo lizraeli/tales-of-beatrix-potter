@@ -16,6 +16,17 @@ body {
   box-sizing: border-box;
 }
 
+:root {
+  --story-page-transition-duration: 250ms;
+  --story-page-transition-easing: ease;
+  --story-page-transition-forward-old: story-slide-out-left;
+  --story-page-transition-forward-new: story-slide-in-right;
+  --story-page-transition-backward-old: story-slide-out-right;
+  --story-page-transition-backward-new: story-slide-in-left;
+  --story-page-transition-media-old: story-fade-out;
+  --story-page-transition-media-new: story-fade-in;
+}
+
 .story-engine {
   --story-font-family: Georgia, 'Times New Roman', serif;
   --story-highlight: rgba(255, 194, 72, 0.45);
@@ -23,6 +34,7 @@ body {
   --story-control-color: #fffdf7;
   --story-control-size: 2.25rem;
   --story-page-background: #fffaf0;
+
   position: relative;
   display: flex;
   width: 100%;
@@ -411,13 +423,28 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-group(story-background),
   ::view-transition-old(story-background),
   ::view-transition-new(story-background),
-  ::view-transition-group(story-media),
   ::view-transition-old(story-media),
   ::view-transition-new(story-media) {
-    animation-duration: 250ms;
+    animation-duration: var(--story-page-transition-duration);
+    animation-timing-function: var(--story-page-transition-easing);
+    animation-fill-mode: both;
+  }
+
+  ::view-transition-old(story-background),
+  ::view-transition-old(story-media) {
+    animation-name: var(--story-page-transition-media-old);
+  }
+
+  ::view-transition-new(story-background),
+  ::view-transition-new(story-media) {
+    animation-name: var(--story-page-transition-media-new);
+  }
+
+  ::view-transition-group(story-background),
+  ::view-transition-group(story-media) {
+    animation-duration: var(--story-page-transition-duration);
   }
 
   ::view-transition-group(story-toolbar),
@@ -430,26 +457,42 @@ body {
   html:active-view-transition-type(page-forward)::view-transition-old(
       story-text
     ) {
-    animation: 250ms ease both story-slide-out-left;
+    animation-name: var(--story-page-transition-forward-old);
+    animation-duration: var(--story-page-transition-duration);
+    animation-timing-function: var(--story-page-transition-easing);
+    animation-fill-mode: both;
   }
 
   html:active-view-transition-type(page-forward)::view-transition-new(
       story-text
     ) {
-    animation: 250ms ease both story-slide-in-right;
+    animation-name: var(--story-page-transition-forward-new);
+    animation-duration: var(--story-page-transition-duration);
+    animation-timing-function: var(--story-page-transition-easing);
+    animation-fill-mode: both;
   }
 
   html:active-view-transition-type(page-backward)::view-transition-old(
       story-text
     ) {
-    animation: 250ms ease both story-slide-out-right;
+    animation-name: var(--story-page-transition-backward-old);
+    animation-duration: var(--story-page-transition-duration);
+    animation-timing-function: var(--story-page-transition-easing);
+    animation-fill-mode: both;
   }
 
   html:active-view-transition-type(page-backward)::view-transition-new(
       story-text
     ) {
-    animation: 250ms ease both story-slide-in-left;
+    animation-name: var(--story-page-transition-backward-new);
+    animation-duration: var(--story-page-transition-duration);
+    animation-timing-function: var(--story-page-transition-easing);
+    animation-fill-mode: both;
   }
+}
+
+::view-transition-group(story-text) {
+  animation-duration: var(--story-page-transition-duration);
 }
 
 @keyframes story-slide-out-left {
@@ -476,6 +519,18 @@ body {
 @keyframes story-slide-in-left {
   from {
     transform: translateX(-12%);
+    opacity: 0;
+  }
+}
+
+@keyframes story-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes story-fade-in {
+  from {
     opacity: 0;
   }
 }
