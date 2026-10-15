@@ -114,7 +114,7 @@ npm run build
 
 That runs `build` in every workspace. To build one story, use `--workspace` as above.
 
-## Align audio - requires setuop
+## Align audio - requires setup
 
 The aligner runs in a Python venv inside `tools/audio-aligner`. Set this up once:
 
@@ -202,7 +202,7 @@ This produces a first-pass `book.ts` and copies images into `public/`. The draft
 npm run transparent-images -- my-story
 ```
 
-**3. Scaffold the Vite app** — copy an existing story (`peter-rabbit` or `tom-kitten`): `package.json`, `vite.config.mjs`, `index.html`, `src/main.ts`, `src/style.css`. Wire `vite.config.mjs` through `storyAppConfig()` from `scripts/vite-story.mjs`. The Vite `base` is `/<folder-name>/` so the story can sit next to the gallery.
+**3. Scaffold the Vite app** — copy an existing story (`peter-rabbit` or `tom-kitten`): `package.json`, `vite.config.mjs`, `index.html`, `src/main.ts`, `src/style.css`. Wire `vite.config.mjs` through `storyAppConfig()` from `scripts/vite-story.mjs`. The Vite `base` is `/<folder-name>/` so the story can sit next to the gallery. `src/style.css` holds the story's typography and theme: set `--story-*` colour and font variables on `#app`, and page-transition variables (`--story-page-transition-*`) on `:root`. Layout for illustrated pages comes from the engine via `layout: 'illustrated'` in `book.ts`; see `packages/browser-engine/README.md` for the full list of variables.
 
 **4. Add narration** — add an MP3 under `public/audio/`, add `audioTracks` to `book.ts`, then compile and align as above.
 

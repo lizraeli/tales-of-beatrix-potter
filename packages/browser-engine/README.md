@@ -38,8 +38,8 @@ shared by many pages reuse the same browser audio element.
 
 ## Styling
 
-Import the provided stylesheet, then override custom properties on the reader
-container:
+Import the provided stylesheet, then override custom properties. Theme
+variables go on the reader container:
 
 ```css
 #app {
@@ -49,6 +49,52 @@ container:
   --story-control-color: #29261f;
 }
 ```
+
+### Page transitions
+
+Page turns use the View Transitions API. The `::view-transition-*`
+pseudo-elements hang off the document root, not the reader container, so they
+only see custom properties declared on `:root`. The engine sets its defaults on
+`:root`; override them on `:root` as well. Values set on `#app` are ignored by
+the transition.
+
+```css
+:root {
+  --story-page-transition-duration: 400ms;
+  --story-page-transition-easing: ease-in-out;
+}
+```
+
+| Variable | Default | Applies to |
+|----------|---------|------------|
+| `--story-page-transition-duration` | `250ms` | Text, background, illustrations |
+| `--story-page-transition-easing` | `ease` | Same |
+| `--story-page-transition-forward-old` | `story-slide-out-left` | Outgoing text when going forward |
+| `--story-page-transition-forward-new` | `story-slide-in-right` | Incoming text when going forward |
+| `--story-page-transition-backward-old` | `story-slide-out-right` | Outgoing text when going back |
+| `--story-page-transition-backward-new` | `story-slide-in-left` | Incoming text when going back |
+| `--story-page-transition-media-old` | `story-fade-out` | Outgoing background / illustration |
+| `--story-page-transition-media-new` | `story-fade-in` | Incoming background / illustration |
+
+Built-in `@keyframes` names you can assign: `story-slide-out-left`,
+`story-slide-in-right`, `story-slide-out-right`, `story-slide-in-left`,
+`story-fade-out`, `story-fade-in`. Use `none` to disable an animation on that
+layer. Set the outgoing and incoming names as a pair; mixing a fade with a
+slide leaves both snapshots visible at once.
+
+Fade-only text (no slide):
+
+```css
+:root {
+  --story-page-transition-forward-old: story-fade-out;
+  --story-page-transition-forward-new: story-fade-in;
+  --story-page-transition-backward-old: story-fade-out;
+  --story-page-transition-backward-new: story-fade-in;
+}
+```
+
+Transitions are skipped when the visitor prefers reduced motion, on deep links,
+and on restart.
 
 The default UI includes focusable controls, page announcements, media
 alternative text, and reduced-motion fallbacks.
