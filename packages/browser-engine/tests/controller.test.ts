@@ -208,10 +208,14 @@ describe('story controller', () => {
 
     const play = container.querySelector<HTMLButtonElement>('.story-audio')!;
     expect(play.hidden).toBe(false);
+    expect(play.querySelectorAll('svg')).toHaveLength(2);
+    expect(play.dataset.playing).toBe('false');
     play.click();
     await Promise.resolve();
     expect(audio.play).toHaveBeenCalled();
     expect(play.getAttribute('aria-pressed')).toBe('true');
+    expect(play.dataset.playing).toBe('true');
+    expect(play.getAttribute('aria-label')).toBe('Pause narration');
 
     container.querySelector<HTMLButtonElement>('.story-nav--next')?.click();
     expect(audio.pause).toHaveBeenCalled();

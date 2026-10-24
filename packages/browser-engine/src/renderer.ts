@@ -6,20 +6,14 @@ import type {
 } from '@story-engine/book-schema';
 
 import type { AudioPlayerState } from './audio-player.js';
+import { PAUSE_ICON, PLAY_ICON } from './icons.js';
 import {
   renderNarratedBlocks,
   type RenderedNarration,
 } from './narrated-text.js';
 import { createTextFitter } from './text-fit.js';
-import {
-  buildSizeMap,
-  deriveTextColor,
-  resolveColor,
-} from './theme.js';
-import {
-  withPageTransition,
-  type PageDirection,
-} from './view-transition.js';
+import { buildSizeMap, deriveTextColor, resolveColor } from './theme.js';
+import { withPageTransition, type PageDirection } from './view-transition.js';
 
 export type RendererCallbacks = {
   onStart: () => void;
@@ -50,7 +44,10 @@ function createButton(className: string, label: string): HTMLButtonElement {
   return button;
 }
 
-function renderMedia(container: HTMLElement, mediaItems: readonly PageMedia[]): void {
+function renderMedia(
+  container: HTMLElement,
+  mediaItems: readonly PageMedia[],
+): void {
   container.replaceChildren();
   for (const media of mediaItems) {
     if (media.type === 'video') {
@@ -101,7 +98,10 @@ export function createRenderer(
   text.className = 'story-text';
   main.appendChild(text);
 
-  const previous = createButton('story-nav story-nav--previous', 'Previous page');
+  const previous = createButton(
+    'story-nav story-nav--previous',
+    'Previous page',
+  );
   previous.innerHTML = '<span aria-hidden="true">‹</span>';
   previous.addEventListener('click', callbacks.onPrevious);
 
@@ -120,7 +120,8 @@ export function createRenderer(
   actions.className = 'story-toolbar__actions';
 
   const audio = createButton('story-audio', 'Play narration');
-  audio.textContent = '▶';
+  audio.innerHTML = PLAY_ICON + PAUSE_ICON;
+  audio.dataset.playing = 'false';
   audio.addEventListener('click', callbacks.onToggleAudio);
 
   const restart = createButton('story-restart', 'Read again');
@@ -293,7 +294,7 @@ export function createRenderer(
   }
 
   function setAudioState(state: Readonly<AudioPlayerState>): void {
-    audio.textContent = state.isPlaying ? '❚❚' : '▶';
+    audio.dataset.playing = String(state.isPlaying);
     audio.setAttribute(
       'aria-label',
       state.isPlaying ? 'Pause narration' : 'Play narration',
@@ -301,7 +302,8 @@ export function createRenderer(
     audio.title = state.isPlaying ? 'Pause narration' : 'Play narration';
     audio.dataset.buffering = String(state.isBuffering);
     audio.setAttribute('aria-pressed', String(state.isPlaying));
-    audioStatus.textContent = state.error ?? (state.isBuffering ? 'Buffering narration' : '');
+    audioStatus.textContent =
+      state.error ?? (state.isBuffering ? 'Buffering narration' : '');
   }
 
   return {
