@@ -25,7 +25,6 @@ body {
 }
 
 :root {
-  --story-page-transition-duration: 750ms;
 }
 
 .story-text {

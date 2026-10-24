@@ -18,7 +18,7 @@ body {
 
 :root {
   --story-page-transition-duration: 250ms;
-  --story-page-transition-easing: ease;
+  --story-page-transition-easing: ease-in;
   --story-page-transition-forward-old: story-slide-out-left;
   --story-page-transition-forward-new: story-slide-in-right;
   --story-page-transition-backward-old: story-slide-out-right;
@@ -102,6 +102,7 @@ body {
   scroll-padding-bottom: var(--story-toolbar-height, 6rem);
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  view-transition-name: story-text;
 }
 
 .story-text {
@@ -110,7 +111,6 @@ body {
   line-height: 1.55;
   text-align: left;
   text-wrap: pretty;
-  view-transition-name: story-text;
 }
 
 .story-engine[data-opening='true'] .story-text {
