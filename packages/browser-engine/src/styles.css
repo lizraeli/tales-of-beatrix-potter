@@ -18,10 +18,10 @@ body {
 
 :root {
   --story-page-transition-duration: 250ms;
-  --story-page-transition-easing: ease-in;
-  --story-page-transition-forward-old: story-slide-out-left;
+  --story-page-transition-easing: ease-in-out;
+  --story-page-transition-forward-old: story-hide;
   --story-page-transition-forward-new: story-slide-in-right;
-  --story-page-transition-backward-old: story-slide-out-right;
+  --story-page-transition-backward-old: story-hide;
   --story-page-transition-backward-new: story-slide-in-left;
   --story-page-transition-media-old: story-fade-out;
   --story-page-transition-media-new: story-fade-in;
@@ -366,6 +366,11 @@ body {
   outline-offset: 3px;
 }
 
+.story-main:focus,
+.story-main:focus-visible {
+  outline: none;
+}
+
 .story-visually-hidden {
   position: absolute;
   width: 1px;
@@ -497,28 +502,28 @@ body {
 
 @keyframes story-slide-out-left {
   to {
-    transform: translateX(-12%);
+    transform: translateX(-10%);
     opacity: 0;
   }
 }
 
 @keyframes story-slide-in-right {
   from {
-    transform: translateX(12%);
+    transform: translateX(10%);
     opacity: 0;
   }
 }
 
 @keyframes story-slide-out-right {
   to {
-    transform: translateX(12%);
+    transform: translateX(10%);
     opacity: 0;
   }
 }
 
 @keyframes story-slide-in-left {
   from {
-    transform: translateX(-12%);
+    transform: translateX(-10%);
     opacity: 0;
   }
 }
@@ -532,6 +537,16 @@ body {
 @keyframes story-fade-in {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes story-hide {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: hidden;
   }
 }
 

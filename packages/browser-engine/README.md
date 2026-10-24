@@ -68,19 +68,34 @@ the transition.
 | Variable | Default | Applies to |
 |----------|---------|------------|
 | `--story-page-transition-duration` | `250ms` | Text, background, illustrations |
-| `--story-page-transition-easing` | `ease` | Same |
-| `--story-page-transition-forward-old` | `story-slide-out-left` | Outgoing text when going forward |
+| `--story-page-transition-easing` | `ease-in-out` | Same |
+| `--story-page-transition-forward-old` | `story-hide` | Outgoing text when going forward |
 | `--story-page-transition-forward-new` | `story-slide-in-right` | Incoming text when going forward |
-| `--story-page-transition-backward-old` | `story-slide-out-right` | Outgoing text when going back |
+| `--story-page-transition-backward-old` | `story-hide` | Outgoing text when going back |
 | `--story-page-transition-backward-new` | `story-slide-in-left` | Incoming text when going back |
 | `--story-page-transition-media-old` | `story-fade-out` | Outgoing background / illustration |
 | `--story-page-transition-media-new` | `story-fade-in` | Incoming background / illustration |
 
-Built-in `@keyframes` names you can assign: `story-slide-out-left`,
-`story-slide-in-right`, `story-slide-out-right`, `story-slide-in-left`,
-`story-fade-out`, `story-fade-in`. Use `none` to disable an animation on that
-layer. Set the outgoing and incoming names as a pair; mixing a fade with a
-slide leaves both snapshots visible at once.
+By default the outgoing text is hidden for the whole transition (`story-hide`),
+so the incoming text slides in on its own instead of overlapping the old page.
+Background and illustrations crossfade.
+
+Built-in `@keyframes` names you can assign: `story-hide`,
+`story-slide-out-left`, `story-slide-in-right`, `story-slide-out-right`,
+`story-slide-in-left`, `story-fade-out`, `story-fade-in`. `story-hide` keeps
+the layer invisible for the full duration; use `none` to disable the animation
+on a layer, which leaves that snapshot fully visible. Slides move the text 10%
+of its width.
+
+Restore the outgoing slide, so the old text slides away as the new text slides
+in:
+
+```css
+:root {
+  --story-page-transition-forward-old: story-slide-out-left;
+  --story-page-transition-backward-old: story-slide-out-right;
+}
+```
 
 Fade-only text (no slide):
 
@@ -92,6 +107,10 @@ Fade-only text (no slide):
   --story-page-transition-backward-new: story-fade-in;
 }
 ```
+
+Set the outgoing and incoming names deliberately: a fade or slide on the
+outgoing text overlaps the incoming text for part of the transition, while
+`story-hide` avoids that overlap.
 
 Transitions are skipped when the visitor prefers reduced motion, on deep links,
 and on restart.
