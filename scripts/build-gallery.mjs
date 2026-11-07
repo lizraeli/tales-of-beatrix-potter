@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { listStories, writeLibraryCatalog } from './catalog.mjs';
+import { buildServiceWorker } from './build-service-worker.mjs';
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -71,5 +72,10 @@ for (const storyId of listStories()) {
     { recursive: true },
   );
 }
+
+const { count, size } = await buildServiceWorker({ siteRoot, catalog });
+process.stdout.write(
+  `Service worker: precaching ${count} files (${(size / 1024).toFixed(0)} KiB)\n`,
+);
 
 process.stdout.write(`Gallery created in ${siteRoot}\n`);
