@@ -56,17 +56,16 @@ body {
 .gallery-card {
   display: flex;
   flex-direction: column;
+  align-items: center;
   height: 100%;
   padding: 1.25rem;
   border-radius: 0.75rem;
   color: inherit;
   text-decoration: none;
-}
-
-.gallery-card:hover,
-.gallery-card:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
 }
 
 .gallery-card__cover {
@@ -75,12 +74,47 @@ body {
   height: 16rem;
   margin-bottom: 1rem;
   object-fit: contain;
+  transition: transform 250ms ease;
+}
+
+@media (hover: hover) {
+  .gallery-card:hover {
+    background-color: rgba(
+      224,
+      156,
+      45,
+      0.12
+    ); /* warm tint, same hue as the story highlight */
+    box-shadow: 0 6px 18px rgba(39, 35, 29, 0.12);
+    transform: translateY(-3px);
+  }
+
+  .gallery-card:hover .gallery-card__cover {
+    transform: scale(1.03);
+  }
+}
+
+.gallery-card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card,
+  .gallery-card__cover {
+    transition: none;
+  }
+
+  .gallery-card:hover,
+  .gallery-card:hover .gallery-card__cover {
+    transform: none;
+  }
 }
 
 .gallery-card__title {
   margin: 0;
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .gallery-card__author {
@@ -91,10 +125,5 @@ body {
 @media (max-width: 40rem) {
   .gallery-card {
     padding: 0;
-    text-align: center;
-  }
-
-  .gallery-card__title {
-    font-weight: 500;
   }
 }
