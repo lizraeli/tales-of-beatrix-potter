@@ -31,7 +31,7 @@ body {
 .gallery-header h1 {
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .gallery-intro,
@@ -86,4 +86,15 @@ body {
 .gallery-card__author {
   margin: 0.4rem 0 0;
   font-size: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .gallery-card {
+    padding: 0;
+    text-align: center;
+  }
+
+  .gallery-card__title {
+    font-weight: 500;
+  }
 }

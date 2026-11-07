@@ -19,12 +19,11 @@ function renderCatalog(catalog: LibraryCatalog): void {
   header.className = 'gallery-header';
 
   const heading = document.createElement('h1');
-  heading.textContent = 'Stories';
+  heading.textContent = 'The stories of Beatrix Potter';
   header.appendChild(heading);
 
   const intro = document.createElement('p');
   intro.className = 'gallery-intro';
-  intro.textContent = 'Choose a book to open its cover.';
   header.appendChild(intro);
 
   const list = document.createElement('ul');

@@ -18,7 +18,7 @@ export default defineBook({
   },
   opening: {
     title: 'The Tale of Peter Rabbit',
-    subtitle: 'By Beatrix Potter · Frederick Warne & Co., 1902',
+    subtitle: 'By Beatrix Potter',
     startLabel: 'Begin reading',
     background: 'paper',
     color: 'ink',

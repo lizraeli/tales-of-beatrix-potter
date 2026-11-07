@@ -211,7 +211,7 @@ body {
 
 .story-opening__title {
   margin: 0;
-  font-size: clamp(1.5rem, 5vw, 4rem);
+  font-size: clamp(1.5rem, 5vw, 2rem);
   line-height: 1;
 }
 
@@ -233,7 +233,7 @@ body {
 
 .story-start {
   margin-top: 2rem;
-  padding: 0.65em 1.4em;
+  padding: 0.25em 1.2em;
   border: 1px solid currentColor;
   border-radius: 5px;
   box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.28);
@@ -417,6 +417,10 @@ body {
     border-radius: 0.5rem;
     background: rgba(255, 250, 240, 0.9);
   }
+
+  .story-audio {
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 40rem) {
@@ -441,6 +445,10 @@ body {
     right: var(--story-gutter);
     left: var(--story-gutter);
     width: calc(100% - 2 * var(--story-gutter));
+  }
+
+  .story-engine[data-opening='true'] .story-main {
+    padding-inline: 1.5rem;
   }
 
   .story-nav {
