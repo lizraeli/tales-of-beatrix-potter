@@ -43,6 +43,8 @@ Each story is served under its id (http://localhost:5173/peter-rabbit/, http://l
 
 The reader loads `generated/book.json` from that story’s base path. If that file is missing or broken, it falls back to the text-only book compiled from `src/book.ts`. A few bad word timings will still leave the play button available; the rest of the narration still loads.
 
+When `generated/book.json` loads, the reader also refreshes the look of the book from `src/book.ts`: the cover (`opening`), title and palette, and each page's `media`, `layout`, `className`, colours and alignment. Edits to those show up on reload without re-running `align`. Page text and narration timings still come from `book.json`. If the text of a page in `book.ts` no longer matches, the browser console warns which pages are stale; run `npm run prepare-book -- <story> --force` to refresh them.
+
 ## Gallery
 
 `apps/gallery` is the combined site’s home page. It lists every story that has a `src/book.ts`. The catalog is generated from those books (`id`, `title`, `author`, opening cover) and written to `apps/gallery/public/library.json`.

@@ -18,6 +18,10 @@ export {
   loadStoryBook,
 } from './load-story-book.js';
 export {
+  applyPresentation,
+  type PresentationOverlayResult,
+} from './presentation.js';
+export {
   LIBRARY_SCHEMA_VERSION,
   libraryEntryFromManifest,
   resolveBookPublicUrls,
