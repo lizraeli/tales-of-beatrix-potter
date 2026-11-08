@@ -26,53 +26,67 @@ body {
 
 #app {
   box-sizing: border-box;
-  max-width: 68rem;
   min-height: 100dvh;
-  margin: 0 auto;
-  /* Keep content clear of the notch, rounded corners and home indicator. */
-  padding: calc(3rem + env(safe-area-inset-top, 0px))
-    max(1.5rem, env(safe-area-inset-right, 0px))
-    calc(4rem + env(safe-area-inset-bottom, 0px))
-    max(1.5rem, env(safe-area-inset-left, 0px));
 }
 
+/* Compact app bar that stays at the top while scrolling through the list. It is
+   opaque and a little warmer than the page so cards never show through, with a
+   soft shadow to lift it off the list. Keep its colour in sync with
+   `theme-color` in index.html and the manifest, so the system status bar blends
+   with it. */
 .gallery-header {
-  margin-bottom: 5rem;
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  padding: calc(0.75rem + env(safe-area-inset-top, 0px))
+    max(1rem, env(safe-area-inset-right, 0px)) 0.75rem
+    max(1rem, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid rgba(39, 35, 29, 0.16);
+  background: #f7eeda;
+  box-shadow: 0 3px 10px rgba(39, 35, 29, 0.12);
   text-align: center;
 }
 
 .gallery-header h1 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 500;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-.gallery-intro,
 .gallery-status {
-  margin: 1rem 0 0;
+  margin: 0;
+  padding: 3rem 1.5rem;
   font-size: 1.15rem;
-}
-
-.gallery-status {
   text-align: center;
 }
 
 .gallery-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 2rem;
-  margin: 0;
-  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  box-sizing: border-box;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.25rem max(1rem, env(safe-area-inset-right, 0px))
+    calc(2rem + env(safe-area-inset-bottom, 0px))
+    max(1rem, env(safe-area-inset-left, 0px));
   list-style: none;
 }
 
+/* Each story is a card: a framed surface with the cover on top and the text
+   underneath. */
 .gallery-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
   height: 100%;
-  padding: 1.25rem;
-  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(39, 35, 29, 0.1);
+  border-radius: 1rem;
+  background: #fffaf0;
+  box-shadow:
+    0 1px 2px rgba(39, 35, 29, 0.06),
+    0 4px 14px rgba(39, 35, 29, 0.06);
   color: inherit;
   text-decoration: none;
   transition:
@@ -87,28 +101,31 @@ body {
 
 /* Pressed state, for touch screens where there is no hover. */
 .gallery-card:active {
-  background-color: rgba(224, 156, 45, 0.18);
+  background-color: #ffeccb;
   transform: scale(0.98);
 }
 
 .gallery-card__cover {
   display: block;
+  box-sizing: border-box;
   width: 100%;
-  height: 16rem;
-  margin-bottom: 1rem;
+  height: 15rem;
+  padding: 1.25rem;
   object-fit: contain;
   transition: transform 250ms ease;
 }
 
+.gallery-card__body {
+  padding: 0.25rem 1.25rem 1.25rem;
+  text-align: center;
+}
+
 @media (hover: hover) {
   .gallery-card:hover {
-    background-color: rgba(
-      224,
-      156,
-      45,
-      0.12
-    ); /* warm tint, same hue as the story highlight */
-    box-shadow: 0 6px 18px rgba(39, 35, 29, 0.12);
+    background-color: #fff3dc; /* warm tint, same hue as the story highlight */
+    box-shadow:
+      0 2px 4px rgba(39, 35, 29, 0.06),
+      0 10px 24px rgba(39, 35, 29, 0.12);
     transform: translateY(-3px);
   }
 
@@ -137,17 +154,13 @@ body {
 
 .gallery-card__title {
   margin: 0;
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .gallery-card__author {
-  margin: 0.4rem 0 0;
-  font-size: 1rem;
-}
-
-@media (max-width: 40rem) {
-  .gallery-card {
-    padding: 0;
-  }
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  opacity: 0.7;
 }

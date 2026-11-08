@@ -28,10 +28,6 @@ function renderCatalog(catalog: LibraryCatalog): void {
   heading.textContent = 'The tales of Beatrix Potter';
   header.appendChild(heading);
 
-  const intro = document.createElement('p');
-  intro.className = 'gallery-intro';
-  header.appendChild(intro);
-
   const list = document.createElement('ul');
   list.className = 'gallery-list';
 
@@ -49,15 +45,20 @@ function renderCatalog(catalog: LibraryCatalog): void {
       link.appendChild(image);
     }
 
+    const body = document.createElement('div');
+    body.className = 'gallery-card__body';
+
     const title = document.createElement('h2');
     title.className = 'gallery-card__title';
     title.textContent = story.title;
-    link.appendChild(title);
+    body.appendChild(title);
 
     const author = document.createElement('p');
     author.className = 'gallery-card__author';
     author.textContent = story.author;
-    link.appendChild(author);
+    body.appendChild(author);
+
+    link.appendChild(body);
 
     item.appendChild(link);
     list.appendChild(item);
