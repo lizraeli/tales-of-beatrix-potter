@@ -319,6 +319,11 @@ body {
   text-overflow: ellipsis;
 }
 
+/* The book icon replaces the title text on narrow screens (see the mobile block). */
+.story-title__icon {
+  display: none;
+}
+
 .story-toolbar__actions {
   display: flex;
   align-items: center;
@@ -465,8 +470,20 @@ body {
   }
 
   .story-title {
-    padding: 0.25rem;
-    white-space: nowrap;
+    display: grid;
+    padding: 0.4rem;
+    overflow: visible;
+    place-items: center;
+  }
+
+  .story-title__text {
+    display: none;
+  }
+
+  .story-title__icon {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   .story-page-indicator {

@@ -1,5 +1,6 @@
-// Inline SVG icons for the narration button. Both are rendered once and toggled
-// with CSS via `data-playing`, so they stay themeable through `currentColor`.
+// Inline SVG icons for the toolbar. The narration icons are rendered once and
+// toggled with CSS via `data-playing`; all icons stay themeable through
+// `currentColor`.
 //
 // The viewBox is cropped to "1 1 22 22" so the outer edge of the ring (radius 10
 // plus half the 2px stroke) lands exactly on the edge of the round button.
@@ -15,6 +16,8 @@ const ICON_ATTRIBUTES = [
   'aria-hidden="true"',
   'focusable="false"',
 ].join(' ');
+
+export const BOOK_ICON = `<svg class="story-title__icon" ${ICON_ATTRIBUTES}><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 11h8"/><path d="M8 7h6"/></svg>`;
 
 export const PLAY_ICON = `<svg class="story-audio__icon story-audio__play" ${ICON_ATTRIBUTES}><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>`;
 

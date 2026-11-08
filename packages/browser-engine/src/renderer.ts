@@ -6,7 +6,7 @@ import type {
 } from '@story-engine/book-schema';
 
 import type { AudioPlayerState } from './audio-player.js';
-import { PAUSE_ICON, PLAY_ICON } from './icons.js';
+import { BOOK_ICON, PAUSE_ICON, PLAY_ICON } from './icons.js';
 import {
   renderNarratedBlocks,
   type RenderedNarration,
@@ -113,7 +113,14 @@ export function createRenderer(
   footer.className = 'story-toolbar';
 
   const home = createButton('story-title', `Return to ${book.title} cover`);
-  home.textContent = book.title;
+  // The title text and the book icon are both always present; CSS shows the text
+  // on wide screens and the icon on narrow ones.
+  const homeLabel = document.createElement('span');
+  homeLabel.className = 'story-title__text';
+  homeLabel.textContent = book.title;
+  home.title = 'Back to cover';
+  home.innerHTML = BOOK_ICON;
+  home.append(homeLabel);
   home.addEventListener('click', callbacks.onHome);
 
   const actions = document.createElement('div');
