@@ -644,6 +644,31 @@ body {
   animation-duration: var(--story-page-transition-duration);
 }
 
+/* Navigating between the gallery and a story cross-fades the pages. The gallery's
+   stylesheet has the same rules, because the incoming page renders the
+   transition. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation-duration: 140ms;
+  }
+
+  ::view-transition-new(root),
+  ::view-transition-new(story-text) {
+    animation: story-page-in 160ms ease-out both;
+  }
+
+  @keyframes story-page-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+}
+
 @keyframes story-slide-out-left {
   to {
     transform: translateX(-10%);

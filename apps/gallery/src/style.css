@@ -24,6 +24,40 @@ body {
   background: #fffaf0;
 }
 
+/* Navigating to and from a story cross-fades the pages. The story's stylesheet
+   has the same rules, because the incoming page renders the transition. */
+/* @media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+} */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation-duration: 140ms; /* old page leaves quickly */
+  }
+
+  ::view-transition-new(root) {
+    animation: gallery-page-in 160ms ease-out both;
+  }
+}
+
+@keyframes gallery-page-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
 #app {
   box-sizing: border-box;
   min-height: 100dvh;

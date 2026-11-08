@@ -65,6 +65,24 @@ npm run preview-gallery
 
 The output is `dist/`. Upload that folder to a static host. Add a new story by creating `apps/<story-id>/` as today; the next `build-gallery` includes it in the catalog.
 
+### Transition between the gallery and a story
+
+Opening a story from the gallery, and going back with “All stories”, cross-fades
+the two pages. This uses cross-document view transitions, so it works in Chrome and
+Edge 126+ and Safari 18.2+; other browsers simply navigate without the effect. It
+is turned off when the system asks for reduced motion.
+
+How it fits together:
+
+- Both `apps/gallery/src/style.css` and the engine’s `styles.css` opt in with
+  `@view-transition { navigation: auto }` and set the cross-fade length
+  (`::view-transition-old(root)` / `::view-transition-new(root)`). Both are needed
+  because the incoming page renders the transition. Change the duration in both.
+- Both pages build their content in JavaScript, so `scripts/vite-story.mjs` marks
+  the entry script `blocking="render"`. The browser keeps showing the previous page
+  until the new one has rendered its content, so the fade never goes through an
+  empty page. (Vite drops the attribute if it is written in `index.html`.)
+
 ### Installable app (PWA)
 
 The built site can be installed as an app and opened offline.
