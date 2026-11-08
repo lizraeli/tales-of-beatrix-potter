@@ -40,9 +40,9 @@ describe('story controller', () => {
       'Test Book',
     );
     expect(container.querySelector('.story-library')).toBeNull();
-    expect(container.querySelector<HTMLButtonElement>('.story-nav--next')?.hidden).toBe(
-      true,
-    );
+    expect(
+      container.querySelector<HTMLButtonElement>('.story-nav--next')?.hidden,
+    ).toBe(true);
 
     container.querySelector<HTMLButtonElement>('.story-start')?.click();
     expect(engine.getState().pageId).toBe('page-1');
@@ -66,14 +66,46 @@ describe('story controller', () => {
     engines.push(engine);
     engine.start();
 
-    const library = container.querySelector<HTMLAnchorElement>('.story-library');
+    const library =
+      container.querySelector<HTMLAnchorElement>('.story-library');
     expect(library?.textContent).toBe('All stories');
     expect(library?.getAttribute('href')).toBe('/');
+    // It sits in the top corner, outside the scrolling cover text.
+    expect(library?.closest('.story-main')).toBeNull();
+    expect(library?.hidden).toBe(false);
+
+    container.querySelector<HTMLButtonElement>('.story-start')?.click();
+    expect(library?.hidden).toBe(true);
+
+    engine.home();
+    expect(library?.hidden).toBe(false);
+  });
+
+  it('places the cover illustration above the title and start button', () => {
+    const container = createContainer();
+    const book = makeBook({ opening: true });
+    book.opening!.media = {
+      type: 'image',
+      role: 'illustration',
+      src: './images/cover.png',
+      alt: 'Cover illustration',
+    };
+    const engine = createStoryEngine({ container, book });
+    engines.push(engine);
+    engine.start();
+
+    const order = Array.from(
+      container.querySelector('.story-opening')!.children,
+    ).map((child) => child.className);
+    expect(order[0]).toBe('story-opening__media');
+    expect(order[1]).toBe('story-opening__title');
+    expect(order.at(-1)).toBe('story-start');
   });
 
   it('clears page layout attributes when returning to the cover', () => {
     const container = createContainer();
     const book = makeBook({ opening: true });
+    // @ts-expect-error - we're mutating the book for the test
     book.pages[0] = {
       ...book.pages[0]!,
       layout: 'illustrated',
@@ -105,6 +137,7 @@ describe('story controller', () => {
   it('sets data-layout to illustrated for illustrated pages', () => {
     const container = createContainer();
     const book = makeBook();
+    // @ts-expect-error - we're mutating the book for the test
     book.pages[0] = {
       ...book.pages[0]!,
       layout: 'illustrated',
@@ -137,7 +170,9 @@ describe('story controller', () => {
     engines.push(engine);
     engine.start();
 
-    const illustration = container.querySelector<HTMLImageElement>('.story-opening__media');
+    const illustration = container.querySelector<HTMLImageElement>(
+      '.story-opening__media',
+    );
     expect(illustration?.getAttribute('src')).toBe('./images/cover.png');
     expect(illustration?.closest('.story-opening')).not.toBeNull();
     expect(container.querySelector('.story-media-layer img')).toBeNull();

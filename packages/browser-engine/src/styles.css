@@ -117,21 +117,22 @@ body {
   text-wrap: pretty;
 }
 
-.story-engine[data-opening='true'] .story-text {
-  margin-top: 0;
-  margin-bottom: auto;
+/* The cover fills the screen: illustration on top, title block and start button
+   below. The top padding leaves room for the "All stories" link. */
+.story-engine[data-opening='true'] .story-main {
+  padding: calc(3.5rem + env(safe-area-inset-top, 0px))
+    max(1.5rem, env(safe-area-inset-right, 0px))
+    calc(1.5rem + env(safe-area-inset-bottom, 0px))
+    max(1.5rem, env(safe-area-inset-left, 0px));
 }
 
-.story-engine[data-opening='true'] .story-main {
-  padding-top: 4rem;
-  padding-bottom: 2rem;
+.story-engine[data-opening='true'] .story-text {
+  margin-block: 0;
 }
 
 .story-opening__media {
-  display: block;
-  width: 100%;
-  max-height: min(44vh, 24rem);
-  margin: 2rem auto 0;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
   object-fit: contain;
 }
 
@@ -208,20 +209,27 @@ body {
 }
 
 .story-opening {
-  max-width: 48rem;
-  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 30rem;
+  margin-inline: auto;
   text-align: center;
 }
 
 .story-opening__title {
   margin: 0;
-  font-size: clamp(1.5rem, 5vw, 2rem);
-  line-height: 1;
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
 .story-opening__subtitle {
-  margin: 1.25rem 0 0;
-  font-size: clamp(1rem, 2vw, 1.35rem);
+  margin: 0.6rem 0 0;
+  font-size: 1.05rem;
+  opacity: 0.75;
 }
 
 .story-start,
@@ -242,19 +250,29 @@ body {
   border-radius: 5px;
   box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.28);
   background: transparent;
-  /* text-transform: uppercase; */
   font-size: 1rem;
   font-weight: 500;
 }
 
+/* Back link in the top corner of the cover, like a native back button. */
 .story-library {
-  display: block;
-  margin-top: 1rem;
+  position: absolute;
+  z-index: 5;
+  top: calc(0.5rem + env(safe-area-inset-top, 0px));
+  left: calc(0.5rem + env(safe-area-inset-left, 0px));
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem 0 0.25rem;
   color: inherit;
-  font: inherit;
   font-size: 1rem;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+.story-library__icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .story-nav {
@@ -507,10 +525,6 @@ body {
     width: calc(100% - 2 * var(--story-gutter));
   }
 
-  .story-engine[data-opening='true'] .story-main {
-    padding-inline: 1.5rem;
-  }
-
   .story-nav {
     bottom: var(--story-toolbar-height, 3rem);
     width: 2.25rem;
@@ -545,6 +559,12 @@ body {
 
   .story-page-indicator {
     min-width: 0;
+  }
+
+  .story-start {
+    width: 50%;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
   }
 
   .story-restart {

@@ -6,7 +6,7 @@ import type {
 } from '@story-engine/book-schema';
 
 import type { AudioPlayerState } from './audio-player.js';
-import { BOOK_ICON, PAUSE_ICON, PLAY_ICON } from './icons.js';
+import { BACK_ICON, BOOK_ICON, PAUSE_ICON, PLAY_ICON } from './icons.js';
 import {
   renderNarratedBlocks,
   type RenderedNarration,
@@ -42,6 +42,15 @@ function createButton(className: string, label: string): HTMLButtonElement {
   button.className = className;
   button.setAttribute('aria-label', label);
   return button;
+}
+
+function createLibraryLink(href: string): HTMLAnchorElement {
+  const link = document.createElement('a');
+  link.className = 'story-library';
+  link.href = href;
+  link.innerHTML = BACK_ICON;
+  link.append('All stories');
+  return link;
 }
 
 function renderMedia(
@@ -151,6 +160,11 @@ export function createRenderer(
   pageAnnouncement.setAttribute('aria-live', 'polite');
   pageAnnouncement.setAttribute('aria-atomic', 'true');
 
+  // Lives outside `main` so it stays pinned to the top corner of the cover.
+  const library = options.libraryHref
+    ? createLibraryLink(options.libraryHref)
+    : null;
+
   container.replaceChildren(
     background,
     media,
@@ -158,6 +172,7 @@ export function createRenderer(
     previous,
     next,
     footer,
+    ...(library ? [library] : []),
     pageAnnouncement,
     audioStatus,
   );
@@ -196,15 +211,21 @@ export function createRenderer(
     );
     background.style.backgroundColor = resolvedBackground;
     container.style.setProperty('--story-page-background', resolvedBackground);
-    container.style.color = textColor
+    const resolvedText = textColor
       ? resolveColor(textColor, book.palette)
       : deriveTextColor(resolvedBackground);
+    container.style.color = resolvedText;
+    // Lets controls such as the cover's start button fill with the text colour.
+    container.style.setProperty('--story-text-color', resolvedText);
   }
 
   function showReadingControls(visible: boolean): void {
     previous.hidden = !visible;
     next.hidden = !visible;
     footer.hidden = !visible;
+    if (library) {
+      library.hidden = visible;
+    }
     syncToolbarHeight();
   }
 
@@ -223,6 +244,15 @@ export function createRenderer(
     container.dataset.opening = 'true';
     showReadingControls(false);
 
+    // Top to bottom: illustration, title, subtitle, start button.
+    if (opening.media) {
+      const illustration = document.createElement('img');
+      illustration.className = 'story-opening__media';
+      illustration.src = opening.media.src;
+      illustration.alt = opening.media.alt;
+      text.appendChild(illustration);
+    }
+
     const heading = document.createElement('h1');
     heading.className = 'story-opening__title';
     heading.textContent = opening.title ?? book.title;
@@ -239,22 +269,6 @@ export function createRenderer(
     start.textContent = opening.startLabel ?? 'Begin';
     start.addEventListener('click', callbacks.onStart, { once: true });
     text.appendChild(start);
-
-    if (options.libraryHref) {
-      const library = document.createElement('a');
-      library.className = 'story-library';
-      library.href = options.libraryHref;
-      library.textContent = 'All stories';
-      text.appendChild(library);
-    }
-
-    if (opening.media) {
-      const illustration = document.createElement('img');
-      illustration.className = 'story-opening__media';
-      illustration.src = opening.media.src;
-      illustration.alt = opening.media.alt;
-      text.appendChild(illustration);
-    }
 
     main.scrollTop = 0;
   }

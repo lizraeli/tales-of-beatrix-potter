@@ -25,8 +25,13 @@ engine.start();
 The engine validates the manifest before rendering. Page IDs are used as stable
 URL fragments. Left and right edge buttons, ArrowLeft, ArrowRight, and Space
 navigate; controls and links never trigger page turns. Pass `libraryHref` to
-show an “All stories” link on the cover that returns to the gallery (for
-example `'/'` on the combined site).
+show an “All stories” back link in the top-left corner of the cover that returns
+to the gallery (for example `'/'` on the combined site). The link is hidden while
+reading.
+
+The cover is laid out as one screen: the opening illustration on top, then the
+title, subtitle and a wide start button. The button is filled with the page’s
+text colour (exposed as `--story-text-color` on the engine container).
 
 Narrated pages seek to their prepared start time when Play is pressed and stop
 at their end time. Changing pages with the edge controls or keyboard always
