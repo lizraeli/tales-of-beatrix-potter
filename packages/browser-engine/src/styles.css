@@ -658,7 +658,7 @@ body {
 
   ::view-transition-new(root),
   ::view-transition-new(story-text) {
-    animation: story-page-in 160ms ease-out both;
+    animation: story-page-in 140ms ease-out both;
   }
 
   @keyframes story-page-in {
