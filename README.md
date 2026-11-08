@@ -16,7 +16,7 @@ The browser loads static files from `public/`.
 - Node.js 22.12+
 - Python 3.12 for the aligner (PyTorch)
 - FFmpeg on `PATH` (the aligner uses it to decode MP3s)
-- ImageMagick `magick` on `PATH` (optional — converts illustration backgrounds to transparency)
+- ImageMagick `magick` on `PATH` (optional — converts illustration backgrounds to transparency and regenerates the PWA icons)
 
 On macOS:
 
@@ -64,6 +64,23 @@ npm run preview-gallery
 ```
 
 The output is `dist/`. Upload that folder to a static host. Add a new story by creating `apps/<story-id>/` as today; the next `build-gallery` includes it in the catalog.
+
+### Installable app (PWA)
+
+The built site can be installed as an app and opened offline.
+
+- `apps/gallery/public/manifest.webmanifest` describes the app (name, colours, icons). `apps/gallery/index.html` links it, plus `theme-color` and the iOS touch icon.
+- `build-gallery` ends by generating `dist/sw.js` with Workbox (`scripts/build-service-worker.mjs`). The gallery and both story entry points register it in production builds only, so `npm run dev` never runs a worker.
+- Cached when the app is first loaded: the gallery page, its icons and manifest, `library.json`, and every story’s cover image.
+- Cached the first time a story is opened: its page, scripts, styles, illustrations and `generated/book.json`. Pages and `book.json` are fetched from the network first and fall back to the cached copy offline; hashed scripts and styles are served from the cache; illustrations are served from the cache and refreshed in the background.
+- Audio is not cached. Narration needs a connection; text and images work offline.
+- New deploys replace the old caches automatically, and the new worker takes over on the next load.
+
+The worker is registered at `/sw.js` with scope `/`, so the site must be served from the domain root.
+
+Two things to remember when editing `scripts/build-service-worker.mjs`: functions given as `urlPattern` are copied into `sw.js` as text, so they cannot use variables or imports from the script; and the worker only covers the combined site, not a story built alone with `npm run build --workspace`.
+
+The icons come from the Peter Rabbit cover art. To regenerate them (needs ImageMagick), run `bash scripts/make-pwa-icons.sh`; they are written to `apps/gallery/public/icons/`. To test, run `npm run build-gallery && npm run preview-gallery`, then use DevTools → Application (Manifest, Service Workers, and the Offline checkbox).
 
 ## Story commands
 
