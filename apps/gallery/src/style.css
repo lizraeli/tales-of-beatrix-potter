@@ -12,6 +12,14 @@ body,
   margin: 0;
 }
 
+html {
+  /* prevent iOS font inflation in landscape, 
+    grey flash when tapping a card. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   background: #fffaf0;
 }
@@ -19,8 +27,13 @@ body {
 #app {
   box-sizing: border-box;
   max-width: 68rem;
+  min-height: 100dvh;
   margin: 0 auto;
-  padding: 3rem 1.5rem 4rem;
+  /* Keep content clear of the notch, rounded corners and home indicator. */
+  padding: calc(3rem + env(safe-area-inset-top, 0px))
+    max(1.5rem, env(safe-area-inset-right, 0px))
+    calc(4rem + env(safe-area-inset-bottom, 0px))
+    max(1.5rem, env(safe-area-inset-left, 0px));
 }
 
 .gallery-header {
@@ -66,6 +79,16 @@ body {
     background-color 200ms ease,
     box-shadow 200ms ease,
     transform 200ms ease;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Pressed state, for touch screens where there is no hover. */
+.gallery-card:active {
+  background-color: rgba(224, 156, 45, 0.18);
+  transform: scale(0.98);
 }
 
 .gallery-card__cover {
@@ -106,6 +129,7 @@ body {
   }
 
   .gallery-card:hover,
+  .gallery-card:active,
   .gallery-card:hover .gallery-card__cover {
     transform: none;
   }

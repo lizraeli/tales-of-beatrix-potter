@@ -3,6 +3,10 @@ body {
   width: 100%;
   height: 100%;
   margin: 0;
+  /* Prevent iOS font inflation in landscape and grey flash when tapping a button. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -266,8 +270,16 @@ body {
   transition: opacity 150ms ease;
 }
 
-.story-nav:hover,
-.story-nav:focus-visible {
+/* Hover only where there is a real pointer, so a tap on a phone does not leave
+   the arrow highlighted. */
+@media (hover: hover) {
+  .story-nav:hover {
+    opacity: 0.65;
+  }
+}
+
+.story-nav:focus-visible,
+.story-nav:active {
   opacity: 0.65;
 }
 
@@ -278,11 +290,13 @@ body {
 
 .story-nav--previous {
   left: 0;
+  padding-left: calc(1rem + env(safe-area-inset-left, 0px));
   text-align: left;
 }
 
 .story-nav--next {
   right: 0;
+  padding-right: calc(1rem + env(safe-area-inset-right, 0px));
   text-align: right;
 }
 
@@ -297,7 +311,9 @@ body {
   opacity: 0.9;
   align-items: center;
   gap: 1rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  padding: 0.75rem max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right, 0px))
+    calc(0.75rem + env(safe-area-inset-bottom, 0px))
+    max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-left, 0px));
   padding-top: 0.2rem;
   background: var(--story-page-background);
   pointer-events: none;
@@ -370,6 +386,45 @@ body {
   justify-self: end;
   text-align: end;
   opacity: 0.72;
+}
+
+/* Controls behave like app buttons: no text selection or double-tap zoom delay,
+   and a visible pressed state instead of relying on hover. */
+.story-start,
+.story-library,
+.story-restart,
+.story-audio,
+.story-title,
+.story-nav {
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.story-start,
+.story-library,
+.story-restart,
+.story-audio,
+.story-title {
+  transition:
+    transform 100ms ease,
+    opacity 100ms ease;
+}
+
+.story-start:active,
+.story-library:active,
+.story-restart:active,
+.story-audio:active,
+.story-title:active {
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-start:active,
+  .story-audio:active {
+    transform: scale(0.96);
+  }
 }
 
 .story-start:focus-visible,
@@ -465,7 +520,9 @@ body {
 
   .story-toolbar {
     gap: 0.5rem;
-    padding: 0.25rem 0.75rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.25rem max(0.75rem, env(safe-area-inset-right, 0px))
+      calc(0.4rem + env(safe-area-inset-bottom, 0px))
+      max(0.75rem, env(safe-area-inset-left, 0px));
     font-size: 0.8rem;
   }
 
