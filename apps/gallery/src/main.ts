@@ -25,7 +25,7 @@ function renderCatalog(catalog: LibraryCatalog): void {
   header.className = 'gallery-header';
 
   const heading = document.createElement('h1');
-  heading.textContent = 'The stories of Beatrix Potter';
+  heading.textContent = 'The tales of Beatrix Potter';
   header.appendChild(heading);
 
   const intro = document.createElement('p');
