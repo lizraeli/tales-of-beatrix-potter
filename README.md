@@ -83,6 +83,29 @@ How it fits together:
   until the new one has rendered its content, so the fade never goes through an
   empty page. (Vite drops the attribute if it is written in `index.html`.)
 
+### Fonts
+
+The site’s font (Goudy Bookletter 1911, SIL OFL) is one set of files shared by the
+gallery and every story, served from the site root:
+
+- Files and licence: `apps/gallery/public/fonts/`. `fonts.css` there holds the
+  `@font-face` rules.
+- `sharedFonts()` in `scripts/vite-story.mjs` links `/fonts/fonts.css` and preloads
+  the main font in every page, so a new story gets the font without any setup. It
+  also serves `/fonts/` in each story’s dev server, which otherwise only knows its
+  own `/<story-id>/` folder.
+- `build-gallery` precaches the font files in the service worker, so they work
+  offline.
+- The font stacks (`font-family` in the gallery and each story’s `style.css`, and
+  `--story-font-family`) list `'Goudy Bookletter 1911'` first, with the previous
+  system fonts as fallbacks.
+
+The font has one weight (400) and no italic, so bold and italic text is synthesised
+by the browser. To use another font, replace the files, update `fonts.css` and
+`PRELOADED_FONT` in `scripts/vite-story.mjs`, and change the font stacks.
+A story built alone (`npm run build --workspace …`) does not include the font and
+falls back to the system fonts.
+
 ### Installable app (PWA)
 
 The built site can be installed as an app and opened offline.

@@ -24,6 +24,8 @@ export async function buildServiceWorker({ siteRoot, catalog }) {
       'library.json',
       'manifest.webmanifest',
       'icons/*.png',
+      'fonts/fonts.css',
+      'fonts/**/*.woff2',
       'assets/**/*.{js,css}',
       ...coverPaths,
     ],

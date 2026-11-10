@@ -239,6 +239,8 @@ body {
 .story-nav {
   border: 0;
   font: inherit;
+  /* `font` does not include letter-spacing, and buttons reset it to normal. */
+  letter-spacing: inherit;
   color: inherit;
   cursor: pointer;
 }

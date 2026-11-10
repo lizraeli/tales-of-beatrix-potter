@@ -1,0 +1,11 @@
+/* Shared fonts for the whole site. Served from the site root (/fonts/fonts.css)
+   and linked into every page by `sharedFonts()` in scripts/vite-story.mjs, so the
+   gallery and every story use the same cached file. */
+@font-face {
+  font-family: 'Goudy Bookletter 1911';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/goudy-bookletter-1911/static/goudy-bookletter-1911-latin-400-normal.woff2')
+    format('woff2');
+}

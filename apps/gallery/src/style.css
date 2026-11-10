@@ -1,7 +1,10 @@
 :root {
-  font-family: 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  font-family:
+    'Goudy Bookletter 1911', 'Iowan Old Style', Georgia, 'Times New Roman',
+    serif;
   color: #27231d;
   background: #fffaf0;
+  letter-spacing: 0.02em;
 }
 
 html,

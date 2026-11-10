@@ -1,3 +1,4 @@
+import { createReadStream, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,13 +35,89 @@ export function renderBlockingEntry() {
   };
 }
 
+const FONTS_URL_PREFIX = '/fonts/';
+const FONTS_DIR = path.join(repoRoot, 'apps', 'gallery', 'public', 'fonts');
+const PRELOADED_FONT = `${FONTS_URL_PREFIX}goudy-bookletter-1911/static/goudy-bookletter-1911-latin-400-normal.woff2`;
+
+const FONT_CONTENT_TYPES = {
+  '.css': 'text/css',
+  '.woff2': 'font/woff2',
+};
+
+/**
+ * Shares one copy of the site's fonts with every app.
+ *
+ * The files live in `apps/gallery/public/fonts` and are served from the site
+ * root, so the gallery and all stories use the same URL (one download, one cache
+ * entry). This plugin
+ *  - links `/fonts/fonts.css` and preloads the main font in every page's head, so
+ *    new stories get the font without editing their index.html (tags added here
+ *    are not rewritten with the story's base path), and
+ *  - serves `/fonts/` from the gallery's public folder in dev, where each story
+ *    runs under its own `/<story-id>/` base and has no such folder.
+ */
+export function sharedFonts() {
+  return {
+    name: 'story-engine:shared-fonts',
+    transformIndexHtml() {
+      return [
+        {
+          tag: 'link',
+          attrs: { rel: 'stylesheet', href: `${FONTS_URL_PREFIX}fonts.css` },
+          injectTo: 'head-prepend',
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            as: 'font',
+            type: 'font/woff2',
+            href: PRELOADED_FONT,
+            crossorigin: true,
+          },
+          injectTo: 'head-prepend',
+        },
+      ];
+    },
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const url = request.url?.split('?')[0] ?? '';
+        if (!url.startsWith(FONTS_URL_PREFIX)) {
+          next();
+          return;
+        }
+        const relative = decodeURIComponent(url.slice(FONTS_URL_PREFIX.length));
+        const file = path.resolve(FONTS_DIR, relative);
+        const type = FONT_CONTENT_TYPES[path.extname(file)];
+        if (
+          !relative ||
+          !type ||
+          relative.includes('\0') ||
+          !file.startsWith(`${FONTS_DIR}${path.sep}`) ||
+          !existsSync(file) ||
+          !statSync(file).isFile()
+        ) {
+          next();
+          return;
+        }
+        response.setHeader('Content-Type', type);
+        createReadStream(file).pipe(response);
+      });
+    },
+  };
+}
+
 export function storyAppConfig(options = {}) {
   const appDir = path.basename(process.cwd());
   const base = options.base ?? `/${appDir}/`;
 
   return defineConfig({
     base,
-    plugins: [renderBlockingEntry(), ...(options.plugins ?? [])],
+    plugins: [
+      renderBlockingEntry(),
+      sharedFonts(),
+      ...(options.plugins ?? []),
+    ],
     server: {
       port: 5173,
       open: base,
