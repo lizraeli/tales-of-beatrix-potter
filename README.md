@@ -240,11 +240,26 @@ audioTracks: [
 ],
 ```
 
-Place the MP3 at `public/audio/...` to match that URL. Compile writes `recordings.json` from the track and page list. Hand-edit the manifest only when audio is split across multiple files.
+Place the MP3 at `public/audio/...` to match that URL; `src` must start with `/`. Compile writes `recordings.json` from the track and page list.
 
-Audio and generated manifests are gitignored. Keep them locally or in the deploy pipeline.
+`npm run compile` handles one whole-story track. If the book declares more than one, it writes `book.source.json` and then stops with an error. For audio split across files:
+
+```bash
+npm run book:compile -- apps/my-story/src/book.ts \
+  --out apps/my-story/public/generated/book.source.json
+```
+
+Then write `public/generated/recordings.json` by hand (format in `tools/audio-aligner/README.md`) and run `npm run align -- my-story`. `prepare-book` does not work for these books, because it runs `compile` first.
+
+The narration MP3s are committed. The generated manifests (`public/generated/`) are gitignored, so a fresh clone has no word timings until `align` runs. Keep them locally or produce them in the deploy pipeline.
 
 ## Adding a new book
+
+A story is any folder under `apps/` that contains `src/book.ts`. There is no list to update: the story commands, the gallery catalog and `build-gallery` all find stories by that file.
+
+The folder name is the story id. It is the name the story commands take, the URL path (`/<story-id>/`), and the last part of the package name (`@story-engine/<story-id>`). Use the same value for `id` in `book.ts`.
+
+The site is a Beatrix Potter collection: the gallery heading (`apps/gallery/src/main.ts`) and the installed app's name (`apps/gallery/public/manifest.webmanifest`) both read "The Tales of Beatrix Potter", so every story appears under that title.
 
 **1. Draft from Gutenberg HTML** (optional):
 
@@ -256,21 +271,48 @@ npm run import-gutenberg -- path/to/pg14837-images.html \
 
 This produces a first-pass `book.ts` and copies images into `public/`. The draft still needs editorial work: trim front matter, fix image pairing, polish alt text.
 
+When writing or editing `book.ts` by hand:
+
+- The book `id`, page ids and audio track ids use lowercase letters, digits and single hyphens.
+- `language` must be `'en'`.
+- `opening.media` is the cover. The gallery card shows it; without it the card has a title and author only.
+
 **2. Convert JPEG plate backgrounds to transparency:**
 
 ```bash
 npm run transparent-images -- my-story
 ```
 
-**3. Scaffold the Vite app** — copy an existing story (`peter-rabbit` or `tom-kitten`): `package.json`, `vite.config.mjs`, `index.html`, `src/main.ts`, `src/style.css`. Wire `vite.config.mjs` through `storyAppConfig()` from `scripts/vite-story.mjs`. The Vite `base` is `/<folder-name>/` so the story can sit next to the gallery. `src/style.css` holds the story's typography and theme: set `--story-*` colour and font variables on `#app`, and page-transition variables (`--story-page-transition-*`) on `:root`. Layout for illustrated pages comes from the engine via `layout: 'illustrated'` in `book.ts`; see `packages/browser-engine/README.md` for the full list of variables.
+**3. Scaffold the Vite app** — copy these files from an existing story (`peter-rabbit` or `tom-kitten`):
 
-**4. Add narration** — add an MP3 under `public/audio/`, add `audioTracks` to `book.ts`, then compile and align as above.
+- `package.json`
+- `tsconfig.json`
+- `vite.config.mjs`
+- `index.html`
+- `src/main.ts`
+- `src/style.css`
+- `src/vite-env.d.ts`
+
+Then make two edits:
+
+- In `package.json`, set `name` to `@story-engine/<folder-name>`. `build-gallery` builds each story by that name and fails if it does not match the folder.
+- In `index.html`, set the `<title>`.
+
+Run `npm install` afterwards so `package-lock.json` picks up the new workspace.
+
+`vitest.config.ts` and `src/book.test.ts` are optional. If you copy the test, rewrite it: it checks the other book's page count and image paths.
+
+`vite.config.mjs` only calls `storyAppConfig()` from `scripts/vite-story.mjs`, which sets the Vite `base` to `/<folder-name>/` so the story can sit next to the gallery. `src/style.css` holds the story's typography and theme: set `--story-*` colour and font variables on `#app`, and page-transition variables (`--story-page-transition-*`) on `:root`. Layout for illustrated pages comes from the engine via `layout: 'illustrated'` in `book.ts`; see `packages/browser-engine/README.md` for the full list of variables.
+
+**4. Add narration** (optional) — add an MP3 under `public/audio/`, add `audioTracks` to `book.ts`, then compile and align as above (`npm run prepare-book -- my-story` does both). Without `generated/book.json` the reader shows the book as text only.
 
 **5. Run it:**
 
 ```bash
 npm run dev -- my-story
 ```
+
+To see it in the gallery, build the combined site: `npm run build-gallery && npm run preview-gallery`.
 
 ## Peter Rabbit and Tom Kitten
 
