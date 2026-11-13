@@ -30,15 +30,20 @@ npm run import-gutenberg -- <source>/<file>.html \
 
 Read the importer's warnings. It makes one page per paragraph, attaches each figure to the following paragraph, and uses the last image before the story as the cover.
 
+The importer only treats a direct `img`, or `class="fig"`, as a figure. A plate inside a link (`class="figcenter"`) is skipped with no warning. When those plates are missing from `book.ts`, copy them into `public/` and attach each one to the following paragraph. Move any that belong on a different page in step 2. Do not edit `packages/` to change the importer.
+
+If an `img` `src` is a thumbnail (`*-tb.jpg`) and the parent link points at a larger file that exists, use that full plate.
+
 **2. Edit `book.ts`.** Finish this before aligning. Alignment timings follow the page text, so later text edits make them stale.
 
 - Delete pages that are not the story: publication lines ("First published 1907"), copyright, and dedications. Keep from the first sentence of the story through the end.
-- Keep the `THE END` heading on the last page.
+- Keep the `THE END` heading on the last page. If the source has none, add it there.
 - After deletions, renumber page ids so they stay sequential (`page-01`, `page-02`, …).
 - Check each illustration against its page. The importer always attaches a figure to the next paragraph; move an image when it belongs to a different page.
 - Replace every alt string. The importer's fallback looks like `Illustration (tom04)`. Write one sentence that says who is shown and what they are doing, ending with a period, and use the characters' names from the text. Look at the image.
-- Keep the imported cover when it is a story illustration. If it is a Gutenberg cover or a publication page, use the first story illustration and note the swap.
-- Set `attribution` to `Originally published by Frederick Warne & Co. in YEAR. Text and illustrations are public domain.` Take YEAR from a "First published YYYY" line in the HTML. If there is no year, stop and ask. Do not guess.
+- Keep the imported cover when it is a story illustration. If the cover is missing, or it is a Gutenberg cover, a publication page, or a publisher emblem, use the frontispiece (the story illustration on the title page) and note the swap.
+- If `opening.title` is only the first heading of a split title page, set it to the book's title.
+- Set `attribution` to `Originally published by Frederick Warne & Co. in YEAR. Text and illustrations are public domain.` Take YEAR from a "First published YYYY" line in the HTML. If there is no such line, use the year printed with Frederick Warne on the title page. If the HTML has no year at all, stop and ask. Do not guess.
 - Keep the imported `palette`, `sizeMap`, `allowRestart`, and page layouts.
 
 **3. Scaffold the app.** Copy these files from `apps/tom-kitten/`, without overwriting `src/book.ts`:
@@ -66,7 +71,7 @@ audioTracks: [
 
 `src` must start with `/`. Do not add a second track. Do not trim, split, or rename the audio beyond removing spaces.
 
-**6. Test.** Add `src/book.test.ts`, modelled on `apps/peter-rabbit/src/book.test.ts`. Assert the page count, a sentence from a middle page, `THE END` on the last page, a non-empty alt on every image, the cover `src`, and the single audio track. Also read `public/generated/book.json` and assert that some page has `audio`. Fail if that file is missing.
+**6. Test.** Add `src/book.test.ts`, modelled on `apps/peter-rabbit/src/book.test.ts`. Assert the page count, a sentence from a middle page, `THE END` on the last page, a non-empty alt on every image, the cover `src`, and the single audio track. Also read `public/generated/book.json` and assert that some page has `audio`. Resolve that path with `fileURLToPath`. Under Vitest's jsdom, `new URL(..., import.meta.url)` throws, and the Peter Rabbit test catches the error and returns. Do not copy that catch. Fail if the file is missing.
 
 **7. Align.** `npm run prepare-book -- <story-id>` compiles and aligns. The aligner venv is expected to exist already (`tools/audio-aligner/.venv`, set up in `README.md`). If the command reports that the venv is missing, stop. Do not create the venv or install Python packages.
 
