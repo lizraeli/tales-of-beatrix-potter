@@ -134,6 +134,7 @@ body {
 
 .story-opening__media {
   max-width: 100%;
+  max-height: min(56dvh, 28rem);
   margin: 0 0 1.5rem;
   object-fit: contain;
 }
