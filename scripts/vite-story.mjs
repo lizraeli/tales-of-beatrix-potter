@@ -37,7 +37,10 @@ export function renderBlockingEntry() {
 
 const FONTS_URL_PREFIX = '/fonts/';
 const FONTS_DIR = path.join(repoRoot, 'apps', 'gallery', 'public', 'fonts');
-const PRELOADED_FONT = `${FONTS_URL_PREFIX}goudy-bookletter-1911/static/goudy-bookletter-1911-latin-400-normal.woff2`;
+const PRELOADED_FONTS = [
+  `${FONTS_URL_PREFIX}goudy-bookletter-1911/static/goudy-bookletter-1911-latin-400-normal.woff2`,
+  `${FONTS_URL_PREFIX}literata/variable/literata-latin-opsz-normal.woff2`,
+];
 
 const FONT_CONTENT_TYPES = {
   '.css': 'text/css',
@@ -50,7 +53,7 @@ const FONT_CONTENT_TYPES = {
  * The files live in `apps/gallery/public/fonts` and are served from the site
  * root, so the gallery and all stories use the same URL (one download, one cache
  * entry). This plugin
- *  - links `/fonts/fonts.css` and preloads the main font in every page's head, so
+ *  - links `/fonts/fonts.css` and preloads the regular fonts in every page's head, so
  *    new stories get the font without editing their index.html (tags added here
  *    are not rewritten with the story's base path), and
  *  - serves `/fonts/` from the gallery's public folder in dev, where each story
@@ -66,17 +69,17 @@ export function sharedFonts() {
           attrs: { rel: 'stylesheet', href: `${FONTS_URL_PREFIX}fonts.css` },
           injectTo: 'head-prepend',
         },
-        {
+        ...PRELOADED_FONTS.map((href) => ({
           tag: 'link',
           attrs: {
             rel: 'preload',
             as: 'font',
             type: 'font/woff2',
-            href: PRELOADED_FONT,
+            href,
             crossorigin: true,
           },
           injectTo: 'head-prepend',
-        },
+        })),
       ];
     },
     configureServer(server) {

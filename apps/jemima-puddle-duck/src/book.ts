@@ -13,7 +13,7 @@ export default defineBook({
     ink: '#27231d',
   },
   sizeMap: {
-    lg: 'clamp(1.3rem, 2.5vw, 2rem)',
+    lg: 'clamp(1.2rem, 2.5vw, 1.8rem)',
     large: 'clamp(1.8rem, 5vw, 3.5rem)',
   },
   opening: {
@@ -29,9 +29,7 @@ export default defineBook({
       alt: 'Jemima Puddle-duck walks through the wood beside the sandy-whiskered gentleman.',
     },
   },
-  audioTracks: [
-    { id: 'story', src: '/audio/audio.mp3' },
-  ],
+  audioTracks: [{ id: 'story', src: '/audio/audio.mp3' }],
   pages: [
     {
       id: 'page-01',
@@ -54,7 +52,7 @@ export default defineBook({
           type: 'image',
           role: 'illustration',
           src: '/8.png',
-          alt: 'The farmer\'s wife stands in the hen-house doorway while a hen watches a brood of ducklings.',
+          alt: "The farmer's wife stands in the hen-house doorway while a hen watches a brood of ducklings.",
         },
       ],
     },
@@ -64,7 +62,7 @@ export default defineBook({
         {
           kind: 'paragraph',
           content: [
-            '—Listen to the story of Jemima Puddle-duck, who was annoyed because the farmer\'s wife would not let her hatch her own eggs.',
+            "—Listen to the story of Jemima Puddle-duck, who was annoyed because the farmer's wife would not let her hatch her own eggs.",
           ],
           size: 'lg',
         },
@@ -189,9 +187,7 @@ export default defineBook({
       blocks: [
         {
           kind: 'paragraph',
-          content: [
-            'She was wearing a shawl and a poke bonnet.',
-          ],
+          content: ['She was wearing a shawl and a poke bonnet.'],
           size: 'lg',
         },
       ],
@@ -231,9 +227,7 @@ export default defineBook({
       blocks: [
         {
           kind: 'paragraph',
-          content: [
-            'She thought that it looked a safe quiet spot.',
-          ],
+          content: ['She thought that it looked a safe quiet spot.'],
           size: 'lg',
         },
       ],
@@ -273,9 +267,7 @@ export default defineBook({
       blocks: [
         {
           kind: 'paragraph',
-          content: [
-            'She flew beautifully when she had got a good start.',
-          ],
+          content: ['She flew beautifully when she had got a good start.'],
           size: 'lg',
         },
       ],
@@ -357,9 +349,7 @@ export default defineBook({
       blocks: [
         {
           kind: 'paragraph',
-          content: [
-            'He had black prick ears and sandy coloured whiskers.',
-          ],
+          content: ['He had black prick ears and sandy coloured whiskers.'],
           size: 'lg',
         },
       ],
@@ -475,9 +465,7 @@ export default defineBook({
       blocks: [
         {
           kind: 'paragraph',
-          content: [
-            'Jemima complained of the superfluous hen.',
-          ],
+          content: ['Jemima complained of the superfluous hen.'],
           size: 'lg',
         },
       ],
@@ -727,7 +715,7 @@ export default defineBook({
           type: 'image',
           role: 'illustration',
           src: '/36.png',
-          alt: 'The foxy gentleman turns over Jemima Puddle-duck\'s eggs in the nest of feathers.',
+          alt: "The foxy gentleman turns over Jemima Puddle-duck's eggs in the nest of feathers.",
         },
       ],
     },
@@ -946,7 +934,7 @@ export default defineBook({
           type: 'image',
           role: 'illustration',
           src: '/44.png',
-          alt: 'Kep trots down the village to the two fox-hound puppies waiting by the butcher\'s cart.',
+          alt: "Kep trots down the village to the two fox-hound puppies waiting by the butcher's cart.",
         },
       ],
     },
@@ -1056,9 +1044,7 @@ export default defineBook({
       blocks: [
         {
           kind: 'paragraph',
-          content: [
-            'She felt surprised, and uncomfortable.',
-          ],
+          content: ['She felt surprised, and uncomfortable.'],
           size: 'lg',
         },
       ],
@@ -1098,9 +1084,7 @@ export default defineBook({
       blocks: [
         {
           kind: 'paragraph',
-          content: [
-            'Jemima became much alarmed.',
-          ],
+          content: ['Jemima became much alarmed.'],
           size: 'lg',
         },
       ],

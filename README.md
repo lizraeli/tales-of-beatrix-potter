@@ -85,26 +85,26 @@ How it fits together:
 
 ### Fonts
 
-The site’s font (Goudy Bookletter 1911, SIL OFL) is one set of files shared by the
-gallery and every story, served from the site root:
+Two fonts, both SIL OFL, are shared by the gallery and every story and served from
+the site root:
 
-- Files and licence: `apps/gallery/public/fonts/`. `fonts.css` there holds the
-  `@font-face` rules.
-- `sharedFonts()` in `scripts/vite-story.mjs` links `/fonts/fonts.css` and preloads
-  the main font in every page, so a new story gets the font without any setup. It
-  also serves `/fonts/` in each story’s dev server, which otherwise only knows its
-  own `/<story-id>/` folder.
-- `build-gallery` precaches the font files in the service worker, so they work
-  offline.
-- The font stacks (`font-family` in the gallery and each story’s `style.css`, and
-  `--story-font-family`) list `'Goudy Bookletter 1911'` first, with the previous
-  system fonts as fallbacks.
+- **Goudy Bookletter 1911** (one regular file) for the gallery, the cover, and the
+  reading toolbar. It has no bold or italic, so those styles are synthesised.
+- **Literata** (a variable regular and a variable italic) for the story text. The
+  weight range in `fonts.css` is `200 900`, so headings that use it get a real bold.
 
-The font has one weight (400) and no italic, so bold and italic text is synthesised
-by the browser. To use another font, replace the files, update `fonts.css` and
-`PRELOADED_FONT` in `scripts/vite-story.mjs`, and change the font stacks.
-A story built alone (`npm run build --workspace …`) does not include the font and
-falls back to the system fonts.
+Files and licences live in `apps/gallery/public/fonts/`, and `fonts.css` there holds
+the `@font-face` rules. `sharedFonts()` in `scripts/vite-story.mjs` links that
+stylesheet and preloads both regular files in every page, and it serves `/fonts/`
+in each story’s dev server, which otherwise only knows its own `/<story-id>/`
+folder. `build-gallery` precaches every `.woff2` under `fonts/`, so keep only the
+files the site uses.
+
+The gallery and each story’s `style.css` still list `'Goudy Bookletter 1911'` first
+(`font-family` and `--story-font-family`). The engine overrides that on
+`.story-text` with Literata, and sets Goudy again on `.story-opening`, which shares
+the `.story-text` element. A story built alone (`npm run build --workspace …`) does
+not include the fonts and falls back to the system fonts.
 
 ### Installable app (PWA)
 

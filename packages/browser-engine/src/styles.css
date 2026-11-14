@@ -112,9 +112,11 @@ body {
 .story-text {
   width: 100%;
   margin-block: auto;
-  line-height: 1.55;
+  font-family: 'Literata', Georgia, 'Times New Roman', serif;
+  line-height: 1.65;
   text-align: left;
   text-wrap: pretty;
+  letter-spacing: 0em;
 }
 
 /* The cover fills the screen: illustration on top, title block and start button
@@ -215,6 +217,8 @@ body {
   justify-content: center;
   max-width: 30rem;
   margin-inline: auto;
+  /* The cover shares `.story-text`, so set the display face again here. */
+  font-family: 'Goudy Bookletter 1911', Georgia, 'Times New Roman', serif;
   text-align: center;
 }
 
