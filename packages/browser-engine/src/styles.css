@@ -510,7 +510,7 @@ body {
 
 @media (max-width: 40rem) {
   .story-engine {
-    --story-gutter: 2.5rem;
+    --story-gutter: 2.4rem;
   }
 
   .story-main {
