@@ -17,3 +17,4 @@ apps/gallery/public/library.json
 examples/*/book.json
 examples/*/audio/*.mp3
 tools/audio-aligner/.cache/
+.vercel
