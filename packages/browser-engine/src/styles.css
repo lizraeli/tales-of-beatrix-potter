@@ -180,7 +180,7 @@ body {
 
 .story-block {
   margin: 0 0 1.15em;
-  font-size: clamp(1.2rem, 2.8vw, 2rem);
+  font-size: clamp(1.1rem, 2.8vw, 2rem);
 }
 
 .story-block:last-child {
@@ -510,7 +510,7 @@ body {
 
 @media (max-width: 40rem) {
   .story-engine {
-    --story-gutter: 2.4rem;
+    --story-gutter: 2.6rem;
   }
 
   .story-main {
@@ -534,7 +534,7 @@ body {
 
   .story-nav {
     bottom: var(--story-toolbar-height, 3rem);
-    width: 2.25rem;
+    width: 2.5rem;
     padding: 0.25rem 0;
     text-align: center;
   }

@@ -53,11 +53,6 @@ function renderCatalog(catalog: LibraryCatalog): void {
     title.textContent = story.title;
     body.appendChild(title);
 
-    const author = document.createElement('p');
-    author.className = 'gallery-card__author';
-    author.textContent = story.author;
-    body.appendChild(author);
-
     link.appendChild(body);
 
     item.appendChild(link);

@@ -13,7 +13,7 @@ export default defineBook({
     ink: '#27231d',
   },
   sizeMap: {
-    lg: 'clamp(1.2rem, 2.5vw, 1.8rem)',
+    lg: 'clamp(1.1rem, 2.5vw, 1.8rem)',
     large: 'clamp(1.8rem, 5vw, 3.5rem)',
   },
   opening: {

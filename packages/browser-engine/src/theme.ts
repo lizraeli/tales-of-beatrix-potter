@@ -1,11 +1,8 @@
-import type {
-  BookManifest,
-  CssFontSize,
-} from '@story-engine/book-schema';
+import type { BookManifest, CssFontSize } from '@story-engine/book-schema';
 
 export const DEFAULT_SIZE_MAP: Readonly<Record<string, CssFontSize>> = {
   small: 'clamp(0.95rem, 1.5vw, 1.15rem)',
-  body: 'clamp(1.2rem, 2.8vw, 2rem)',
+  body: 'clamp(1.1rem, 2.8vw, 2rem)',
   large: 'clamp(1.6rem, 4vw, 3rem)',
   title: 'clamp(2.4rem, 7vw, 5.5rem)',
 };

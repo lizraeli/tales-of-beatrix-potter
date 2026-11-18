@@ -12,7 +12,7 @@ export default defineBook({
     cream: '#fffaf0',
   },
   sizeMap: {
-    body: 'clamp(1.2rem, 2.5vw, 1.8rem)',
+    body: 'clamp(1.1rem, 2.5vw, 1.8rem)',
     title: 'clamp(2rem, 6vw, 4rem)',
   },
   opening: {
