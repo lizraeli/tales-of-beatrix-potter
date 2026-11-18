@@ -25,7 +25,7 @@ export default defineBook({
     media: {
       type: 'image',
       role: 'illustration',
-      src: '/peter02.png',
+      src: '/peter12.png',
       alt: 'Peter Rabbit beneath the title of the story.',
     },
   },
