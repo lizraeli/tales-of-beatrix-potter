@@ -7,6 +7,21 @@ import { storyAppConfig } from '../../scripts/vite-story.mjs';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const appsRoot = path.join(repoRoot, 'apps');
 
+const CONTENT_TYPES = {
+  '.css': 'text/css; charset=utf-8',
+  '.gif': 'image/gif',
+  '.html': 'text/html; charset=utf-8',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json',
+  '.mp3': 'audio/mpeg',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+};
+
 function storyIds() {
   if (!existsSync(appsRoot)) {
     return [];
@@ -15,59 +30,187 @@ function storyIds() {
     .filter(
       (entry) =>
         entry.isDirectory() &&
+        !entry.name.startsWith('.') &&
         existsSync(path.join(appsRoot, entry.name, 'src', 'book.ts')),
     )
-    .map((entry) => entry.name);
+    .map((entry) => entry.name)
+    .sort();
 }
 
 function contentType(file) {
-  if (file.endsWith('.png')) {
-    return 'image/png';
-  }
-  if (file.endsWith('.jpg') || file.endsWith('.jpeg')) {
-    return 'image/jpeg';
-  }
-  if (file.endsWith('.webp')) {
-    return 'image/webp';
-  }
-  if (file.endsWith('.gif')) {
-    return 'image/gif';
-  }
-  if (file.endsWith('.json')) {
-    return 'application/json';
-  }
-  if (file.endsWith('.mp3')) {
-    return 'audio/mpeg';
-  }
-  return 'application/octet-stream';
+  return CONTENT_TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream';
 }
 
-function serveStoryPublic() {
-  const ids = storyIds();
+function storyIdFromPath(ids, pathname) {
+  let match = null;
+  for (const id of ids) {
+    if (pathname === `/${id}` || pathname.startsWith(`/${id}/`)) {
+      if (!match || id.length > match.length) {
+        match = id;
+      }
+    }
+  }
+  return match;
+}
+
+function fileInside(root, relative) {
+  const file = path.resolve(root, relative);
+  if (file !== root && !file.startsWith(`${root}${path.sep}`)) {
+    return null;
+  }
+  return file;
+}
+
+function serveFile(request, response, file) {
+  const total = statSync(file).size;
+  response.setHeader('Content-Type', contentType(file));
+  response.setHeader('Accept-Ranges', 'bytes');
+  response.setHeader('Cache-Control', 'no-cache');
+
+  const rangeHeader = request.headers.range;
+  const match = rangeHeader ? /^bytes=(\d*)-(\d*)$/.exec(rangeHeader) : null;
+  if (match && (match[1] !== '' || match[2] !== '')) {
+    const suffix = match[1] === '';
+    const start = suffix ? Math.max(total - Number(match[2]), 0) : Number(match[1]);
+    const end = suffix || match[2] === '' ? total - 1 : Number(match[2]);
+    const cappedEnd = Math.min(end, total - 1);
+    if (
+      !Number.isInteger(start) ||
+      !Number.isInteger(cappedEnd) ||
+      start < 0 ||
+      start >= total ||
+      cappedEnd < start
+    ) {
+      response.statusCode = 416;
+      response.setHeader('Content-Range', `bytes */${total}`);
+      response.end();
+      return;
+    }
+    response.statusCode = 206;
+    response.setHeader('Content-Range', `bytes ${start}-${cappedEnd}/${total}`);
+    response.setHeader('Content-Length', String(cappedEnd - start + 1));
+    if (request.method === 'HEAD') {
+      response.end();
+      return;
+    }
+    const stream = createReadStream(file, { start, end: cappedEnd });
+    stream.on('error', () => response.destroy());
+    response.on('close', () => stream.destroy());
+    stream.pipe(response);
+    return;
+  }
+
+  response.statusCode = 200;
+  response.setHeader('Content-Length', String(total));
+  if (request.method === 'HEAD') {
+    response.end();
+    return;
+  }
+  const stream = createReadStream(file);
+  stream.on('error', () => response.destroy());
+  response.on('close', () => stream.destroy());
+  stream.pipe(response);
+}
+
+// Serves each story's production build at /<story-id>/. Missing built files
+// fall through so covers can still come from public/ before a story is built.
+function serveStoryDist(ids) {
+  return {
+    name: 'serve-story-dist',
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const url = request.url ?? '';
+        const queryIndex = url.indexOf('?');
+        const pathname = queryIndex === -1 ? url : url.slice(0, queryIndex);
+        const search = queryIndex === -1 ? '' : url.slice(queryIndex);
+
+        let decoded;
+        try {
+          decoded = decodeURIComponent(pathname);
+        } catch {
+          next();
+          return;
+        }
+        if (decoded.includes('\0')) {
+          next();
+          return;
+        }
+
+        const id = storyIdFromPath(ids, decoded);
+        if (!id) {
+          next();
+          return;
+        }
+
+        const distDir = path.resolve(appsRoot, id, 'dist');
+        if (!existsSync(distDir) || !statSync(distDir).isDirectory()) {
+          next();
+          return;
+        }
+
+        if (decoded === `/${id}`) {
+          response.statusCode = 302;
+          response.setHeader('Location', `/${id}/${search}`);
+          response.end();
+          return;
+        }
+
+        const relative = decoded.slice(`/${id}/`.length);
+        const rel = relative === '' ? 'index.html' : relative;
+        const file = fileInside(distDir, rel);
+        if (!file) {
+          response.statusCode = 400;
+          response.end();
+          return;
+        }
+        if (!existsSync(file) || !statSync(file).isFile()) {
+          if (rel === 'index.html') {
+            response.statusCode = 404;
+            response.end();
+            return;
+          }
+          next();
+          return;
+        }
+        serveFile(request, response, file);
+      });
+    },
+  };
+}
+
+function serveStoryPublic(ids) {
   return {
     name: 'serve-story-public',
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         const url = request.url?.split('?')[0] ?? '';
+        let decoded;
+        try {
+          decoded = decodeURIComponent(url);
+        } catch {
+          next();
+          return;
+        }
+        if (decoded.includes('\0')) {
+          next();
+          return;
+        }
+
         for (const id of ids) {
           const prefix = `/${id}/`;
-          if (!url.startsWith(prefix)) {
+          if (!decoded.startsWith(prefix)) {
             continue;
           }
-          const relative = decodeURIComponent(url.slice(prefix.length));
-          if (!relative || relative.includes('\0')) {
+          const relative = decoded.slice(prefix.length);
+          if (!relative) {
             continue;
           }
           const publicDir = path.resolve(appsRoot, id, 'public');
-          const file = path.resolve(publicDir, relative);
-          if (file !== publicDir && !file.startsWith(`${publicDir}${path.sep}`)) {
+          const file = fileInside(publicDir, relative);
+          if (!file || !existsSync(file) || !statSync(file).isFile()) {
             continue;
           }
-          if (!existsSync(file) || !statSync(file).isFile()) {
-            continue;
-          }
-          response.setHeader('Content-Type', contentType(file));
-          createReadStream(file).pipe(response);
+          serveFile(request, response, file);
           return;
         }
         next();
@@ -76,7 +219,9 @@ function serveStoryPublic() {
   };
 }
 
+const ids = storyIds();
+
 export default storyAppConfig({
   base: '/',
-  plugins: [serveStoryPublic()],
+  plugins: [serveStoryDist(ids), serveStoryPublic(ids)],
 });

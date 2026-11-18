@@ -13,6 +13,7 @@
     "book:compile": "node --import tsx packages/book-schema/src/cli.ts compile",
     "compile": "node scripts/story.mjs compile",
     "dev": "node scripts/story.mjs dev",
+    "dev-gallery": "node --import tsx scripts/dev-gallery.mjs",
     "build-gallery": "node --import tsx scripts/build-gallery.mjs",
     "preview-gallery": "vite preview --config scripts/vite-gallery.mjs",
     "catalog": "node --import tsx scripts/catalog.mjs",

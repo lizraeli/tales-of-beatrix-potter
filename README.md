@@ -54,7 +54,15 @@ npm run catalog
 npm run dev --workspace @story-engine/gallery
 ```
 
-That shows the grid at http://localhost:5173/. Cover images are served from each story’s `public/` folder. Opening a card needs the assembled site (the gallery dev server does not compile each reader).
+That shows the grid at http://localhost:5173/. Cover images are served from each story’s `public/` folder.
+
+The gallery can be developed using the follow command:
+
+```bash
+npm run dev-gallery
+```
+
+This builds every story once, then starts the gallery dev server. The gallery reloads when `apps/gallery` changes. Each story is served from `apps/<story-id>/dist` at `/<story-id>/` and stays as built. Run that story’s build again to see changes to it.
 
 Build one static tree — gallery at `/`, each story at `/<story-id>/`:
 
@@ -312,7 +320,7 @@ Run `npm install` afterwards so `package-lock.json` picks up the new workspace.
 npm run dev -- my-story
 ```
 
-To see it in the gallery, build the combined site: `npm run build-gallery && npm run preview-gallery`.
+To see it in the gallery while the gallery reloads on change, run `npm run dev-gallery`. For the static site that includes the gallery and every story, run `npm run build-gallery && npm run preview-gallery`.
 
 ## Peter Rabbit and Tom Kitten
 
