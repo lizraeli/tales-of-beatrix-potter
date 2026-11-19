@@ -7,6 +7,13 @@ export default defineBook({
   language: 'en',
   attribution:
     'Originally published by Frederick Warne & Co. in 1908. Text and illustrations are public domain.',
+  credits: {
+    text: 'Text and illustrations prepared for Project Gutenberg by Robert Cicconetti, Emmy, and the Online Distributed Proofreading Team.',
+    href: 'https://www.gutenberg.org/ebooks/14814',
+    reader: 'Brad Bush',
+    recording: 'The Great Big Treasury of Beatrix Potter',
+    recordingHref: 'https://librivox.org/great-big-treasury-of-beatrix-potter/',
+  },
   allowRestart: true,
   palette: {
     paper: '#fffaf0',

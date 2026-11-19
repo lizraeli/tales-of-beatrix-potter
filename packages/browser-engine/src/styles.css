@@ -132,6 +132,40 @@ body {
   margin-block: 0;
 }
 
+.story-engine[data-credits='true'] .story-main {
+  padding: calc(3.5rem + env(safe-area-inset-top, 0px))
+    max(1.5rem, env(safe-area-inset-right, 0px))
+    calc(1.5rem + env(safe-area-inset-bottom, 0px))
+    max(1.5rem, env(safe-area-inset-left, 0px));
+}
+
+.story-credits {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.story-credits__title {
+  margin: 0;
+  font-family: 'Goudy Bookletter 1911', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 7vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.story-credits p {
+  margin: 0.9rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.story-credits a {
+  color: inherit;
+}
+
 .story-opening__media {
   max-width: 100%;
   max-height: min(56dvh, 28rem);
@@ -238,7 +272,6 @@ body {
 }
 
 .story-start,
-.story-restart,
 .story-audio,
 .story-title,
 .story-nav {
@@ -407,13 +440,6 @@ body {
   animation: story-pulse 1s ease-in-out infinite;
 }
 
-.story-restart {
-  padding: 0.55rem 0.85rem;
-  border-radius: 999px;
-  background: var(--story-control-background);
-  color: var(--story-control-color);
-}
-
 .story-page-indicator {
   min-width: 3.25rem;
   justify-self: end;
@@ -425,7 +451,6 @@ body {
    and a visible pressed state instead of relying on hover. */
 .story-start,
 .story-library,
-.story-restart,
 .story-audio,
 .story-title,
 .story-nav {
@@ -437,7 +462,6 @@ body {
 
 .story-start,
 .story-library,
-.story-restart,
 .story-audio,
 .story-title {
   transition:
@@ -447,7 +471,6 @@ body {
 
 .story-start:active,
 .story-library:active,
-.story-restart:active,
 .story-audio:active,
 .story-title:active {
   opacity: 0.7;
@@ -462,7 +485,6 @@ body {
 
 .story-start:focus-visible,
 .story-library:focus-visible,
-.story-restart:focus-visible,
 .story-audio:focus-visible,
 .story-title:focus-visible,
 .story-nav:focus-visible {
@@ -579,10 +601,6 @@ body {
   .story-start {
     padding-top: 0.5em;
     padding-bottom: 0.5em;
-  }
-
-  .story-restart {
-    display: none;
   }
 }
 

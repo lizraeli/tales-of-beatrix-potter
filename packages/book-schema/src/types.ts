@@ -111,12 +111,22 @@ export type OpeningScreen = {
   media?: ImageMedia;
 };
 
+// Shown on the page after the story, outside the narrated text.
+export type BookCredits = {
+  text: string;
+  href: string;
+  reader?: string;
+  recording?: string;
+  recordingHref?: string;
+};
+
 export type BookDefinition = {
   id: Identifier;
   title: string;
   author: string;
   language: 'en';
   attribution?: string;
+  credits?: BookCredits;
   allowRestart?: boolean;
   palette?: Readonly<Record<string, CssColor>>;
   sizeMap?: Readonly<Record<string, CssFontSize>>;

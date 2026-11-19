@@ -360,4 +360,57 @@ describe('story controller', () => {
     expect(engine.getState().pageId).toBe('page-2');
     expect(player.state.isPlaying).toBe(true);
   });
+
+  it('turns past the last page to the credits and back', () => {
+    const container = createContainer();
+    const engine = createStoryEngine({
+      container,
+      book: {
+        ...makeBook({ opening: true }),
+        attribution: 'First published in 1902.',
+        credits: {
+          text: 'Prepared for Project Gutenberg by Ada.',
+          href: 'https://www.gutenberg.org/ebooks/1',
+          reader: 'Ada Reader',
+          recording: 'A Treasury',
+          recordingHref: 'https://librivox.org/example/',
+        },
+      },
+      libraryHref: '/',
+    });
+    engines.push(engine);
+    engine.start();
+
+    container.querySelector<HTMLButtonElement>('.story-start')?.click();
+    container.querySelector<HTMLButtonElement>('.story-nav--next')?.click();
+    expect(engine.getState().pageId).toBe('page-2');
+    expect(
+      container.querySelector<HTMLButtonElement>('.story-nav--next')?.disabled,
+    ).toBe(false);
+
+    container.querySelector<HTMLButtonElement>('.story-nav--next')?.click();
+    expect(location.hash).toBe('#credits');
+    expect(container.querySelector('.story-credits__title')?.textContent).toBe(
+      'Credits',
+    );
+    expect(container.textContent).toContain('First published in 1902.');
+    expect(container.textContent).toContain('Ada Reader');
+    const source = container.querySelector<HTMLAnchorElement>(
+      'a[href="https://www.gutenberg.org/ebooks/1"]',
+    );
+    expect(source?.textContent).toBe('Project Gutenberg');
+    expect(source?.target).toBe('_blank');
+    expect(container.querySelector('.story-library')?.hidden).toBe(false);
+    expect(
+      container.querySelector<HTMLElement>('.story-toolbar')?.hidden,
+    ).toBe(true);
+
+    container.querySelector<HTMLButtonElement>('.story-nav--previous')?.click();
+    expect(engine.getState().pageId).toBe('page-2');
+    expect(container.querySelector('.story-credits')).toBeNull();
+
+    container.querySelector<HTMLButtonElement>('.story-nav--next')?.click();
+    container.querySelector<HTMLButtonElement>('.story-start')?.click();
+    expect(engine.getState().pageId).toBe('page-1');
+  });
 });

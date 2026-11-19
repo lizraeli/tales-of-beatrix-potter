@@ -24,7 +24,9 @@ engine.start();
 
 The engine validates the manifest before rendering. Page IDs are used as stable
 URL fragments. Left and right edge buttons, ArrowLeft, ArrowRight, and Space
-navigate; controls and links never trigger page turns. Pass `libraryHref` to
+navigate; controls and links never trigger page turns. When a book declares
+`credits`, turning past the last page opens them, and the left edge returns to
+the end of the story. Pass `libraryHref` to
 show an “All stories” back link in the top-left corner of the cover that returns
 to the gallery (for example `'/'` on the combined site). The link is hidden while
 reading.

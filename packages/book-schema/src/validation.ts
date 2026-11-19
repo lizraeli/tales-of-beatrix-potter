@@ -28,6 +28,29 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
+function validateCredits(credits: unknown, issues: string[]): void {
+  if (!isRecord(credits)) {
+    issues.push('credits must be an object');
+    return;
+  }
+  if (!isNonEmptyString(credits.text)) {
+    issues.push('credits.text must be a non-empty string');
+  }
+  if (!isNonEmptyString(credits.href)) {
+    issues.push('credits.href must be a non-empty string');
+  }
+  const narration = ['reader', 'recording', 'recordingHref'] as const;
+  const present = narration.filter((field) => credits[field] !== undefined);
+  if (present.length > 0 && present.length < narration.length) {
+    issues.push(
+      'credits narration requires reader, recording, and recordingHref',
+    );
+  }
+  for (const field of narration) {
+    validateOptionalString(credits[field], `credits.${field}`, issues);
+  }
+}
+
 function validateOptionalString(
   value: unknown,
   path: string,
@@ -259,6 +282,9 @@ export function validateBookDefinition(book: unknown): readonly string[] {
     issues.push('language must be "en"');
   }
   validateOptionalString(book.attribution, 'attribution', issues);
+  if (book.credits !== undefined) {
+    validateCredits(book.credits, issues);
+  }
   if (
     book.allowRestart !== undefined &&
     typeof book.allowRestart !== 'boolean'

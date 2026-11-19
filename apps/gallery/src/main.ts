@@ -30,6 +30,7 @@ function renderCatalog(catalog: LibraryCatalog): void {
 
   const list = document.createElement('ul');
   list.className = 'gallery-list';
+  list.appendChild(renderAboutCard());
 
   for (const story of catalog.stories) {
     const item = document.createElement('li');
@@ -60,6 +61,34 @@ function renderCatalog(catalog: LibraryCatalog): void {
   }
 
   root.replaceChildren(header, list);
+}
+
+function renderAboutCard(): HTMLLIElement {
+  const item = document.createElement('li');
+  item.className = 'gallery-about';
+
+  const link = document.createElement('a');
+  link.className = 'gallery-card gallery-card--about';
+  link.href = '/about/';
+
+  const image = document.createElement('img');
+  image.className = 'gallery-card__cover';
+  image.src = '/beatrix-potter.jpg';
+  image.alt =
+    'Beatrix Potter standing in the doorway at Hill Top, holding a straw hat.';
+  link.appendChild(image);
+
+  const body = document.createElement('div');
+  body.className = 'gallery-card__body';
+
+  const title = document.createElement('h2');
+  title.className = 'gallery-card__title';
+  title.textContent = 'About Beatrix Potter';
+  body.appendChild(title);
+
+  link.appendChild(body);
+  item.appendChild(link);
+  return item;
 }
 
 const response = await fetch('/library.json', { cache: 'no-store' });

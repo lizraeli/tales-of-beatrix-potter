@@ -5,10 +5,10 @@ import { generateSW } from 'workbox-build';
 /**
  * Generates `sw.js` at the root of the assembled site.
  *
- * Precached at install: the gallery shell, its icons and manifest, and the
- * cover image of every story. Everything else is cached as it is used, so a
- * story's files are downloaded the first time that story is opened. Audio has no
- * rule and always comes from the network.
+ * Precached at install: the gallery shell, the about page, its icons and
+ * manifest, and the cover image of every story. Everything else is cached as it
+ * is used, so a story's files are downloaded the first time that story is
+ * opened. Audio has no rule and always comes from the network.
  */
 export async function buildServiceWorker({ siteRoot, catalog }) {
   const coverPaths = catalog.stories
@@ -21,6 +21,8 @@ export async function buildServiceWorker({ siteRoot, catalog }) {
     globDirectory: siteRoot,
     globPatterns: [
       'index.html',
+      'about/index.html',
+      'beatrix-potter.jpg',
       'library.json',
       'manifest.webmanifest',
       'icons/*.png',

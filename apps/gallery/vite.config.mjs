@@ -220,8 +220,20 @@ function serveStoryPublic(ids) {
 }
 
 const ids = storyIds();
+const galleryRoot = path.dirname(fileURLToPath(import.meta.url));
 
-export default storyAppConfig({
+const config = storyAppConfig({
   base: '/',
   plugins: [serveStoryDist(ids), serveStoryPublic(ids)],
 });
+
+config.build = {
+  rollupOptions: {
+    input: {
+      main: path.join(galleryRoot, 'index.html'),
+      about: path.join(galleryRoot, 'about', 'index.html'),
+    },
+  },
+};
+
+export default config;

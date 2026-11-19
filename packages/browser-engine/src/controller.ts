@@ -59,6 +59,7 @@ export function createStoryEngine({
   );
 
   let started = false;
+  let showingCredits = false;
   let currentPageIndex: number | null = null;
   let hasStartedController = false;
   let renderer: StoryRenderer;
@@ -72,7 +73,7 @@ export function createStoryEngine({
     autoAdvanceTimer = null;
   }
 
-  function pageIndexFromHash(): number | null {
+  function pageIndexFromHash(): number | 'credits' | null {
     const rawId = window.location.hash.slice(1);
     if (!rawId) {
       return null;
@@ -84,7 +85,13 @@ export function createStoryEngine({
       return null;
     }
     const index = book.pages.findIndex((page) => page.id === pageId);
-    return index < 0 ? null : index;
+    if (index >= 0) {
+      return index;
+    }
+    if (pageId === 'credits' && book.credits) {
+      return 'credits';
+    }
+    return null;
   }
 
   function replaceHash(pageId: string | null): void {
@@ -116,6 +123,7 @@ export function createStoryEngine({
     play = false,
   ): void {
     clearAutoAdvanceTimer();
+    showingCredits = false;
     if (!started || pageIndex < 0 || pageIndex >= book.pages.length) {
       return;
     }
@@ -185,14 +193,38 @@ export function createStoryEngine({
     renderPageAt(0, 'none');
   }
 
+  function openCredits(
+    direction: PageDirection = 'forward',
+    updateHash = true,
+  ): void {
+    clearAutoAdvanceTimer();
+    showingCredits = true;
+    currentPageIndex = book.pages.length - 1;
+    audioPlayer.setSegment(null);
+    renderer.renderCredits(direction);
+    if (updateHash) {
+      replaceHash('credits');
+    }
+  }
+
   function next(): void {
-    if (currentPageIndex === null) {
+    if (currentPageIndex === null || showingCredits) {
+      return;
+    }
+    if (currentPageIndex >= book.pages.length - 1) {
+      if (book.credits) {
+        openCredits('forward');
+      }
       return;
     }
     renderPageAt(currentPageIndex + 1, 'forward');
   }
 
   function previous(): void {
+    if (showingCredits && currentPageIndex !== null) {
+      renderPageAt(currentPageIndex, 'backward');
+      return;
+    }
     if (currentPageIndex === null) {
       return;
     }
@@ -201,6 +233,7 @@ export function createStoryEngine({
 
   function home(): void {
     clearAutoAdvanceTimer();
+    showingCredits = false;
     audioPlayer.setSegment(null);
     currentPageIndex = null;
     replaceHash(null);
@@ -259,7 +292,18 @@ export function createStoryEngine({
 
   function handleHashChange(): void {
     const pageIndex = pageIndexFromHash();
-    if (pageIndex === null || pageIndex === currentPageIndex) {
+    if (pageIndex === 'credits') {
+      if (showingCredits) {
+        return;
+      }
+      started = true;
+      openCredits('none', false);
+      return;
+    }
+    if (
+      pageIndex === null ||
+      (pageIndex === currentPageIndex && !showingCredits)
+    ) {
       return;
     }
     started = true;
@@ -275,7 +319,10 @@ export function createStoryEngine({
     window.addEventListener('hashchange', handleHashChange);
 
     const deepLinkedPage = pageIndexFromHash();
-    if (deepLinkedPage !== null) {
+    if (deepLinkedPage === 'credits') {
+      started = true;
+      openCredits('none', false);
+    } else if (deepLinkedPage !== null) {
       started = true;
       renderPageAt(deepLinkedPage, 'none', false);
     } else if (book.opening) {

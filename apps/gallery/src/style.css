@@ -196,6 +196,132 @@ body {
   line-height: 1.25;
 }
 
+/* The introduction spans the row as a short horizontal card, so the stories
+   stay within reach. A sage edge and a warmer ground mark it as the author's
+   page rather than one of the tales. */
+.gallery-about {
+  grid-column: 1 / -1;
+}
+
+.gallery-card--about {
+  flex-direction: row;
+  align-items: center;
+  border-color: #8b9a78;
+  background: #f3ecdc;
+}
+
+.gallery-card--about .gallery-card__cover {
+  width: 8.5rem;
+  height: 10.5rem;
+  flex: none;
+  margin: 0.7rem 0 0.7rem 0.7rem;
+  padding: 0;
+  border-radius: 0.6rem;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.gallery-card--about .gallery-card__body {
+  padding: 0.75rem 1.1rem 0.75rem 0.85rem;
+  text-align: left;
+}
+
+.gallery-card--about .gallery-card__title {
+  font-size: 1.15rem;
+}
+
+.about-bar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  padding: calc(0.15rem + env(safe-area-inset-top, 0px))
+    max(0.5rem, env(safe-area-inset-right, 0px)) 0.15rem
+    max(0.35rem, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid rgba(39, 35, 29, 0.16);
+  background: #f7eeda;
+  box-shadow: 0 3px 10px rgba(39, 35, 29, 0.12);
+}
+
+.about-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem 0 0.15rem;
+  color: inherit;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.about-back__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.about {
+  box-sizing: border-box;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.5rem max(1.25rem, env(safe-area-inset-right, 0px))
+    calc(2.75rem + env(safe-area-inset-bottom, 0px))
+    max(1.25rem, env(safe-area-inset-left, 0px));
+}
+
+.about__photo {
+  display: block;
+  width: min(100%, 16rem);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0.75rem;
+}
+
+.about .about__caption {
+  margin: 0.55rem 0 0;
+  font-family: 'Goudy Bookletter 1911', Georgia, 'Times New Roman', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.about h1,
+.about h2 {
+  font-family: 'Goudy Bookletter 1911', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.about h1 {
+  margin: 1.35rem 0 0;
+  font-size: clamp(1.75rem, 7vw, 2.4rem);
+}
+
+.about h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.about p,
+.about li {
+  font-family: Literata, Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.about__life p {
+  margin: 1rem 0 0;
+}
+
+.about a {
+  color: inherit;
+}
+
+.about-note {
+  margin: 1.5rem 0 0;
+}
+
 .gallery-card__author {
   margin: 0.35rem 0 0;
   font-size: 0.95rem;

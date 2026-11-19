@@ -37,6 +37,7 @@ export {
   type AlignmentStatus,
   type AudioTrack,
   type BlockKind,
+  type BookCredits,
   type BookDefinition,
   type BookManifest,
   type BookSchemaVersion,

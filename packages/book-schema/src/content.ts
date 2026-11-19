@@ -1,5 +1,6 @@
 import {
   BOOK_SCHEMA_VERSION,
+  type BookCredits,
   type BookDefinition,
   type BookManifest,
   type InlineContent,
@@ -81,6 +82,22 @@ export function normalizePage(page: PageDefinition): NormalizedPage {
   };
 }
 
+function cloneCredits(credits: BookCredits): BookCredits {
+  return {
+    text: credits.text,
+    href: credits.href,
+    ...(credits.reader !== undefined &&
+    credits.recording !== undefined &&
+    credits.recordingHref !== undefined
+      ? {
+          reader: credits.reader,
+          recording: credits.recording,
+          recordingHref: credits.recordingHref,
+        }
+      : {}),
+  };
+}
+
 export function compileBook(book: unknown): BookManifest {
   assertValidBookDefinition(book);
 
@@ -93,6 +110,7 @@ export function compileBook(book: unknown): BookManifest {
     ...(book.attribution !== undefined
       ? { attribution: book.attribution }
       : {}),
+    ...(book.credits ? { credits: cloneCredits(book.credits) } : {}),
     ...(book.allowRestart !== undefined
       ? { allowRestart: book.allowRestart }
       : {}),

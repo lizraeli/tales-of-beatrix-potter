@@ -31,6 +31,7 @@ export type StoryRenderer = {
     pageIndex: number,
     direction: PageDirection,
   ) => void;
+  renderCredits: (direction: PageDirection) => void;
   setAudioState: (state: Readonly<AudioPlayerState>) => void;
   updateNarration: (currentTimeMs: number) => void;
   destroy: () => void;
@@ -42,6 +43,15 @@ function createButton(className: string, label: string): HTMLButtonElement {
   button.className = className;
   button.setAttribute('aria-label', label);
   return button;
+}
+
+function createExternalLink(href: string, label: string): HTMLAnchorElement {
+  const link = document.createElement('a');
+  link.href = href;
+  link.textContent = label;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
 }
 
 function createLibraryLink(href: string): HTMLAnchorElement {
@@ -140,10 +150,6 @@ export function createRenderer(
   audio.dataset.playing = 'false';
   audio.addEventListener('click', callbacks.onToggleAudio);
 
-  const restart = createButton('story-restart', 'Read again');
-  restart.textContent = 'Read again';
-  restart.addEventListener('click', callbacks.onRestart);
-
   const indicator = document.createElement('span');
   indicator.className = 'story-page-indicator';
 
@@ -152,7 +158,7 @@ export function createRenderer(
   audioStatus.setAttribute('role', 'status');
   audioStatus.setAttribute('aria-live', 'polite');
 
-  actions.append(audio, restart);
+  actions.append(audio);
   footer.append(home, actions, indicator);
 
   const pageAnnouncement = document.createElement('div');
@@ -241,6 +247,7 @@ export function createRenderer(
     delete container.dataset.layout;
     delete container.dataset.textAlign;
     delete container.dataset.verticalAlign;
+    delete container.dataset.credits;
     container.dataset.opening = 'true';
     showReadingControls(false);
 
@@ -280,6 +287,7 @@ export function createRenderer(
   ): void {
     const update = () => {
       delete container.dataset.opening;
+      delete container.dataset.credits;
       container.dataset.page = page.id;
       container.dataset.layout = page.layout ?? 'full';
       container.dataset.textAlign = page.textAlign ?? 'left';
@@ -302,13 +310,83 @@ export function createRenderer(
 
       main.scrollTop = 0;
       previous.disabled = pageIndex === 0;
-      next.disabled = pageIndex === book.pages.length - 1;
+      next.disabled =
+        pageIndex === book.pages.length - 1 && book.credits === undefined;
       audio.hidden = page.audio === undefined;
-      restart.hidden =
-        pageIndex !== book.pages.length - 1 || book.allowRestart === false;
       indicator.textContent = `${pageIndex + 1} / ${book.pages.length}`;
       pageAnnouncement.textContent = `Page ${pageIndex + 1} of ${book.pages.length}`;
       textFitter.fit();
+    };
+
+    withPageTransition(update, direction);
+  }
+
+  function renderCredits(direction: PageDirection): void {
+    const update = () => {
+      renderedNarration?.clear();
+      renderedNarration = null;
+      setPageClasses();
+      setColors(book.opening?.background ?? '#fffaf0', book.opening?.color);
+      renderMedia(media, []);
+      text.replaceChildren();
+      text.className = 'story-text story-credits';
+      delete container.dataset.page;
+      delete container.dataset.layout;
+      delete container.dataset.textAlign;
+      delete container.dataset.verticalAlign;
+      delete container.dataset.opening;
+      container.dataset.credits = 'true';
+
+      previous.hidden = false;
+      previous.disabled = false;
+      next.hidden = true;
+      footer.hidden = true;
+      if (library) {
+        library.hidden = false;
+      }
+      syncToolbarHeight();
+
+      const heading = document.createElement('h1');
+      heading.className = 'story-credits__title';
+      heading.textContent = 'Credits';
+      text.appendChild(heading);
+
+      if (book.attribution) {
+        const publication = document.createElement('p');
+        publication.textContent = book.attribution;
+        text.appendChild(publication);
+      }
+
+      const credits = book.credits;
+      if (credits) {
+        const prepared = document.createElement('p');
+        prepared.append(`${credits.text} `);
+        prepared.appendChild(
+          createExternalLink(credits.href, 'Project Gutenberg'),
+        );
+        prepared.append('.');
+        text.appendChild(prepared);
+
+        if (credits.reader && credits.recording && credits.recordingHref) {
+          const narration = document.createElement('p');
+          narration.append(`Read by ${credits.reader} for LibriVox, in `);
+          narration.appendChild(
+            createExternalLink(credits.recordingHref, credits.recording),
+          );
+          narration.append('.');
+          text.appendChild(narration);
+        }
+      }
+
+      if (book.allowRestart !== false) {
+        const again = createButton('story-start', 'Read again');
+        again.textContent = 'Read again';
+        again.addEventListener('click', callbacks.onRestart);
+        text.appendChild(again);
+      }
+
+      main.scrollTop = 0;
+      pageAnnouncement.textContent = 'Credits';
     };
 
     withPageTransition(update, direction);
@@ -330,6 +408,7 @@ export function createRenderer(
   return {
     renderOpening,
     renderPage,
+    renderCredits,
     setAudioState,
     updateNarration(currentTimeMs) {
       renderedNarration?.update(currentTimeMs);
@@ -343,6 +422,7 @@ export function createRenderer(
       delete container.dataset.book;
       delete container.dataset.page;
       delete container.dataset.opening;
+      delete container.dataset.credits;
       delete container.dataset.layout;
       delete container.dataset.textAlign;
       delete container.dataset.verticalAlign;

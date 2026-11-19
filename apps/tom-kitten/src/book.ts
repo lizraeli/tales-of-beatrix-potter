@@ -7,6 +7,14 @@ export default defineBook({
   language: 'en',
   attribution:
     'Originally published by Frederick Warne & Co. in 1907. Text and illustrations are public domain.',
+  credits: {
+    text: 'Text and illustrations prepared for Project Gutenberg by Robert Cicconetti, Melissa Er-Raqabi, and the Online Distributed Proofreading Team.',
+    href: 'https://www.gutenberg.org/ebooks/14837',
+    reader: 'Valentina Vocelli',
+    recording: 'The Tale of Peter Rabbit and Others',
+    recordingHref:
+      'https://librivox.org/the-tale-of-peter-rabbit-and-others-by-beatrix-potter/',
+  },
   allowRestart: true,
   palette: {
     paper: '#fffaf0',

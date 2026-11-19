@@ -9,6 +9,7 @@ const BOOK_PRESENTATION_FIELDS = [
   'author',
   'language',
   'attribution',
+  'credits',
   'allowRestart',
   'palette',
   'sizeMap',
