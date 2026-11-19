@@ -261,6 +261,14 @@ body {
   font-weight: 500;
 }
 
+.story-start:hover {
+  background: #fff3dc;
+  box-shadow:
+    0 2px 4px rgba(39, 35, 29, 0.06),
+    0 10px 24px rgba(39, 35, 29, 0.12);
+  transform: scale(1.03);
+}
+
 /* Back link in the top corner of the cover, like a native back button. */
 .story-library {
   position: absolute;
