@@ -16,6 +16,8 @@
     "dev-gallery": "node --import tsx scripts/dev-gallery.mjs",
     "build-gallery": "node --import tsx scripts/build-gallery.mjs",
     "preview-gallery": "vite preview --config scripts/vite-gallery.mjs",
+    "deploy-gallery-dev": "npm run build-gallery && vercel deploy dist",
+    "deploy-gallery-prod": "npm run build-gallery && vercel deploy dist --prod",
     "catalog": "node --import tsx scripts/catalog.mjs",
     "import-gutenberg": "node --import tsx packages/gutenberg-import/src/cli.ts",
     "prepare-book": "node scripts/story.mjs prepare-book",
