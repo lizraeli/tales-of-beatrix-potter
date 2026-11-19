@@ -5,6 +5,7 @@ dist/
 coverage/
 *.tsbuildinfo
 
+.env
 .venv/
 __pycache__/
 .pytest_cache/
@@ -18,3 +19,4 @@ examples/*/book.json
 examples/*/audio/*.mp3
 tools/audio-aligner/.cache/
 .vercel
+
