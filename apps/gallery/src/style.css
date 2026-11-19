@@ -196,11 +196,11 @@ body {
   line-height: 1.25;
 }
 
-/* The introduction spans the row as a short horizontal card, so the stories
-   stay within reach. A sage edge and a warmer ground mark it as the author's
-   page rather than one of the tales. */
+/* The introduction spans the row as a short horizontal card */
 .gallery-about {
   grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
 }
 
 .gallery-card--about {
@@ -215,7 +215,7 @@ body {
   height: 10.5rem;
   flex: none;
   margin: 0.7rem 0 0.7rem 0.7rem;
-  padding: 0;
+  padding: 0.1rem;
   border-radius: 0.6rem;
   object-fit: cover;
   object-position: center 18%;
