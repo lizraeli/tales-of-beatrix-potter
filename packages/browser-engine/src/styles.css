@@ -128,10 +128,6 @@ body {
     max(1.5rem, env(safe-area-inset-left, 0px));
 }
 
-.story-engine[data-opening='true'] .story-text {
-  margin-block: 0;
-}
-
 .story-engine[data-credits='true'] .story-main {
   padding: calc(3.5rem + env(safe-area-inset-top, 0px))
     max(1.5rem, env(safe-area-inset-right, 0px))

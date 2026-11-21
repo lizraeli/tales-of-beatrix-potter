@@ -400,10 +400,12 @@ describe('story controller', () => {
     );
     expect(source?.textContent).toBe('Project Gutenberg');
     expect(source?.target).toBe('_blank');
-    expect(container.querySelector('.story-library')?.hidden).toBe(false);
     expect(
-      container.querySelector<HTMLElement>('.story-toolbar')?.hidden,
-    ).toBe(true);
+      container.querySelector<HTMLAnchorElement>('.story-library')?.hidden,
+    ).toBe(false);
+    expect(container.querySelector<HTMLElement>('.story-toolbar')?.hidden).toBe(
+      true,
+    );
 
     container.querySelector<HTMLButtonElement>('.story-nav--previous')?.click();
     expect(engine.getState().pageId).toBe('page-2');
