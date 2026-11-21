@@ -378,7 +378,7 @@ body {
   left: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  opacity: 0.9;
+  opacity: 0.8;
   align-items: center;
   gap: 1rem;
   padding: 0.75rem max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right, 0px))
@@ -415,6 +415,15 @@ body {
   align-items: center;
   justify-self: center;
   gap: 0.65rem;
+}
+
+.story-title__text {
+  font-size: 1rem;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.story-title__text:hover {
+  color: slategray;
 }
 
 .story-audio {
