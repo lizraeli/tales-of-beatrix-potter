@@ -360,12 +360,14 @@ body {
   left: 0;
   padding-left: calc(1rem + env(safe-area-inset-left, 0px));
   text-align: left;
+  view-transition-name: story-nav-previous;
 }
 
 .story-nav--next {
   right: 0;
   padding-right: calc(1rem + env(safe-area-inset-right, 0px));
   text-align: right;
+  view-transition-name: story-nav-next;
 }
 
 .story-toolbar {
@@ -633,7 +635,13 @@ body {
 
   ::view-transition-group(story-toolbar),
   ::view-transition-old(story-toolbar),
-  ::view-transition-new(story-toolbar) {
+  ::view-transition-new(story-toolbar),
+  ::view-transition-group(story-nav-previous),
+  ::view-transition-old(story-nav-previous),
+  ::view-transition-new(story-nav-previous),
+  ::view-transition-group(story-nav-next),
+  ::view-transition-old(story-nav-next),
+  ::view-transition-new(story-nav-next) {
     animation: none;
     mix-blend-mode: normal;
   }
