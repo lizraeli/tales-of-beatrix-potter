@@ -332,6 +332,12 @@ body {
   transition: opacity 150ms ease;
 }
 
+.story-nav__icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+
 /* Hover only where there is a real pointer, so a tap on a phone does not leave
    the arrow highlighted. */
 @media (hover: hover) {

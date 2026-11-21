@@ -6,7 +6,13 @@ import type {
 } from '@story-engine/book-schema';
 
 import type { AudioPlayerState } from './audio-player.js';
-import { BACK_ICON, BOOK_ICON, PAUSE_ICON, PLAY_ICON } from './icons.js';
+import { NEXT_ICON, PREVIOUS_ICON } from './icons/navigation.js';
+import {
+  BACK_ICON,
+  BOOK_ICON,
+  PAUSE_ICON,
+  PLAY_ICON,
+} from './icons/toolbar.js';
 import {
   renderNarratedBlocks,
   type RenderedNarration,
@@ -121,11 +127,11 @@ export function createRenderer(
     'story-nav story-nav--previous',
     'Previous page',
   );
-  previous.innerHTML = '<span aria-hidden="true">‹</span>';
+  previous.innerHTML = PREVIOUS_ICON;
   previous.addEventListener('click', callbacks.onPrevious);
 
   const next = createButton('story-nav story-nav--next', 'Next page');
-  next.innerHTML = '<span aria-hidden="true">›</span>';
+  next.innerHTML = NEXT_ICON;
   next.addEventListener('click', callbacks.onNext);
 
   const footer = document.createElement('footer');

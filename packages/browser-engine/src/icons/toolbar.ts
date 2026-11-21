@@ -19,8 +19,6 @@ const ICON_ATTRIBUTES = [
 
 export const BOOK_ICON = `<svg class="story-title__icon" ${ICON_ATTRIBUTES}><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 11h8"/><path d="M8 7h6"/></svg>`;
 
-// Back chevron (Lucide "chevron-left", ISC licence) for the cover's link back to
-// the library.
 export const BACK_ICON = `<svg class="story-library__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>`;
 
 export const PLAY_ICON = `<svg class="story-audio__icon story-audio__play" ${ICON_ATTRIBUTES}><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>`;
