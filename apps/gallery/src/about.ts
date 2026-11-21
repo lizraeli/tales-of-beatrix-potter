@@ -63,7 +63,9 @@ const intro = document.createElement('p');
 intro.append(
   'The words and pictures are in the public domain. Beatrix Potter wrote and drew them, and Frederick Warne & Co. first published the books. The editions in this app come from ',
 );
-intro.appendChild(externalLink('https://www.gutenberg.org/', 'Project Gutenberg'));
+intro.appendChild(
+  externalLink('https://www.gutenberg.org/', 'Project Gutenberg'),
+);
 intro.append('. The narration comes from ');
 intro.appendChild(externalLink('https://librivox.org/', 'LibriVox'));
 intro.append(
@@ -73,8 +75,13 @@ article.appendChild(intro);
 
 const note = document.createElement('p');
 note.className = 'about-note';
-note.textContent =
-  'This app is a reader for those public-domain tales. It does not own the stories, the pictures, or the narration.';
+note.appendChild(document.createTextNode('This app was built by '));
+note.appendChild(externalLink('https://levizraelit.com', 'Lev Izraelit'));
+note.appendChild(
+  document.createTextNode(
+    '. It does not own the stories, the pictures, or the narration.',
+  ),
+);
 article.appendChild(note);
 
 app.replaceChildren(bar, article);
