@@ -15,6 +15,20 @@ export {
   validateBookDefinition,
 } from './validation.js';
 export {
+  findGlossarySpans,
+  glossaryWordKey,
+  joinStoryText,
+  parseGlossary,
+  selectGlossaryEntries,
+  validateGlossary,
+  GlossaryValidationError,
+  type Glossary,
+  type GlossaryConfidence,
+  type GlossaryEntry,
+  type GlossarySelection,
+  type GlossarySpan,
+} from './glossary.js';
+export {
   loadStoryBook,
 } from './load-story-book.js';
 export {

@@ -4,13 +4,13 @@ overview: While a child reads a story, uncommon words and short phrases are unde
 todos:
   - id: prompt-files
     content: Add the system instructions and the response schema that the glossary command sends to Gemini.
-    status: pending
+    status: completed
   - id: matcher
     content: Add glossary types, phrase span matching, and validation of a model response in book-schema.
-    status: pending
+    status: completed
   - id: script
     content: Add the glossary command. Call gemini-4-hydrogen, validate the list, and merge it into glossary/dictionary.json.
-    status: pending
+    status: completed
   - id: reader
     content: Underline matched words and phrases, and show the stored definition in a popover.
     status: pending
