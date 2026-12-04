@@ -1,8 +1,66 @@
 {
   "stories": [
-    "peter-rabbit"
+    "jemima-puddle-duck",
+    "peter-rabbit",
+    "tom-kitten"
   ],
   "entries": [
+    {
+      "word": "affronted",
+      "definition": "Being affronted means feeling deeply insulted, offended, or embarrassed by someone's bad behavior.",
+      "example": "\"My friends will arrive in a minute, and you are not fit to be seen; I am affronted,\" said Mrs. Tabitha Twitchit.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "alighted",
+      "definition": "This means came down from flying and landed on the ground.",
+      "example": "Jemima alighted rather heavily, and began to waddle about in search of a convenient dry nesting-place.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "articles",
+      "definition": "Articles are separate pieces of clothing or individual items.",
+      "example": "Mr. Drake Puddle-Duck advanced in a slow sideways manner, and picked up the various articles.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "ash-pit",
+      "definition": "An ash-pit is an outdoor pit or bin where burnt ashes from household fireplaces were dumped.",
+      "example": "Keep away from the dirty ash-pit, and from Sally Henny Penny, and from the pig-stye and the Puddle-Ducks.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "baying",
+      "definition": "This is the deep, loud howling bark made by hunting hounds.",
+      "example": "A moment afterwards there were most awful noises—barking, baying, growls and howls, squealing and groans.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "brushwood",
+      "definition": "These are small branches and bushes that grow together in the woods.",
+      "example": "where the trees and brushwood had been cleared.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "by degrees",
+      "definition": "Doing something by degrees means moving or happening slowly, one little step at a time.",
+      "example": "He came up the rockery by degrees, breaking the ferns, and shedding buttons right and left.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
     {
       "word": "camomile tea",
       "definition": "A warm, soothing herbal drink made from dried flowers that helps calm an upset tummy.",
@@ -10,6 +68,14 @@
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "peter-rabbit"
+    },
+    {
+      "word": "conscientious",
+      "definition": "This describes someone who takes great care to do their duty properly.",
+      "example": "They might catch cold,\" said the conscientious Jemima.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
     },
     {
       "word": "cucumber frame",
@@ -28,12 +94,44 @@
       "firstSeenIn": "peter-rabbit"
     },
     {
+      "word": "descended",
+      "definition": "To descend means to climb or come down from a high place.",
+      "example": "Moppet and Tom descended after her; the pinafores and all the rest of Tom's clothes came off on the way down.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "directly",
+      "definition": "In older English, directly means right away or immediately.",
+      "example": "The clothes all came off directly, because there were no buttons.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
       "word": "dose",
       "definition": "A measured amount of medicine given to someone to swallow at one time.",
       "example": "His mother put him to bed, and made some camomile tea; and she gave a dose of it to Peter!",
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "peter-rabbit"
+    },
+    {
+      "word": "earth",
+      "definition": "This is the underground burrow or home where a fox lives.",
+      "example": "\"This is my summer residence; you would not find my earth—my winter house—so convenient,\" said the hospitable gentleman.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "escorted",
+      "definition": "This means guided or walked home safely with someone.",
+      "example": "Jemima Puddle-duck was escorted home in tears on account of those eggs.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
     },
     {
       "word": "exert himself",
@@ -44,6 +142,14 @@
       "firstSeenIn": "peter-rabbit"
     },
     {
+      "word": "faggots",
+      "definition": "These are bundles of sticks and branches tied together.",
+      "example": "It was built of faggots and turf, and there were two broken pails, one on top of another, by way of a chimney.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
       "word": "fortnight",
       "definition": "A length of time that lasts for two weeks, or fourteen days.",
       "example": "It was the second little jacket and pair of shoes that Peter had lost in a fortnight!",
@@ -52,12 +158,36 @@
       "firstSeenIn": "peter-rabbit"
     },
     {
+      "word": "frocks",
+      "definition": "A frock is an old-fashioned word for a dress.",
+      "example": "\"Now keep your frocks clean, children! You must walk on your hind legs. Keep away from the dirty ash-pit, and from Sally Henny Penny, and from the pig-stye and the Puddle-Ducks.\"",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "goose step",
+      "definition": "The goose step is a marching move where a walker swings each leg straight out without bending the knee.",
+      "example": "While they were in difficulties, there was a pit pat paddle pat! and the three Puddle-Ducks came along the hard high road, marching one behind the other and doing the goose step—pit pat paddle pat!",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
       "word": "hoe",
       "definition": "A long-handled garden tool with a flat metal blade used to scrape up weeds and loosen dirt.",
       "example": "He went back towards the tool-shed, but suddenly, quite close to him, he heard the noise of a hoe—scr-r-ritch, scratch, scratch, scritch.",
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "peter-rabbit"
+    },
+    {
+      "word": "hospitable",
+      "definition": "This describes someone who is generous, welcoming, and friendly to visitors.",
+      "example": "said the hospitable gentleman with sandy whiskers.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
     },
     {
       "word": "implored",
@@ -76,6 +206,54 @@
       "firstSeenIn": "peter-rabbit"
     },
     {
+      "word": "pig-stye",
+      "definition": "A pig-stye is a fenced pen or muddy outdoor shelter where pigs live.",
+      "example": "Keep away from the dirty ash-pit, and from Sally Henny Penny, and from the pig-stye and the Puddle-Ducks.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "pinafores",
+      "definition": "A pinafore is an apron-like garment worn over a dress to keep it clean.",
+      "example": "Mrs. Tabitha dressed Moppet and Mittens in clean pinafores and tuckers;",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "poke bonnet",
+      "definition": "This is a deep hat with a wide curved brim that sticks out around the face.",
+      "example": "She was wearing a shawl and a poke bonnet.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "prick ears",
+      "definition": "These are pointed animal ears that stand straight up.",
+      "example": "He had black prick ears and sandy coloured whiskers.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "repose",
+      "definition": "Repose means a peaceful, quiet, and calm state.",
+      "example": "Somehow there were very extraordinary noises over-head, which disturbed the dignity and repose of the tea party.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "rockery",
+      "definition": "A rockery is a garden bed made from rocks and stones planted with small flowers and ferns.",
+      "example": "\"Let us climb up the rockery, and sit on the garden wall,\" said Moppet.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
       "word": "scuttered",
       "definition": "Ran quickly and quietly with small, hurried steps.",
       "example": "Peter scuttered underneath the bushes.",
@@ -92,12 +270,52 @@
       "firstSeenIn": "peter-rabbit"
     },
     {
+      "word": "simpleton",
+      "definition": "This is a foolish person who is easily tricked.",
+      "example": "Jemima Puddle-duck was a simpleton: not even the mention of sage and onions made her suspicious.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "superfluous",
+      "definition": "This describes someone or something extra that is not needed.",
+      "example": "Jemima complained of the superfluous hen.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
       "word": "table-spoonful",
       "definition": "The amount of liquid or medicine that fits into a large spoon.",
       "example": "'One table-spoonful to be taken at bed-time.'",
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "peter-rabbit"
+    },
+    {
+      "word": "tedious",
+      "definition": "This means very long, slow, and boring.",
+      "example": "But before you commence your tedious sitting, I intend to give you a treat.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "tuckers",
+      "definition": "A tucker is a piece of lace or cloth worn around the neck and shoulders of a dress.",
+      "example": "Mrs. Tabitha dressed Moppet and Mittens in clean pinafores and tuckers;",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "turf",
+      "definition": "This is a piece of earth covered in grass and held together by plant roots.",
+      "example": "It was built of faggots and turf, and there were two broken pails, one on top of another, by way of a chimney.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "jemima-puddle-duck"
     }
   ]
 }
