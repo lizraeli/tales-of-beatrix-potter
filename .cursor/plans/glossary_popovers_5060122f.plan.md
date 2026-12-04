@@ -13,10 +13,10 @@ todos:
     status: completed
   - id: reader
     content: Underline matched words and phrases, and show the stored definition in a popover.
-    status: pending
+    status: completed
   - id: wire-stories
     content: Pass the shared dictionary from each story main.ts.
-    status: pending
+    status: completed
   - id: tests-docs
     content: Cover validation, phrase spans, and popover behavior with tests. Run the command on the current stories and document it.
     status: pending

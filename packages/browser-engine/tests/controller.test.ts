@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import type { Glossary } from '@story-engine/book-schema';
+
 import { AudioPlayer } from '../src/audio-player';
 import { createStoryEngine, type StoryEngine } from '../src/controller';
 import { makeBook } from './fixtures';
@@ -22,6 +24,40 @@ function createContainer(): HTMLElement {
 }
 
 describe('story controller', () => {
+  it('shows a glossary definition without turning the page', () => {
+    const container = createContainer();
+    const glossary: Glossary = {
+      stories: ['test-book'],
+      entries: [
+        {
+          word: 'world',
+          definition: 'The earth.',
+          example: 'Hello world.',
+          confidence: 'high',
+          confidenceNote: '',
+          firstSeenIn: 'test-book',
+        },
+      ],
+    };
+    const engine = createStoryEngine({
+      container,
+      book: makeBook(),
+      glossary,
+    });
+    engines.push(engine);
+    engine.start();
+
+    const button = container.querySelector<HTMLButtonElement>('.story-glossary');
+    expect(button?.textContent).toBe('world');
+    button?.click();
+
+    expect(engine.getState().pageId).toBe('page-1');
+    expect(container.querySelector('.story-glossary-popover')?.textContent).toBe(
+      'The earth.',
+    );
+    expect(button?.getAttribute('aria-expanded')).toBe('true');
+  });
+
   it('gates navigation behind the opening then uses edge buttons', () => {
     const container = createContainer();
     const engine = createStoryEngine({

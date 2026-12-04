@@ -241,6 +241,52 @@ body {
   transition-duration: 0s;
 }
 
+.story-glossary {
+  display: inline;
+  padding: 0.15em 0 0.28em;
+  margin: -0.15em 0 -0.28em;
+  border: 0;
+  background-color: transparent;
+  /* One row of dots on the button, so a two-word phrase does not draw a
+     separate underline on each word and pile the dots up in the space.
+     Sized in em so each dot stays a visible circle at normal zoom. */
+  background-image: radial-gradient(circle, black 0.06em, transparent 0.07em);
+  background-repeat: repeat-x;
+  background-size: 0.34em 0.45em;
+  background-position: left bottom;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.story-glossary:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.story-glossary-popover {
+  position: fixed;
+  max-width: min(18rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #fffdf7;
+  color: #29261f;
+  font-family: 'Literata', Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+.story-glossary-popover::backdrop {
+  background: transparent;
+}
+
 .story-opening {
   display: flex;
   flex-direction: column;

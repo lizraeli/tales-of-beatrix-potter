@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import type { Glossary } from '@story-engine/book-schema';
+
 import { renderNarratedBlocks } from '../src/narrated-text';
 import { findActiveWordIndex } from '../src/timings';
 import { makeBook } from './fixtures';
@@ -81,6 +83,46 @@ describe('narrated text', () => {
 
     narration.update(900);
     expect(container.querySelector('.story-word--active')).toBeNull();
+  });
+
+  it('underlines a glossary word without changing the page text or the highlight', () => {
+    const page = makeBook({ audio: true }).pages[0]!;
+    const container = document.createElement('article');
+    const scrollContainer = document.createElement('main');
+    scrollContainer.appendChild(container);
+    const glossary: Glossary = {
+      stories: ['test-book'],
+      entries: [
+        {
+          word: 'world',
+          definition: 'The earth.',
+          example: 'Hello world.',
+          confidence: 'high',
+          confidenceNote: '',
+          firstSeenIn: 'test-book',
+        },
+      ],
+    };
+
+    const narration = renderNarratedBlocks({
+      container,
+      blocks: page.blocks,
+      timings: page.audio!.wordTimings,
+      sizeMap: { body: '20px' },
+      scrollContainer,
+      glossary,
+    });
+
+    const button = container.querySelector('button.story-glossary');
+    expect(container.textContent).toBe('Hello world.');
+    expect(button?.textContent).toBe('world');
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
+    expect(button?.nextSibling?.textContent).toBe('.');
+
+    narration.update(500);
+    expect(button?.querySelector('.story-word--active')?.textContent).toBe(
+      'world',
+    );
   });
 
   it('scrolls a word into view when it sits behind the overlay', () => {

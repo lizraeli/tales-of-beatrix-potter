@@ -1,7 +1,8 @@
 import { createStoryEngine } from '@story-engine/browser-engine';
 import '@story-engine/browser-engine/styles.css';
-import { loadStoryBook } from '@story-engine/book-schema';
+import { loadStoryBook, parseGlossary } from '@story-engine/book-schema';
 
+import dictionary from '../../../glossary/dictionary.json';
 import bookDefinition from './book';
 import './style.css';
 
@@ -23,5 +24,6 @@ const engine = createStoryEngine({
   autoAdvanceOnAudioEnd: true,
   autoAdvanceDelayMs: 1000,
   libraryHref: '/',
+  glossary: parseGlossary(dictionary),
 });
 engine.start();
