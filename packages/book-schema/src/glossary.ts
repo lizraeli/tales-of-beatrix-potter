@@ -139,7 +139,9 @@ export function selectGlossaryEntries({
     if (
       !containsExcerpt({ story: normalizedStory, excerpt: normalizedExample })
     ) {
-      rejected.push(`${path} "${word}" example is not an excerpt of the story`);
+      rejected.push(
+        `${path} "${word}" example is not an excerpt of the story: "${normalizedExample.normalized}"`,
+      );
       return;
     }
 
