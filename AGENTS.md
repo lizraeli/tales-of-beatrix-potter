@@ -46,7 +46,13 @@ If an `img` `src` is a thumbnail (`*-tb.jpg`) and the parent link points at a la
 - Set `attribution` to `Originally published by Frederick Warne & Co. in YEAR. Text and illustrations are public domain.` Take YEAR from a "First published YYYY" line in the HTML. If there is no such line, use the year printed with Frederick Warne on the title page. If the HTML has no year at all, stop and ask. Do not guess.
 - Keep the imported `palette`, `sizeMap`, `allowRestart`, and page layouts.
 
-**3. Scaffold the app.** Copy these files from `apps/tom-kitten/`, without overwriting `src/book.ts`:
+**3. Glossary.** `npm run generate-glossary -- <story-id>` adds this story's uncommon words to `glossary/dictionary.json`. The command matches the page text, so run it only after that text is finished. A later text edit makes the saved excerpts stale.
+
+`GEMINI_API_KEY` must already be in `.env`. If the command reports that it is missing, stop and report that. Do not invent a key. The command sends the story text to Google. It does not change page text, pictures, or narration timings, and it does not need the MP3.
+
+A story already listed in `glossary/dictionary.json` is skipped. Do not pass `--force` to ask again hoping for a different list. Leave `glossary/dictionary.json` in the working tree.
+
+**4. Scaffold the app.** Copy these files from `apps/tom-kitten/`, without overwriting `src/book.ts`:
 
 - `package.json`
 - `tsconfig.json`
@@ -59,9 +65,9 @@ If an `img` `src` is a thumbnail (`*-tb.jpg`) and the parent link points at a la
 
 In `package.json`, set `name` to `@story-engine/<story-id>`. In `index.html`, set the `<title>` to the book's title. Leave `src/main.ts` and `src/style.css` unchanged. Then run `npm install` so the new workspace is linked.
 
-**4. Plates.** `npm run transparent-images -- <story-id>` converts JPEG and GIF plates in `public/` to transparent PNGs and updates the paths in `book.ts`.
+**5. Plates.** `npm run transparent-images -- <story-id>` converts JPEG and GIF plates in `public/` to transparent PNGs and updates the paths in `book.ts`.
 
-**5. Narration.** Copy the MP3 to `public/audio/`, keeping its filename when the name has no spaces. Add one track to `book.ts`:
+**6. Narration.** Copy the MP3 to `public/audio/`, keeping its filename when the name has no spaces. Add one track to `book.ts`:
 
 ```ts
 audioTracks: [
@@ -71,9 +77,9 @@ audioTracks: [
 
 `src` must start with `/`. Do not add a second track. Do not trim, split, or rename the audio beyond removing spaces.
 
-**6. Test.** Add `src/book.test.ts`, modelled on `apps/peter-rabbit/src/book.test.ts`. Assert the page count, a sentence from a middle page, `THE END` on the last page, a non-empty alt on every image, the cover `src`, and the single audio track. Also read `public/generated/book.json` and assert that some page has `audio`. Resolve that path with `fileURLToPath`. Under Vitest's jsdom, `new URL(..., import.meta.url)` throws, and the Peter Rabbit test catches the error and returns. Do not copy that catch. Fail if the file is missing.
+**7. Test.** Add `src/book.test.ts`, modelled on `apps/peter-rabbit/src/book.test.ts`. Assert the page count, a sentence from a middle page, `THE END` on the last page, a non-empty alt on every image, the cover `src`, and the single audio track. Also read `public/generated/book.json` and assert that some page has `audio`. Resolve that path with `fileURLToPath`. Under Vitest's jsdom, `new URL(..., import.meta.url)` throws, and the Peter Rabbit test catches the error and returns. Do not copy that catch. Fail if the file is missing.
 
-**7. Align.** `npm run prepare-book -- <story-id>` compiles and aligns. The aligner venv is expected to exist already (`tools/audio-aligner/.venv`, set up in `README.md`). If the command reports that the venv is missing, stop. Do not create the venv or install Python packages.
+**8. Align.** `npm run prepare-book -- <story-id>` compiles and aligns. The aligner venv is expected to exist already (`tools/audio-aligner/.venv`, set up in `README.md`). If the command reports that the venv is missing, stop. Do not create the venv or install Python packages.
 
 The aligner prints a line like `story: aligned 37/37 pages (0 low confidence)`. If any page is low confidence, stop and report that line and the page ids. Leave the generated files in place. Do not trim the MP3 and do not run again with `--force` hoping for a different result.
 
@@ -91,7 +97,7 @@ npm run build --workspace @story-engine/<story-id>
 
 Do not run `npm run dev` to check the story. It serves until interrupted. The build output is `apps/<story-id>/dist/`.
 
-`public/generated/` is gitignored. The MP3 and the PNGs are part of the story and stay in the working tree.
+`public/generated/` is gitignored. The MP3, the PNGs, and `glossary/dictionary.json` stay in the working tree.
 
 ## Report
 
@@ -102,5 +108,6 @@ Leave the changes uncommitted. Report:
 - pages deleted as front matter, images moved, and the cover chosen
 - the publication year used
 - the aligner's summary line
+- the glossary command's summary line (`added`, `kept`, `rejected`)
 - the result of the three checks
-- that a person still needs to read the story in a browser and listen to the narration against the highlighting, especially the first and last pages
+- that a person still needs to read the story in a browser and listen to the narration against the highlighting, especially the first and last pages, and tap a few underlined words to read the definitions
