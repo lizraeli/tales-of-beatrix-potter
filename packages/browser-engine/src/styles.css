@@ -270,6 +270,7 @@ body {
 
 .story-glossary-popover {
   position: fixed;
+  overflow: visible;
   max-width: min(18rem, calc(100vw - 1rem));
   margin: 0;
   padding: 0.65rem 0.8rem;
@@ -281,6 +282,37 @@ body {
   font-size: 1rem;
   line-height: 1.4;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+.story-glossary-popover__text {
+  margin: 0;
+}
+
+.story-glossary-popover__arrow {
+  position: absolute;
+  left: var(--glossary-arrow-left, 1rem);
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.28));
+}
+
+.story-glossary-popover__arrow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fffdf7;
+  transform: rotate(45deg);
+}
+
+.story-glossary-popover[data-placement='above'] .story-glossary-popover__arrow {
+  bottom: -6px;
+  clip-path: inset(50% -8px -8px -8px);
+}
+
+.story-glossary-popover[data-placement='below'] .story-glossary-popover__arrow {
+  top: -6px;
+  clip-path: inset(-8px -8px 50% -8px);
 }
 
 .story-glossary-popover::backdrop {

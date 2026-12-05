@@ -52,9 +52,12 @@ describe('story controller', () => {
     button?.click();
 
     expect(engine.getState().pageId).toBe('page-1');
-    expect(container.querySelector('.story-glossary-popover')?.textContent).toBe(
-      'The earth.',
+    const popover = container.querySelector<HTMLElement>('.story-glossary-popover');
+    expect(popover?.textContent).toBe('The earth.');
+    expect(popover?.dataset.placement === 'above' || popover?.dataset.placement === 'below').toBe(
+      true,
     );
+    expect(popover?.style.getPropertyValue('--glossary-arrow-left')).not.toBe('');
     expect(button?.getAttribute('aria-expanded')).toBe('true');
   });
 

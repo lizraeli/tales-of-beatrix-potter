@@ -178,6 +178,12 @@ export function createRenderer(
   glossaryPopover.id = 'story-glossary-popover';
   glossaryPopover.className = 'story-glossary-popover';
   glossaryPopover.popover = 'auto';
+  const glossaryPopoverText = document.createElement('p');
+  glossaryPopoverText.className = 'story-glossary-popover__text';
+  const glossaryPopoverArrow = document.createElement('span');
+  glossaryPopoverArrow.className = 'story-glossary-popover__arrow';
+  glossaryPopoverArrow.setAttribute('aria-hidden', 'true');
+  glossaryPopover.append(glossaryPopoverText, glossaryPopoverArrow);
   let glossaryAnchor: HTMLButtonElement | null = null;
 
   function glossaryPopoverOpen(): boolean {
@@ -200,16 +206,44 @@ export function createRenderer(
     const anchorRect = anchor.getBoundingClientRect();
     const popoverRect = glossaryPopover.getBoundingClientRect();
     const margin = 8;
-    let top = anchorRect.top - popoverRect.height - margin;
+    const arrowWidth = 12;
+    const arrowReach = arrowWidth / 2;
+    const nudge = 4;
+    const style = getComputedStyle(anchor);
+    const paddingTop = Number.parseFloat(style.paddingTop) || 0;
+    const paddingBottom = Number.parseFloat(style.paddingBottom) || 0;
+    const fontSize = Number.parseFloat(style.fontSize) || 0;
+    const lineHeight = Number.parseFloat(style.lineHeight);
+    const leading = Number.isFinite(lineHeight)
+      ? Math.max(0, (lineHeight - fontSize) / 2)
+      : 0;
+    const textTop = anchorRect.top + paddingTop + leading;
+    const textBottom = anchorRect.bottom - paddingBottom - leading;
+    let placement: 'above' | 'below' = 'above';
+    let top = textTop - popoverRect.height - arrowReach - nudge;
     if (top < margin) {
-      top = anchorRect.bottom + margin;
+      placement = 'below';
+      top = textBottom + arrowReach + nudge;
     }
     let left = anchorRect.left;
     if (left + popoverRect.width > window.innerWidth - margin) {
       left = window.innerWidth - margin - popoverRect.width;
     }
+    left = Math.max(margin, left);
+    const anchorCenter = anchorRect.left + anchorRect.width / 2;
+    const arrowInset = 16;
+    const maxArrowLeft = Math.max(
+      arrowInset,
+      popoverRect.width - arrowInset - arrowWidth,
+    );
+    const arrowLeft = Math.min(
+      maxArrowLeft,
+      Math.max(arrowInset, anchorCenter - left - arrowWidth / 2),
+    );
+    glossaryPopover.dataset.placement = placement;
+    glossaryPopover.style.setProperty('--glossary-arrow-left', `${arrowLeft}px`);
     glossaryPopover.style.top = `${Math.max(margin, top)}px`;
-    glossaryPopover.style.left = `${Math.max(margin, left)}px`;
+    glossaryPopover.style.left = `${left}px`;
   }
 
   function glossaryAnchorVisible(anchor: HTMLElement): boolean {
@@ -230,7 +264,7 @@ export function createRenderer(
     });
     glossaryAnchor = anchor;
     anchor.setAttribute('aria-expanded', 'true');
-    glossaryPopover.textContent = definition;
+    glossaryPopoverText.textContent = definition;
     if (
       typeof glossaryPopover.showPopover === 'function' &&
       !glossaryPopoverOpen()
