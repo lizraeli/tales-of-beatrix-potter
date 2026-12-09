@@ -43,6 +43,11 @@ audio. `autoAdvanceDelayMs` waits that many milliseconds after the slice ends
 before turning; it is ignored unless auto-advance is enabled. Audio tracks
 shared by many pages reuse the same browser audio element.
 
+Pass `glossary` (a validated `Glossary` from `@story-engine/book-schema`) to
+underline matched words and phrases on each page. Tapping an underlined span
+opens a popover with its definition without pausing narration or turning the
+page.
+
 ## Styling
 
 Import the provided stylesheet, then override custom properties. Theme

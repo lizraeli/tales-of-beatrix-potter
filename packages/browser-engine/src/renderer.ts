@@ -380,6 +380,7 @@ export function createRenderer(
   }
 
   function renderOpening(opening: OpeningScreen): void {
+    hideGlossary();
     renderedNarration?.clear();
     renderedNarration = null;
     setPageClasses();
@@ -469,6 +470,7 @@ export function createRenderer(
 
   function renderCredits(direction: PageDirection): void {
     const update = () => {
+      hideGlossary();
       renderedNarration?.clear();
       renderedNarration = null;
       setPageClasses();

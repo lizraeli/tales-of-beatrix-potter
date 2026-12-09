@@ -19,7 +19,7 @@ todos:
     status: completed
   - id: tests-docs
     content: Cover validation, phrase spans, and popover behavior with tests. Run the command on the current stories and document it.
-    status: pending
+    status: completed
 isProject: false
 ---
 

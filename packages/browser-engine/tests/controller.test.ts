@@ -24,7 +24,7 @@ function createContainer(): HTMLElement {
 }
 
 describe('story controller', () => {
-  it('shows a glossary definition without turning the page', () => {
+  it('shows a glossary definition without turning the page and closes it on page turn', () => {
     const container = createContainer();
     const glossary: Glossary = {
       stories: ['test-book'],
@@ -33,8 +33,8 @@ describe('story controller', () => {
           word: 'world',
           definition: 'The earth.',
           example: 'Hello world.',
-          confidence: 'high',
-          confidenceNote: '',
+          confidence: 'medium',
+          confidenceNote: 'Could also refer to a single planet.',
           firstSeenIn: 'test-book',
         },
       ],
@@ -54,11 +54,16 @@ describe('story controller', () => {
     expect(engine.getState().pageId).toBe('page-1');
     const popover = container.querySelector<HTMLElement>('.story-glossary-popover');
     expect(popover?.textContent).toBe('The earth.');
+    expect(popover?.textContent).not.toContain('Could also refer');
     expect(popover?.dataset.placement === 'above' || popover?.dataset.placement === 'below').toBe(
       true,
     );
     expect(popover?.style.getPropertyValue('--glossary-arrow-left')).not.toBe('');
     expect(button?.getAttribute('aria-expanded')).toBe('true');
+
+    container.querySelector<HTMLButtonElement>('.story-nav--next')?.click();
+    expect(engine.getState().pageId).toBe('page-2');
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('gates navigation behind the opening then uses edge buttons', () => {
