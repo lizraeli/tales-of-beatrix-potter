@@ -1,5 +1,6 @@
 import type {
   BookManifest,
+  Glossary,
   NormalizedPage,
   OpeningScreen,
   PageMedia,
@@ -97,6 +98,7 @@ function renderMedia(
 
 export type RendererOptions = {
   libraryHref?: string;
+  glossary?: Glossary;
 };
 
 export function createRenderer(
@@ -172,12 +174,148 @@ export function createRenderer(
   pageAnnouncement.setAttribute('aria-live', 'polite');
   pageAnnouncement.setAttribute('aria-atomic', 'true');
 
+  const glossaryPopover = document.createElement('div');
+  glossaryPopover.id = 'story-glossary-popover';
+  glossaryPopover.className = 'story-glossary-popover';
+  glossaryPopover.popover = 'auto';
+  const glossaryPopoverText = document.createElement('p');
+  glossaryPopoverText.className = 'story-glossary-popover__text';
+  const glossaryPopoverArrow = document.createElement('span');
+  glossaryPopoverArrow.className = 'story-glossary-popover__arrow';
+  glossaryPopoverArrow.setAttribute('aria-hidden', 'true');
+  glossaryPopover.append(glossaryPopoverText, glossaryPopoverArrow);
+  let glossaryAnchor: HTMLButtonElement | null = null;
+
+  function glossaryPopoverOpen(): boolean {
+    try {
+      return glossaryPopover.matches(':popover-open');
+    } catch {
+      return false;
+    }
+  }
+
+  function hideGlossary(): void {
+    glossaryAnchor?.setAttribute('aria-expanded', 'false');
+    glossaryAnchor = null;
+    if (glossaryPopoverOpen()) {
+      glossaryPopover.hidePopover();
+    }
+  }
+
+  function placeGlossary(anchor: HTMLElement): void {
+    const anchorRect = anchor.getBoundingClientRect();
+    const popoverRect = glossaryPopover.getBoundingClientRect();
+    const margin = 8;
+    const arrowWidth = 12;
+    const arrowReach = arrowWidth / 2;
+    const nudge = 4;
+    const style = getComputedStyle(anchor);
+    const paddingTop = Number.parseFloat(style.paddingTop) || 0;
+    const paddingBottom = Number.parseFloat(style.paddingBottom) || 0;
+    const fontSize = Number.parseFloat(style.fontSize) || 0;
+    const lineHeight = Number.parseFloat(style.lineHeight);
+    const leading = Number.isFinite(lineHeight)
+      ? Math.max(0, (lineHeight - fontSize) / 2)
+      : 0;
+    const textTop = anchorRect.top + paddingTop + leading;
+    const textBottom = anchorRect.bottom - paddingBottom - leading;
+    let placement: 'above' | 'below' = 'above';
+    let top = textTop - popoverRect.height - arrowReach - nudge;
+    if (top < margin) {
+      placement = 'below';
+      top = textBottom + arrowReach + nudge;
+    }
+    let left = anchorRect.left;
+    if (left + popoverRect.width > window.innerWidth - margin) {
+      left = window.innerWidth - margin - popoverRect.width;
+    }
+    left = Math.max(margin, left);
+    const anchorCenter = anchorRect.left + anchorRect.width / 2;
+    const arrowInset = 16;
+    const maxArrowLeft = Math.max(
+      arrowInset,
+      popoverRect.width - arrowInset - arrowWidth,
+    );
+    const arrowLeft = Math.min(
+      maxArrowLeft,
+      Math.max(arrowInset, anchorCenter - left - arrowWidth / 2),
+    );
+    glossaryPopover.dataset.placement = placement;
+    glossaryPopover.style.setProperty('--glossary-arrow-left', `${arrowLeft}px`);
+    glossaryPopover.style.top = `${Math.max(margin, top)}px`;
+    glossaryPopover.style.left = `${left}px`;
+  }
+
+  function glossaryAnchorVisible(anchor: HTMLElement): boolean {
+    const anchorRect = anchor.getBoundingClientRect();
+    const scrollRect = main.getBoundingClientRect();
+    return (
+      anchorRect.bottom > scrollRect.top && anchorRect.top < scrollRect.bottom
+    );
+  }
+
+  function showGlossary(anchor: HTMLButtonElement): void {
+    const definition = anchor.dataset.definition;
+    if (!definition) {
+      return;
+    }
+    text.querySelectorAll('.story-glossary').forEach((button) => {
+      button.setAttribute('aria-expanded', 'false');
+    });
+    glossaryAnchor = anchor;
+    anchor.setAttribute('aria-expanded', 'true');
+    glossaryPopoverText.textContent = definition;
+    if (
+      typeof glossaryPopover.showPopover === 'function' &&
+      !glossaryPopoverOpen()
+    ) {
+      glossaryPopover.showPopover();
+    }
+    placeGlossary(anchor);
+  }
+
+  text.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) {
+      return;
+    }
+    const button = target.closest<HTMLButtonElement>('.story-glossary');
+    if (!button || !text.contains(button)) {
+      return;
+    }
+    if (glossaryAnchor === button && glossaryPopoverOpen()) {
+      hideGlossary();
+      return;
+    }
+    showGlossary(button);
+  });
+
+  glossaryPopover.addEventListener('toggle', (event) => {
+    if (!(event instanceof ToggleEvent) || event.newState !== 'closed') {
+      return;
+    }
+    glossaryAnchor?.setAttribute('aria-expanded', 'false');
+    glossaryAnchor = null;
+  });
+
+  main.addEventListener('scroll', () => {
+    if (!glossaryAnchor || !glossaryPopoverOpen()) {
+      return;
+    }
+    if (!glossaryAnchorVisible(glossaryAnchor)) {
+      hideGlossary();
+      return;
+    }
+    placeGlossary(glossaryAnchor);
+  });
+
   // Lives outside `main` so it stays pinned to the top corner of the cover.
   const library = options.libraryHref
     ? createLibraryLink(options.libraryHref)
     : null;
 
   container.replaceChildren(
+    glossaryPopover,
     background,
     media,
     main,
@@ -242,6 +380,7 @@ export function createRenderer(
   }
 
   function renderOpening(opening: OpeningScreen): void {
+    hideGlossary();
     renderedNarration?.clear();
     renderedNarration = null;
     setPageClasses();
@@ -304,6 +443,7 @@ export function createRenderer(
       renderMedia(media, page.media ?? []);
       showReadingControls(true);
 
+      hideGlossary();
       renderedNarration?.clear();
       renderedNarration = renderNarratedBlocks({
         container: text,
@@ -312,6 +452,7 @@ export function createRenderer(
         sizeMap,
         scrollContainer: main,
         overlay: footer,
+        ...(options.glossary ? { glossary: options.glossary } : {}),
       });
 
       main.scrollTop = 0;
@@ -329,6 +470,7 @@ export function createRenderer(
 
   function renderCredits(direction: PageDirection): void {
     const update = () => {
+      hideGlossary();
       renderedNarration?.clear();
       renderedNarration = null;
       setPageClasses();
@@ -420,6 +562,7 @@ export function createRenderer(
       renderedNarration?.update(currentTimeMs);
     },
     destroy() {
+      hideGlossary();
       renderedNarration?.clear();
       textFitter.destroy();
       toolbarObserver?.disconnect();

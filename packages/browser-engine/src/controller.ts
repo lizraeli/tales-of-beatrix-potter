@@ -1,6 +1,7 @@
 import {
   assertValidBookManifest,
   type BookManifest,
+  type Glossary,
   type NormalizedPage,
 } from '@story-engine/book-schema';
 
@@ -16,6 +17,7 @@ export type StoryEngineOptions = {
   autoAdvanceOnAudioEnd?: boolean;
   autoAdvanceDelayMs?: number;
   libraryHref?: string;
+  glossary?: Glossary;
 };
 
 export type StoryEngineState = {
@@ -51,6 +53,7 @@ export function createStoryEngine({
   autoAdvanceOnAudioEnd = false,
   autoAdvanceDelayMs,
   libraryHref,
+  glossary,
 }: StoryEngineOptions): StoryEngine {
   assertValidBookManifest(input);
   const book: BookManifest = input;
@@ -270,7 +273,10 @@ export function createStoryEngine({
     onHome: home,
     onRestart: restart,
     onToggleAudio: () => audioPlayer.toggle(),
-  }, { ...(libraryHref ? { libraryHref } : {}) });
+  }, {
+    ...(libraryHref ? { libraryHref } : {}),
+    ...(glossary ? { glossary } : {}),
+  });
 
   const unsubscribeAudio = audioPlayer.subscribe((state) => {
     renderer.setAudioState(state);

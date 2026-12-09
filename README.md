@@ -142,6 +142,7 @@ npm run align -- <story>
 npm run prepare-book -- <story>      # compile and align
 npm run validate-audio -- <story>
 npm run transparent-images -- <story>
+npm run generate-glossary -- <story>
 ```
 
 Examples:
@@ -150,9 +151,12 @@ Examples:
 npm run compile -- tom-kitten
 npm run align -- tom-kitten --force
 npm run transparent-images -- tom-kitten --keep-originals
+npm run generate-glossary -- peter-rabbit
 ```
 
 The script is named `prepare-book` rather than `prepare` so npm does not run it as an install lifecycle hook.
+
+`generate-glossary` asks Gemini (`gemini-4-hydrogen`, thinking level `high`) for uncommon words in the story and writes them to `glossary/dictionary.json`. It needs `GEMINI_API_KEY` in `.env`, and it sends the story text to Google. Omit the story id to run every story. A story already listed in that file is skipped. Pass `--force` to ask again; a word that is already stored keeps its sentence. The command does not change page text or narration timings. The reader loads this file and underlines those words; tapping one shows its definition.
 
 ## Build a book for the web
 
@@ -314,7 +318,9 @@ Run `npm install` afterwards so `package-lock.json` picks up the new workspace.
 
 **4. Add narration** (optional) — add an MP3 under `public/audio/`, add `audioTracks` to `book.ts`, then compile and align as above (`npm run prepare-book -- my-story` does both). Without `generated/book.json` the reader shows the book as text only.
 
-**5. Run it:**
+**5. Glossary** (optional) — `npm run generate-glossary -- my-story` adds that story’s uncommon words to `glossary/dictionary.json`. See Story commands above.
+
+**6. Run it:**
 
 ```bash
 npm run dev -- my-story

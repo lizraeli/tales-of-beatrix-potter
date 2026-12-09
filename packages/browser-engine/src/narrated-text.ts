@@ -1,8 +1,12 @@
-import type {
-  InlineMark,
-  NormalizedTextBlock,
-  TextRun,
-  WordTiming,
+import {
+  findGlossarySpans,
+  narrationTextFromBlocks,
+  type Glossary,
+  type GlossarySpan,
+  type InlineMark,
+  type NormalizedTextBlock,
+  type TextRun,
+  type WordTiming,
 } from '@story-engine/book-schema';
 
 import { findActiveWordIndex } from './timings.js';
@@ -22,12 +26,28 @@ function markedNode(
   return node;
 }
 
-function appendTextRun(
-  container: HTMLElement,
-  run: TextRun,
-  runStart: number,
-  timings: readonly WordTiming[],
-): void {
+const GLOSSARY_POPOVER_ID = 'story-glossary-popover';
+
+type TextPiece = {
+  text: string;
+  absoluteStart: number;
+  timingIndex: number;
+  glossaryIndex: number;
+};
+
+function appendTextRun({
+  container,
+  run,
+  runStart,
+  timings,
+  glossarySpans,
+}: {
+  container: HTMLElement;
+  run: TextRun;
+  runStart: number;
+  timings: readonly WordTiming[];
+  glossarySpans: readonly GlossarySpan[];
+}): void {
   const runEnd = runStart + run.text.length;
   const boundaries = new Set([0, run.text.length]);
 
@@ -39,29 +59,105 @@ function appendTextRun(
     boundaries.add(Math.max(0, timing.charStart - runStart));
     boundaries.add(Math.min(run.text.length, timing.charEnd - runStart));
   }
+  for (const span of glossarySpans) {
+    if (span.end <= runStart || span.start >= runEnd) {
+      continue;
+    }
+    boundaries.add(Math.max(0, span.start - runStart));
+    boundaries.add(Math.min(run.text.length, span.end - runStart));
+  }
 
+  const pieces: TextPiece[] = [];
   const sortedBoundaries = [...boundaries].sort((left, right) => left - right);
   for (let index = 0; index < sortedBoundaries.length - 1; index += 1) {
     const start = sortedBoundaries[index]!;
     const end = sortedBoundaries[index + 1]!;
     const text = run.text.slice(start, end);
+    if (text.length === 0) {
+      continue;
+    }
     const absoluteStart = runStart + start;
     const timingIndex = timings.findIndex(
       (timing) =>
         absoluteStart >= timing.charStart && absoluteStart < timing.charEnd,
     );
+    const glossaryIndex = glossarySpans.findIndex(
+      (span) => absoluteStart >= span.start && absoluteStart < span.end,
+    );
+    pieces.push({ text, absoluteStart, timingIndex, glossaryIndex });
+  }
 
-    if (timingIndex < 0) {
-      container.appendChild(markedNode(text, run.marks));
+  let group: TextPiece[] = [];
+  function flushGroup(): void {
+    if (group.length === 0) {
+      return;
+    }
+    appendGlossaryGroup({ container, pieces: group, marks: run.marks, glossarySpans });
+    group = [];
+  }
+
+  for (const piece of pieces) {
+    if (piece.glossaryIndex < 0) {
+      flushGroup();
+      appendPlainPiece({ container, piece, marks: run.marks });
       continue;
     }
-
-    const span = document.createElement('span');
-    span.className = 'story-word';
-    span.dataset.wordIndex = String(timingIndex);
-    span.appendChild(markedNode(text, run.marks));
-    container.appendChild(span);
+    if (group.length > 0 && group[0]!.glossaryIndex !== piece.glossaryIndex) {
+      flushGroup();
+    }
+    group.push(piece);
   }
+  flushGroup();
+}
+
+function appendPlainPiece({
+  container,
+  piece,
+  marks,
+}: {
+  container: HTMLElement;
+  piece: TextPiece;
+  marks: readonly InlineMark[] | undefined;
+}): void {
+  if (piece.timingIndex < 0) {
+    container.appendChild(markedNode(piece.text, marks));
+    return;
+  }
+
+  const span = document.createElement('span');
+  span.className = 'story-word';
+  span.dataset.wordIndex = String(piece.timingIndex);
+  span.appendChild(markedNode(piece.text, marks));
+  container.appendChild(span);
+}
+
+function appendGlossaryGroup({
+  container,
+  pieces,
+  marks,
+  glossarySpans,
+}: {
+  container: HTMLElement;
+  pieces: readonly TextPiece[];
+  marks: readonly InlineMark[] | undefined;
+  glossarySpans: readonly GlossarySpan[];
+}): void {
+  const glossaryIndex = pieces[0]?.glossaryIndex ?? -1;
+  const span = glossarySpans[glossaryIndex];
+  if (!span) {
+    return;
+  }
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'story-glossary';
+  button.dataset.definition = span.definition;
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', GLOSSARY_POPOVER_ID);
+  for (const piece of pieces) {
+    appendPlainPiece({ container: button, piece, marks });
+  }
+  container.appendChild(button);
 }
 
 function createBlockElement(block: NormalizedTextBlock): HTMLElement {
@@ -103,6 +199,7 @@ export function renderNarratedBlocks({
   sizeMap,
   scrollContainer,
   overlay,
+  glossary,
 }: {
   container: HTMLElement;
   blocks: readonly NormalizedTextBlock[];
@@ -110,8 +207,15 @@ export function renderNarratedBlocks({
   sizeMap: Readonly<Record<string, string>>;
   scrollContainer: HTMLElement;
   overlay?: HTMLElement;
+  glossary?: Glossary;
 }): RenderedNarration {
   container.replaceChildren();
+  const glossarySpans = glossary
+    ? findGlossarySpans({
+        pageText: narrationTextFromBlocks(blocks),
+        glossary,
+      })
+    : [];
   let characterOffset = 0;
 
   blocks.forEach((block, blockIndex) => {
@@ -141,7 +245,13 @@ export function renderNarratedBlocks({
         element.appendChild(document.createElement('br'));
         characterOffset += 1;
       } else {
-        appendTextRun(element, content, characterOffset, timings);
+        appendTextRun({
+          container: element,
+          run: content,
+          runStart: characterOffset,
+          timings,
+          glossarySpans,
+        });
         characterOffset += content.text.length;
       }
     }

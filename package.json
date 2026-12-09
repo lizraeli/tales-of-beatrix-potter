@@ -19,6 +19,7 @@
     "deploy-gallery-dev": "node --env-file=.env scripts/deploy-gallery.mjs",
     "deploy-gallery-prod": "node --env-file=.env scripts/deploy-gallery.mjs --prod",
     "catalog": "node --import tsx scripts/catalog.mjs",
+    "generate-glossary": "node --env-file=.env --import tsx scripts/generate-glossary.mjs",
     "import-gutenberg": "node --import tsx packages/gutenberg-import/src/cli.ts",
     "prepare-book": "node scripts/story.mjs prepare-book",
     "transparent-images": "node scripts/story.mjs transparent-images",
@@ -27,6 +28,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
+    "@google/genai": "^3.6.1",
     "@types/node": "^24.10.1",
     "jsdom": "^29.1.1",
     "tsx": "^4.20.6",
