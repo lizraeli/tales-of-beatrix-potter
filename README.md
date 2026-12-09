@@ -129,7 +129,7 @@ The worker is registered at `/sw.js` with scope `/`, so the site must be served 
 
 Two things to remember when editing `scripts/build-service-worker.mjs`: functions given as `urlPattern` are copied into `sw.js` as text, so they cannot use variables or imports from the script; and the worker only covers the combined site, not a story built alone with `npm run build --workspace`.
 
-The icons come from the Peter Rabbit cover art. To regenerate them (needs ImageMagick), run `bash scripts/make-pwa-icons.sh`; they are written to `apps/gallery/public/icons/`. To test, run `npm run build-gallery && npm run preview-gallery`, then use DevTools → Application (Manifest, Service Workers, and the Offline checkbox).
+The icons come from a Peter Rabbit illustration (`peter19.png`). To regenerate them (needs ImageMagick), run `bash scripts/make-pwa-icons.sh`; they are written to `apps/gallery/public/icons/`. To test, run `npm run build-gallery && npm run preview-gallery`, then use DevTools → Application (Manifest, Service Workers, and the Offline checkbox).
 
 ## Story commands
 

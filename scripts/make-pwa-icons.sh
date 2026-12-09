@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Generates the gallery's PWA icons from the Peter Rabbit cover art.
+# Generates the gallery's PWA icons from a Peter Rabbit illustration (peter19.png).
 # Requires ImageMagick (`magick`). Run from the repo root:
 #   bash scripts/make-pwa-icons.sh
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-source_image="$repo_root/apps/peter-rabbit/public/peter02.png"
+source_image="$repo_root/apps/peter-rabbit/public/peter19.png"
 out_dir="$repo_root/apps/gallery/public/icons"
 background="#fffaf0"
 
@@ -27,10 +27,10 @@ make_icon() {
     "$out_dir/$output"
 }
 
-make_icon icon-192.png 192 76
-make_icon icon-512.png 512 76
+make_icon icon-192.png 192 86
+make_icon icon-512.png 512 86
 # Maskable icons are cropped to a circle-ish safe zone, so keep the art smaller.
-make_icon maskable-512.png 512 58
-make_icon apple-touch-icon.png 180 76
+make_icon maskable-512.png 512 68
+make_icon apple-touch-icon.png 180 86
 
 echo "Wrote icons to $out_dir"
