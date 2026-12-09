@@ -1,5 +1,6 @@
 {
-  "name": "story-engine-monorepo",
+  "name": "tales-of-beatrix-potter",
+  "description": "Illustrated, narrated Beatrix Potter stories for the web, with synchronized word highlighting and offline support.",
   "private": true,
   "version": "0.0.0",
   "type": "module",
