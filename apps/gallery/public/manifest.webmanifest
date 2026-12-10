@@ -26,5 +26,35 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/gallery-mobile.png",
+      "sizes": "720x1260",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "The Tales of Beatrix Potter story gallery on mobile"
+    },
+    {
+      "src": "/screenshots/story-mobile.png",
+      "sizes": "720x1260",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Reading an illustrated page of The Tale of Peter Rabbit on mobile"
+    },
+    {
+      "src": "/screenshots/gallery-desktop.png",
+      "sizes": "960x600",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "The Tales of Beatrix Potter story gallery on tablet and desktop"
+    },
+    {
+      "src": "/screenshots/story-desktop.png",
+      "sizes": "960x600",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Reading an illustrated page of The Tale of Peter Rabbit on tablet and desktop"
+    }
   ]
 }
