@@ -355,18 +355,27 @@ export function createRenderer(
   }
 
   function setColors(backgroundColor?: string, textColor?: string): void {
+    const usesPaper = !backgroundColor || backgroundColor === 'paper';
     const resolvedBackground = resolveColor(
       backgroundColor ?? '#fffaf0',
       book.palette,
     );
-    background.style.backgroundColor = resolvedBackground;
-    container.style.setProperty('--story-page-background', resolvedBackground);
+    const effectiveBackground = usesPaper
+      ? `var(--story-paper, ${resolvedBackground})`
+      : resolvedBackground;
+    background.style.backgroundColor = effectiveBackground;
+    container.style.setProperty('--story-page-background', effectiveBackground);
+
+    const usesInk = textColor === 'ink' || (!textColor && usesPaper);
     const resolvedText = textColor
       ? resolveColor(textColor, book.palette)
       : deriveTextColor(resolvedBackground);
-    container.style.color = resolvedText;
+    const effectiveText = usesInk
+      ? `var(--story-ink, ${resolvedText})`
+      : resolvedText;
+    container.style.color = effectiveText;
     // Lets controls such as the cover's start button fill with the text colour.
-    container.style.setProperty('--story-text-color', resolvedText);
+    container.style.setProperty('--story-text-color', effectiveText);
   }
 
   function showReadingControls(visible: boolean): void {

@@ -1,10 +1,46 @@
 :root {
+  color-scheme: light dark;
+  --gallery-bg: #fffaf0;
+  --gallery-ink: #27231d;
+  --gallery-bar-bg: #f7eeda;
+  --gallery-bar-border: rgba(39, 35, 29, 0.16);
+  --gallery-bar-shadow: 0 3px 10px rgba(39, 35, 29, 0.12);
+  --gallery-card-bg: #fffaf0;
+  --gallery-card-border: rgba(39, 35, 29, 0.1);
+  --gallery-card-shadow:
+    0 1px 2px rgba(39, 35, 29, 0.06), 0 4px 14px rgba(39, 35, 29, 0.06);
+  --gallery-card-hover-bg: #fff3dc;
+  --gallery-card-hover-shadow:
+    0 2px 4px rgba(39, 35, 29, 0.06), 0 10px 24px rgba(39, 35, 29, 0.12);
+  --gallery-card-active-bg: #ffeccb;
+  --gallery-about-bg: #f3ecdc;
+  --gallery-about-border: #8b9a78;
   font-family:
     'Goudy Bookletter 1911', 'Iowan Old Style', Georgia, 'Times New Roman',
     serif;
-  color: #27231d;
-  background: #fffaf0;
+  color: var(--gallery-ink);
+  background: var(--gallery-bg);
   letter-spacing: 0.02em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gallery-bg: #1c1814;
+    --gallery-ink: #eae0cf;
+    --gallery-bar-bg: #26201a;
+    --gallery-bar-border: rgba(234, 224, 207, 0.12);
+    --gallery-bar-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    --gallery-card-bg: #241f1a;
+    --gallery-card-border: rgba(234, 224, 207, 0.12);
+    --gallery-card-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.35);
+    --gallery-card-hover-bg: #2f2821;
+    --gallery-card-hover-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.45);
+    --gallery-card-active-bg: #383027;
+    --gallery-about-bg: #27231c;
+    --gallery-about-border: #6f7f5f;
+  }
 }
 
 html,
@@ -24,7 +60,7 @@ html {
 }
 
 body {
-  background: #fffaf0;
+  background: var(--gallery-bg);
 }
 
 /* Navigating to and from a story cross-fades the pages. The story's stylesheet
@@ -78,8 +114,8 @@ body {
   padding: calc(0.75rem + env(safe-area-inset-top, 0px))
     max(1rem, env(safe-area-inset-right, 0px)) 0.75rem
     max(1rem, env(safe-area-inset-left, 0px));
-  background: #f7eeda;
-  box-shadow: 0 3px 10px rgba(39, 35, 29, 0.12);
+  background: var(--gallery-bar-bg);
+  box-shadow: var(--gallery-bar-shadow);
   text-align: center;
 }
 
@@ -117,12 +153,10 @@ body {
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid rgba(39, 35, 29, 0.1);
+  border: 1px solid var(--gallery-card-border);
   border-radius: 1rem;
-  background: #fffaf0;
-  box-shadow:
-    0 1px 2px rgba(39, 35, 29, 0.06),
-    0 4px 14px rgba(39, 35, 29, 0.06);
+  background: var(--gallery-card-bg);
+  box-shadow: var(--gallery-card-shadow);
   color: inherit;
   text-decoration: none;
   transition:
@@ -137,7 +171,7 @@ body {
 
 /* Pressed state, for touch screens where there is no hover. */
 .gallery-card:active {
-  background-color: #ffeccb;
+  background-color: var(--gallery-card-active-bg);
   transform: scale(0.98);
 }
 
@@ -158,10 +192,10 @@ body {
 
 @media (hover: hover) {
   .gallery-card:hover {
-    background-color: #fff3dc; /* warm tint, same hue as the story highlight */
-    box-shadow:
-      0 2px 4px rgba(39, 35, 29, 0.06),
-      0 10px 24px rgba(39, 35, 29, 0.12);
+    background-color: var(
+      --gallery-card-hover-bg
+    ); /* warm tint, same hue as the story highlight */
+    box-shadow: var(--gallery-card-hover-shadow);
     transform: translateY(-3px);
   }
 
@@ -205,8 +239,8 @@ body {
 .gallery-card--about {
   flex-direction: row;
   align-items: center;
-  border-color: #8b9a78;
-  background: #f3ecdc;
+  border-color: var(--gallery-about-border);
+  background: var(--gallery-about-bg);
 }
 
 .gallery-card--about .gallery-card__cover {
@@ -238,9 +272,9 @@ body {
   padding: calc(0.15rem + env(safe-area-inset-top, 0px))
     max(0.5rem, env(safe-area-inset-right, 0px)) 0.15rem
     max(0.35rem, env(safe-area-inset-left, 0px));
-  border-bottom: 1px solid rgba(39, 35, 29, 0.16);
-  background: #f7eeda;
-  box-shadow: 0 3px 10px rgba(39, 35, 29, 0.12);
+  border-bottom: 1px solid var(--gallery-bar-border);
+  background: var(--gallery-bar-bg);
+  box-shadow: var(--gallery-bar-shadow);
 }
 
 .about-back {
@@ -325,4 +359,21 @@ body {
   margin: 0.35rem 0 0;
   font-size: 0.95rem;
   opacity: 0.7;
+}
+
+@media (prefers-color-scheme: dark) {
+  .gallery-card:not(.gallery-card--about) .gallery-card__cover {
+    width: calc(100% - 1.5rem);
+    margin: 0.75rem auto 0.5rem;
+    padding: 0.9rem;
+    border-radius: 0.7rem;
+    background: #fffaf0;
+    background-clip: content-box;
+    filter: brightness(0.84) sepia(0.08);
+  }
+
+  .gallery-card--about .gallery-card__cover,
+  .about__photo {
+    filter: brightness(0.92);
+  }
 }
