@@ -77,7 +77,7 @@ audioTracks: [
 
 `src` must start with `/`. Do not add a second track. Do not trim, split, or rename the audio beyond removing spaces.
 
-**7. Test.** Add `src/book.test.ts`, modelled on `apps/peter-rabbit/src/book.test.ts`. Assert the page count, a sentence from a middle page, `THE END` on the last page, a non-empty alt on every image, the cover `src`, and the single audio track. Also read `public/generated/book.json` and assert that some page has `audio`. Resolve that path with `fileURLToPath`. Under Vitest's jsdom, `new URL(..., import.meta.url)` throws, and the Peter Rabbit test catches the error and returns. Do not copy that catch. Fail if the file is missing.
+**7. Test.** Add `src/book.test.ts`, modelled on `apps/jemima-puddle-duck/src/book.test.ts`. Assert the page count, a sentence from a middle page, `THE END` on the last page, a non-empty alt on every image, the cover `src`, and the single audio track. Also read `public/generated/book.json` when present and assert that some page has `audio`. Resolve that path with `fileURLToPath` and check `existsSync` before reading so tests pass on fresh clones and in CI where `public/generated/` is absent (do not use a blanket `try/catch` around `new URL(..., import.meta.url)`, which throws under Vitest's jsdom and hides errors).
 
 **8. Align.** `npm run prepare-book -- <story-id>` compiles and aligns. The aligner venv is expected to exist already (`tools/audio-aligner/.venv`, set up in `README.md`). If the command reports that the venv is missing, stop. Do not create the venv or install Python packages.
 

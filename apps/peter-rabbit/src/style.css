@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   font-family:
     'Goudy Bookletter 1911', 'Iowan Old Style', 'Palatino Linotype',
     'Book Antiqua', Palatino, serif;
@@ -25,6 +25,17 @@ body {
   --story-highlight: rgba(224, 156, 45, 0.42);
   --story-control-background: darkgray;
   --story-control-color: #fffaf0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #eae0cf;
+    background: #1c1814;
+  }
+
+  #app {
+    --story-highlight: rgba(218, 158, 62, 0.34);
+  }
 }
 
 :root {

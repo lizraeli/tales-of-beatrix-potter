@@ -1,8 +1,8 @@
-# Story Engine
+# The Tales of Beatrix Potter
 
-Story Engine is a monorepo for tap-based web books with synchronized narration. The user turns the page with taps or the keyboard, and when a prepared recording exists, the reader plays it and highlights each word as it plays.
+An illustrated, narrated web collection of Beatrix Potter's public-domain tales (texts and illustrations from Project Gutenberg, narration from LibriVox). Each story is a tap-based web book with synchronized word-by-word audio highlighting, clickable glossary definitions, and offline PWA support.
 
-Each story is a small Vite app under `apps/`. The shared pieces live in `packages/`:
+The repo is structured as a monorepo. Each story is a small Vite app under `apps/`, and the shared reader engine and tooling live in `packages/` (under the `@story-engine/*` workspace scope):
 
 - `book-schema` — typed `book.ts` sources and the compiled JSON manifest
 - `browser-engine` — the tap-based book reader
@@ -129,7 +129,7 @@ The worker is registered at `/sw.js` with scope `/`, so the site must be served 
 
 Two things to remember when editing `scripts/build-service-worker.mjs`: functions given as `urlPattern` are copied into `sw.js` as text, so they cannot use variables or imports from the script; and the worker only covers the combined site, not a story built alone with `npm run build --workspace`.
 
-The icons come from the Peter Rabbit cover art. To regenerate them (needs ImageMagick), run `bash scripts/make-pwa-icons.sh`; they are written to `apps/gallery/public/icons/`. To test, run `npm run build-gallery && npm run preview-gallery`, then use DevTools → Application (Manifest, Service Workers, and the Offline checkbox).
+The icons come from a Peter Rabbit illustration (`peter19.png`). To regenerate them (needs ImageMagick), run `bash scripts/make-pwa-icons.sh`; they are written to `apps/gallery/public/icons/`. To test, run `npm run build-gallery && npm run preview-gallery`, then use DevTools → Application (Manifest, Service Workers, and the Offline checkbox).
 
 ## Story commands
 
@@ -328,17 +328,16 @@ npm run dev -- my-story
 
 To see it in the gallery while the gallery reloads on change, run `npm run dev-gallery`. For the static site that includes the gallery and every story, run `npm run build-gallery && npm run preview-gallery`.
 
-## Peter Rabbit and Tom Kitten
+## Included stories
 
-Both are fully wired examples:
+| Story               | App folder                | Package name                        |
+|---------------------|---------------------------|-------------------------------------|
+| Gallery             | `apps/gallery`            | `@story-engine/gallery`             |
+| Peter Rabbit        | `apps/peter-rabbit`       | `@story-engine/peter-rabbit`        |
+| Tom Kitten          | `apps/tom-kitten`         | `@story-engine/tom-kitten`          |
+| Jemima Puddle-Duck  | `apps/jemima-puddle-duck` | `@story-engine/jemima-puddle-duck`  |
 
-| Story        | App folder              | Package name                    |
-|--------------|-------------------------|---------------------------------|
-| Gallery      | `apps/gallery`          | `@story-engine/gallery`         |
-| Peter Rabbit | `apps/peter-rabbit`     | `@story-engine/peter-rabbit`    |
-| Tom Kitten   | `apps/tom-kitten`       | `@story-engine/tom-kitten`      |
-
-Peter Rabbit’s narration is a single MP3 mapped to all 34 pages. Tom Kitten has 37 pages and a LibriVox recording. Extra intro or outro in the MP3 can misalign the first and last pages; trimming the audio to story-only often improves alignment.
+Each story's narration is a single LibriVox MP3 mapped across its pages (34 pages for Peter Rabbit, 37 for Tom Kitten, 61 for Jemima Puddle-Duck). Extra intro or outro in an MP3 can misalign the first and last pages; trimming the audio to story-only often improves alignment.
 
 ## Tests and typecheck
 
