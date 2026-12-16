@@ -405,7 +405,7 @@ export function createRenderer(
     container.dataset.opening = 'true';
     showReadingControls(false);
 
-    // Top to bottom: illustration, title, subtitle, start button.
+    // Cover illustration, title and credits come before the start button.
     if (opening.media) {
       const illustration = document.createElement('img');
       illustration.className = 'story-opening__media';
@@ -424,6 +424,18 @@ export function createRenderer(
       subtitle.className = 'story-opening__subtitle';
       subtitle.textContent = opening.subtitle;
       text.appendChild(subtitle);
+    }
+
+    const credits = book.credits;
+    if (credits?.reader && credits.recordingHref) {
+      const narrator = document.createElement('p');
+      narrator.className = 'story-opening__narrator';
+      narrator.append(
+        'Narrated by ',
+        createExternalLink(credits.recordingHref, credits.reader),
+        ' for LibriVox',
+      );
+      text.appendChild(narrator);
     }
 
     const start = createButton('story-start', opening.startLabel ?? 'Begin');

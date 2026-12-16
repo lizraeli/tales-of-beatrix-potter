@@ -111,7 +111,7 @@ export type OpeningScreen = {
   media?: ImageMedia;
 };
 
-// Shown on the page after the story, outside the narrated text.
+// Shown after the story; the narrator is also credited on the cover.
 export type BookCredits = {
   text: string;
   href: string;

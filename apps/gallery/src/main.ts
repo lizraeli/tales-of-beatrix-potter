@@ -28,9 +28,13 @@ function renderCatalog(catalog: LibraryCatalog): void {
   heading.textContent = 'The Tales of Beatrix Potter';
   header.appendChild(heading);
 
+  const intro = document.createElement('p');
+  intro.className = 'gallery-intro';
+  intro.textContent =
+    "Beatrix Potter's classic stories with audio narration by LibriVox volunteers.";
+
   const list = document.createElement('ul');
   list.className = 'gallery-list';
-  list.appendChild(renderAboutCard());
 
   for (const story of catalog.stories) {
     const item = document.createElement('li');
@@ -60,7 +64,8 @@ function renderCatalog(catalog: LibraryCatalog): void {
     list.appendChild(item);
   }
 
-  root.replaceChildren(header, list);
+  list.appendChild(renderAboutCard());
+  root.replaceChildren(header, intro, list);
 }
 
 function renderAboutCard(): HTMLLIElement {

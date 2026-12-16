@@ -355,6 +355,18 @@ body {
   opacity: 0.75;
 }
 
+.story-opening__narrator {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.story-opening__narrator a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.05em;
+}
+
 .story-start,
 .story-audio,
 .story-title,
@@ -376,6 +388,38 @@ body {
   background: transparent;
   font-size: 1rem;
   font-weight: 500;
+}
+
+@media (min-width: 48rem) {
+  /* Let the illustration give up height before the title, credits or button.
+     Start at the top if the cover still needs to scroll. */
+  .story-opening {
+    max-height: 100%;
+    justify-content: flex-start;
+  }
+
+  .story-opening > :not(.story-opening__media) {
+    flex-shrink: 0;
+  }
+
+  .story-opening__media {
+    min-height: min(6rem, 22dvh);
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 44rem) {
+  .story-engine[data-opening='true'] .story-main {
+    padding-block-start: calc(3rem + env(safe-area-inset-top, 0px));
+    padding-block-end: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .story-opening__media {
+    margin-bottom: 0.75rem;
+  }
+
+  .story-opening .story-start {
+    margin-top: 1rem;
+  }
 }
 
 .story-start:hover {
