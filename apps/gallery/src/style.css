@@ -102,6 +102,17 @@ body {
   min-height: 100dvh;
 }
 
+.gallery-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.gallery-page #app {
+  flex: 1;
+  min-height: 0;
+}
+
 /* Compact app bar that stays at the top while scrolling through the list. It is
    opaque and a little warmer than the page so cards never show through, with a
    soft shadow to lift it off the list. Keep its colour in sync with
@@ -128,7 +139,6 @@ body {
 
 .gallery-intro {
   box-sizing: border-box;
-  max-width: 38rem;
   margin: 0 auto 0;
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
@@ -157,10 +167,23 @@ body {
   box-sizing: border-box;
   max-width: 68rem;
   margin: 0 auto;
-  padding: 1.25rem max(1rem, env(safe-area-inset-right, 0px))
-    calc(2rem + env(safe-area-inset-bottom, 0px))
+  padding: 1.25rem max(1rem, env(safe-area-inset-right, 0px)) 1.25rem
     max(1rem, env(safe-area-inset-left, 0px));
   list-style: none;
+}
+
+.gallery-footer {
+  padding: 0.75rem max(1rem, env(safe-area-inset-right, 0px))
+    calc(1.25rem + env(safe-area-inset-bottom, 0px))
+    max(1rem, env(safe-area-inset-left, 0px));
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.gallery-footer a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+  white-space: nowrap;
 }
 
 /* Each story is a card: a framed surface with the cover on top and the text
