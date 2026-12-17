@@ -31,7 +31,7 @@ function renderCatalog(catalog: LibraryCatalog): void {
   const intro = document.createElement('p');
   intro.className = 'gallery-intro';
   intro.textContent =
-    "Beatrix Potter's classic stories with audio narration by LibriVox volunteers.";
+    "Beatrix Potter's classic illustrated stories with audio narration by LibriVox volunteers.";
 
   const list = document.createElement('ul');
   list.className = 'gallery-list';
