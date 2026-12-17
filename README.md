@@ -361,3 +361,9 @@ npm run typecheck --workspace @story-engine/tom-kitten
 - `packages/browser-engine/README.md` — reader API and behavior
 - `packages/gutenberg-import/README.md` — importer flags and limits
 - `tools/audio-aligner/README.md` — aligner CLI, recording manifest format
+
+## License
+
+The project's original software is licensed under the [MIT License](LICENSE).
+This does not change the public-domain status of the story text, illustrations,
+or LibriVox recordings. The bundled fonts retain their own licenses.

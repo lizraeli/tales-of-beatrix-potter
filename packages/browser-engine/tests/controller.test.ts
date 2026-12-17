@@ -405,7 +405,25 @@ describe('story controller', () => {
     expect(player.state.isPlaying).toBe(true);
   });
 
-  it('turns past the last page to the credits and back', () => {
+  it('omits the opening narrator credit when only text credits are provided', () => {
+    const container = createContainer();
+    const engine = createStoryEngine({
+      container,
+      book: {
+        ...makeBook({ opening: true }),
+        credits: {
+          text: 'Prepared for Project Gutenberg by Ada.',
+          href: 'https://www.gutenberg.org/ebooks/1',
+        },
+      },
+    });
+    engines.push(engine);
+    engine.start();
+
+    expect(container.querySelector('.story-opening__narrator')).toBeNull();
+  });
+
+  it('credits the narrator on the cover and after the last page', () => {
     const container = createContainer();
     const engine = createStoryEngine({
       container,
@@ -424,6 +442,17 @@ describe('story controller', () => {
     });
     engines.push(engine);
     engine.start();
+
+    const narrator = container.querySelector('.story-opening__narrator');
+    expect(narrator?.textContent).toBe('Narrated by Ada Reader for LibriVox');
+    expect(narrator?.previousElementSibling?.className).toBe(
+      'story-opening__subtitle',
+    );
+    expect(narrator?.nextElementSibling?.className).toBe('story-start');
+    const recording = narrator?.querySelector('a');
+    expect(recording?.textContent).toBe('Ada Reader');
+    expect(recording?.getAttribute('href')).toBe('https://librivox.org/example/');
+    expect(recording?.target).toBe('_blank');
 
     container.querySelector<HTMLButtonElement>('.story-start')?.click();
     container.querySelector<HTMLButtonElement>('.story-nav--next')?.click();
