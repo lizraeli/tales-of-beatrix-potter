@@ -8,21 +8,37 @@ The site is a Beatrix Potter collection. Leave the gallery heading in `apps/gall
 
 ## What the task provides
 
-The task names a source folder. That folder must already contain:
+The task names either a prepared source folder, or the links needed to create one.
+
+A prepared source folder must already contain:
 
 - one saved Project Gutenberg HTML file
 - the image files that HTML references, at the relative paths it uses
 - one narration MP3 of the whole tale
 
+When the task gives Gutenberg and LibriVox links instead, create `inspiration/<story-id>/` and download into it. Stop if that folder already exists. `inspiration/` is gitignored; leave the downloaded files there.
+
+Take the Gutenberg ebook number from the task. It may be an ebook page (`https://www.gutenberg.org/ebooks/14868`), a cache zip URL, or a `*-images.html` URL. Download this zip:
+
+```text
+https://www.gutenberg.org/cache/epub/<ebook-number>/pg<ebook-number>-h.zip
+```
+
+Unpack it into `inspiration/<story-id>/`. The zip contains `pg<ebook-number>-images.html` and an `images/` folder. That HTML is the same file as the online `*-images.html` page, and the image paths stay relative. Use `pg<ebook-number>-images.html` for import.
+
+Do not download `https://www.gutenberg.org/files/<ebook-number>/<ebook-number>-h.zip`. That archive unpacks an older `*-h.htm` file, which the importer rejects. Do not save the online HTML by itself: the pictures are separate files.
+
+Download the narration MP3 from the URL in the task into the same folder. Keep the original filename when it has no spaces.
+
 The importer accepts HTML with a `#pg-header` or the marker `START OF THE PROJECT GUTENBERG`. A saved `*-images.html` file is the usual form. Older `*-h.htm` files may use `START OF THIS PROJECT GUTENBERG` and no `#pg-header`; if import rejects the file, stop and report that.
 
-Check every `img` `src`. When an `img` sits inside a link, also check the link `href`: that is often the full plate, and the `src` is only a thumbnail (`*-tb.jpg`). If any of the three inputs is missing, or a referenced image path does not resolve to a file, stop and report what is missing.
+Check every `img` `src`. When an `img` sits inside a link, also check the link `href`: that is often the full plate, and the `src` is only a thumbnail (`*-tb.jpg`). If a download fails, the zip has no `*-images.html`, the MP3 is missing, or a referenced image path does not resolve to a file, stop and report what is missing.
 
-Do not download HTML, images, or audio. Do not fetch LibriVox or Gutenberg pages.
+Do not download any other Gutenberg formats, and do not fetch pages beyond the zip, the MP3, and a LibriVox collection page needed for the recording title.
 
 The task may also name the story id. If it does not, derive one from the title: lowercase letters, digits, and single hyphens, such as `benjamin-bunny`. Use that same id for the folder, the `id` in `book.ts`, and the package name `@story-engine/<story-id>`. Stop if `apps/<story-id>/` already exists.
 
-The task may also name the LibriVox reader, recording title, and recording URL. If any of those three is missing, stop and ask. Do not guess them from the MP3 filename.
+The task may also name the LibriVox reader, recording title, and recording URL. If the recording title is missing and the task gives the collection URL, read the title from that page. If the reader, recording title, or recording URL is still missing, stop and ask. Do not guess them from the MP3 filename.
 
 ## Steps
 
@@ -113,6 +129,7 @@ Do not run `npm run dev` to check the story. It serves until interrupted. The bu
 Leave the changes uncommitted. Report:
 
 - the story id and the files added
+- the source folder, and the Gutenberg zip and MP3 URLs when those files were downloaded
 - the page count and illustration count
 - pages deleted as front matter, plates restored after import, images moved, and the cover chosen
 - the publication year used
