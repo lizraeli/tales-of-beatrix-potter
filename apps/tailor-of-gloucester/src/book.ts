@@ -33,7 +33,7 @@ export default defineBook({
     media: {
       type: 'image',
       role: 'illustration',
-      src: '/4.jpg',
+      src: '/4.png',
       alt: 'The Mayor of Gloucester walks with his bride in the snow.',
     },
   },
@@ -92,7 +92,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/8.jpg',
+          src: '/8.png',
           alt: 'The Tailor of Gloucester sits cross-legged on his worktable and sews beside the shop window.',
         },
       ]
@@ -134,7 +134,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/11.jpg',
+          src: '/11.png',
           alt: 'The mice gather in the shop and try on scraps of cloth for waistcoats.',
         },
       ]
@@ -159,7 +159,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/12.jpg',
+          src: '/12.png',
           alt: 'A well-dressed lady mouse in a bonnet and flowered gown holds a looking-glass.',
         },
       ]
@@ -218,7 +218,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/15.jpg',
+          src: '/15.png',
           alt: 'The tailor leaves the shop, with cherry-coloured silk cuttings spread across the table.',
         },
       ]
@@ -294,7 +294,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/16.jpg',
+          src: '/16.png',
           alt: 'The tailor walks home through the snow along a narrow Gloucester street.',
         },
       ]
@@ -336,7 +336,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/19.jpg',
+          src: '/19.png',
           alt: 'Simpkin sits on a chair in the kitchen and peers into an open drawer.',
         },
       ]
@@ -412,7 +412,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/20.jpg',
+          src: '/20.png',
           alt: 'The tailor sits asleep in a chair beside the kitchen fire.',
         },
       ]
@@ -509,7 +509,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/23.jpg',
+          src: '/23.png',
           alt: 'The tailor leans over the dresser and looks under the crockery.',
         },
       ]
@@ -572,7 +572,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/24.jpg',
+          src: '/24.png',
           alt: 'A lady mouse in a white apron and bonnet curtsies in front of a tea-cup.',
         },
       ]
@@ -686,7 +686,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/27.jpg',
+          src: '/27.png',
           alt: 'A gentleman mouse in a blue coat bows in front of a large bowl.',
         },
       ]
@@ -767,7 +767,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/28.jpg',
+          src: '/28.png',
           alt: 'More mice in aprons and caps stand together on the kitchen dresser.',
         },
       ]
@@ -826,7 +826,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/31.jpg',
+          src: '/31.png',
           alt: 'Simpkin comes in through the door carrying a loaf and a bundle.',
         },
       ]
@@ -902,7 +902,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/32.jpg',
+          src: '/32.png',
           alt: 'Simpkin stands among the kitchen pots and hides a small parcel.',
         },
       ]
@@ -978,7 +978,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/36.jpg',
+          src: '/36.png',
           alt: 'The tailor lies ill in his four-post bed while Simpkin sits beside him.',
         },
       ]
@@ -1020,7 +1020,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/35.jpg',
+          src: '/35.png',
           alt: 'A mouse sits sewing with a needle while other mice watch from a hole in the wall.',
         },
       ]
@@ -1113,7 +1113,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/39.jpg',
+          src: '/39.png',
           alt: 'Simpkin runs out through the snowy gateway into College Court.',
         },
       ]
@@ -1155,7 +1155,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/40.jpg',
+          src: '/40.png',
           alt: 'Simpkin sits in the snowy street between the old houses of Gloucester.',
         },
       ]
@@ -1248,7 +1248,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/43.jpg',
+          src: '/43.png',
           alt: 'Simpkin walks through the snow past the snow-covered houses of Gloucester.',
         },
       ]
@@ -1344,7 +1344,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/44.jpg',
+          src: '/44.png',
           alt: 'The mice sit sewing by candlelight at a table in the tailor\'s shop.',
         },
       ]
@@ -1440,7 +1440,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/47.jpg',
+          src: '/47.png',
           alt: 'Simpkin looks in at the shop window while two mice hold up a piece of red cloth.',
         },
       ]
@@ -1551,7 +1551,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/48.jpg',
+          src: '/48.png',
           alt: 'The mice sing and sew together in the shop, holding candles and cloth.',
         },
       ]
@@ -1668,7 +1668,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/51.jpg',
+          src: '/51.png',
           alt: 'Simpkin sits on a chair and looks at the tailor sleeping peacefully in bed.',
         },
       ]
@@ -1744,7 +1744,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/52.jpg',
+          src: '/52.png',
           alt: 'The tailor and Simpkin walk through a snowy Gloucester street toward the shop.',
         },
       ]
@@ -1854,7 +1854,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/55.jpg',
+          src: '/55.png',
           alt: 'The tailor and Simpkin find the finished cherry-coloured coat lying on the shop table.',
         },
       ]
@@ -1879,7 +1879,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/57.jpg',
+          src: '/57.png',
           alt: 'The embroidered coat and waistcoat lie finished, with a note that reads NO MORE TWIST.',
         },
       ]
@@ -1955,7 +1955,7 @@ export default defineBook({
         {
           type: 'image',
           role: 'illustration',
-          src: '/58.jpg',
+          src: '/58.png',
           alt: 'The mice gather around the finished embroidered clothes, lace, and sewing things.',
         },
       ]
