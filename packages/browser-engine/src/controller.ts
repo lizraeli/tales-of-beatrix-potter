@@ -8,12 +8,14 @@ import {
 import { AudioPlayer } from './audio-player.js';
 import { prefetchNextPageMedia } from './prefetch-media.js';
 import { createRenderer, type StoryRenderer } from './renderer.js';
+import { ScreenWakeLock } from './screen-wake-lock.js';
 import type { PageDirection } from './view-transition.js';
 
 export type StoryEngineOptions = {
   container: HTMLElement;
   book: unknown;
   audioPlayer?: AudioPlayer;
+  screenWakeLock?: ScreenWakeLock;
   autoAdvanceOnAudioEnd?: boolean;
   autoAdvanceDelayMs?: number;
   libraryHref?: string;
@@ -50,6 +52,7 @@ export function createStoryEngine({
   container,
   book: input,
   audioPlayer = new AudioPlayer(),
+  screenWakeLock = new ScreenWakeLock(),
   autoAdvanceOnAudioEnd = false,
   autoAdvanceDelayMs,
   libraryHref,
@@ -68,12 +71,21 @@ export function createStoryEngine({
   let renderer: StoryRenderer;
   let autoAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
 
+  function updateWakeLock(): void {
+    if (audioPlayer.state.isPlaying || autoAdvanceTimer !== null) {
+      screenWakeLock.acquire();
+    } else {
+      screenWakeLock.release();
+    }
+  }
+
   function clearAutoAdvanceTimer(): void {
     if (autoAdvanceTimer === null) {
       return;
     }
     clearTimeout(autoAdvanceTimer);
     autoAdvanceTimer = null;
+    updateWakeLock();
   }
 
   function pageIndexFromHash(): number | 'credits' | null {
@@ -272,7 +284,12 @@ export function createStoryEngine({
     onNext: next,
     onHome: home,
     onRestart: restart,
-    onToggleAudio: () => audioPlayer.toggle(),
+    onToggleAudio: () => {
+      if (!audioPlayer.state.isPlaying) {
+        screenWakeLock.acquire();
+      }
+      audioPlayer.toggle();
+    },
   }, {
     ...(libraryHref ? { libraryHref } : {}),
     ...(glossary ? { glossary } : {}),
@@ -281,6 +298,7 @@ export function createStoryEngine({
   const unsubscribeAudio = audioPlayer.subscribe((state) => {
     renderer.setAudioState(state);
     renderer.updateNarration(state.currentTimeMs);
+    updateWakeLock();
   });
 
   function handleKeyDown(event: KeyboardEvent): void {
@@ -360,6 +378,7 @@ export function createStoryEngine({
       clearAutoAdvanceTimer();
       unsubscribeAudio();
       audioPlayer.destroy();
+      screenWakeLock.destroy();
       renderer.destroy();
       hasStartedController = false;
     },
