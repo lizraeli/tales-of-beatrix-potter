@@ -11,6 +11,7 @@ sudo apt-get install -y --no-install-recommends \
   ffmpeg \
   imagemagick \
   python3.12 \
+  python3.12-dev \
   python3.12-venv \
   python3-pip \
   unzip
@@ -32,3 +33,5 @@ command -v unzip >/dev/null
 ffmpeg -version >/dev/null
 magick -version >/dev/null || convert -version >/dev/null
 python3.12 --version
+python3.12 -c "import sysconfig; print(sysconfig.get_path('include'))"
+test -f "$(python3.12 -c "import sysconfig; print(sysconfig.get_path('include'))")/Python.h"
