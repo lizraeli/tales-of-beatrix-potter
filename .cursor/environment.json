@@ -1,0 +1,6 @@
+{
+  "name": "tales-of-beatrix-potter",
+  "baseInstall": "bash .cursor/cloud-base-install.sh",
+  "install": "bash .cursor/cloud-install.sh",
+  "start": "bash .cursor/cloud-start.sh"
+}
