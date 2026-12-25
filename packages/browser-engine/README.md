@@ -36,12 +36,14 @@ title, subtitle and a wide start button. The button is filled with the page’s
 text colour (exposed as `--story-text-color` on the engine container).
 
 Narrated pages seek to their prepared start time when Play is pressed and stop
-at their end time. Changing pages with the edge controls or keyboard always
-pauses and resets narration. Pass `autoAdvanceOnAudioEnd: true` to turn to the
-next page automatically when a playing slice ends and continue if that page has
-audio. `autoAdvanceDelayMs` waits that many milliseconds after the slice ends
-before turning; it is ignored unless auto-advance is enabled. Audio tracks
-shared by many pages reuse the same browser audio element.
+at their end time. While narration is playing, the reader asks the browser to
+keep the screen awake so a phone does not dim or lock during a hands-off listen. Changing
+pages with the edge controls or keyboard always pauses and resets narration.
+Pass `autoAdvanceOnAudioEnd: true` to turn to the next page automatically when a
+playing slice ends and continue if that page has audio. `autoAdvanceDelayMs`
+waits that many milliseconds after the slice ends before turning; it is ignored
+unless auto-advance is enabled. The screen stays awake during that wait. Audio
+tracks shared by many pages reuse the same browser audio element.
 
 Pass `glossary` (a validated `Glossary` from `@story-engine/book-schema`) to
 underline matched words and phrases on each page. Tapping an underlined span

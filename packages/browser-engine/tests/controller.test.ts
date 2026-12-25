@@ -4,6 +4,7 @@ import type { Glossary } from '@story-engine/book-schema';
 
 import { AudioPlayer } from '../src/audio-player';
 import { createStoryEngine, type StoryEngine } from '../src/controller';
+import { ScreenWakeLock } from '../src/screen-wake-lock';
 import { makeBook } from './fixtures';
 
 const engines: StoryEngine[] = [];
@@ -301,6 +302,56 @@ describe('story controller', () => {
     expect(play.hidden).toBe(true);
   });
 
+  it('keeps the screen awake while narration is playing', async () => {
+    class FakeAudio extends EventTarget {
+      currentTime = 0;
+      preload = '';
+      readonly play = vi.fn(async () => undefined);
+      readonly pause = vi.fn();
+      readonly load = vi.fn();
+      readonly removeAttribute = vi.fn();
+    }
+    class FakeSentinel extends EventTarget {
+      released = false;
+      async release(): Promise<void> {
+        this.released = true;
+        this.dispatchEvent(new Event('release'));
+      }
+    }
+    const sentinels: FakeSentinel[] = [];
+    const request = vi.fn(async () => {
+      const sentinel = new FakeSentinel();
+      sentinels.push(sentinel);
+      return sentinel;
+    });
+    const audio = new FakeAudio();
+    const player = new AudioPlayer({
+      createAudio: () => audio as unknown as HTMLAudioElement,
+      requestFrame: () => 1,
+      cancelFrame: () => undefined,
+    });
+    const screenWakeLock = new ScreenWakeLock({ request });
+    const container = createContainer();
+    const engine = createStoryEngine({
+      container,
+      book: makeBook({ audio: true }),
+      audioPlayer: player,
+      screenWakeLock,
+    });
+    engines.push(engine);
+    engine.start();
+
+    container.querySelector<HTMLButtonElement>('.story-audio')?.click();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(sentinels[0]?.released).toBe(false);
+
+    container.querySelector<HTMLButtonElement>('.story-audio')?.click();
+    await Promise.resolve();
+    expect(sentinels[0]?.released).toBe(true);
+  });
+
   it('auto-advances and keeps playing when a page slice ends', async () => {
     class FakeAudio extends EventTarget {
       currentTime = 0;
@@ -403,6 +454,70 @@ describe('story controller', () => {
 
     expect(engine.getState().pageId).toBe('page-2');
     expect(player.state.isPlaying).toBe(true);
+  });
+
+  it('keeps the screen awake during the auto-advance wait', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+    class FakeAudio extends EventTarget {
+      currentTime = 0;
+      preload = '';
+      readonly play = vi.fn(async () => undefined);
+      readonly pause = vi.fn();
+      readonly load = vi.fn();
+      readonly removeAttribute = vi.fn();
+    }
+    class FakeSentinel extends EventTarget {
+      released = false;
+      async release(): Promise<void> {
+        this.released = true;
+        this.dispatchEvent(new Event('release'));
+      }
+    }
+    const sentinels: FakeSentinel[] = [];
+    const request = vi.fn(async () => {
+      const sentinel = new FakeSentinel();
+      sentinels.push(sentinel);
+      return sentinel;
+    });
+    const audio = new FakeAudio();
+    const frames: FrameRequestCallback[] = [];
+    const player = new AudioPlayer({
+      createAudio: () => audio as unknown as HTMLAudioElement,
+      requestFrame: (callback) => {
+        frames.push(callback);
+        return frames.length;
+      },
+      cancelFrame: () => undefined,
+    });
+    const container = createContainer();
+    const engine = createStoryEngine({
+      container,
+      book: makeBook({ audio: true, audioOnEveryPage: true }),
+      audioPlayer: player,
+      screenWakeLock: new ScreenWakeLock({ request }),
+      autoAdvanceOnAudioEnd: true,
+      autoAdvanceDelayMs: 500,
+    });
+    engines.push(engine);
+    engine.start();
+
+    container.querySelector<HTMLButtonElement>('.story-audio')?.click();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    audio.currentTime = 0.95;
+    frames.at(-1)?.(0);
+    await Promise.resolve();
+
+    expect(player.state.isPlaying).toBe(false);
+    expect(sentinels[0]?.released).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(500);
+    await Promise.resolve();
+    expect(engine.getState().pageId).toBe('page-2');
+    expect(player.state.isPlaying).toBe(true);
+    expect(sentinels[0]?.released).toBe(false);
   });
 
   it('omits the opening narrator credit when only text credits are provided', () => {
