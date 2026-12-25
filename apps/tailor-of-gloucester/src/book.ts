@@ -37,6 +37,12 @@ export default defineBook({
       alt: 'The Mayor of Gloucester walks with his bride in the snow.',
     },
   },
+  audioTracks: [
+    {
+      id: 'story',
+      src: '/audio/csw19_tailorofgloucester_potter_mk_128kb.mp3',
+    },
+  ],
   pages: [
     {
       id: 'page-01',
