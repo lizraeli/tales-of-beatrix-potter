@@ -2,6 +2,7 @@
   "stories": [
     "jemima-puddle-duck",
     "peter-rabbit",
+    "tailor-of-gloucester",
     "tom-kitten"
   ],
   "entries": [
@@ -46,6 +47,14 @@
       "firstSeenIn": "jemima-puddle-duck"
     },
     {
+      "word": "black frost",
+      "definition": "This is a severe, dry cold that freezes and darkens plants without producing white snow or ice crystals.",
+      "example": "especially in a black frost, when they talk in their sleep, like the Tailor of Gloucester.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
       "word": "brushwood",
       "definition": "These are small branches and bushes that grow together in the woods.",
       "example": "where the trees and brushwood had been cleared.",
@@ -68,6 +77,14 @@
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "peter-rabbit"
+    },
+    {
+      "word": "chenille",
+      "definition": "This is a fuzzy cord or yarn that feels soft like a furry caterpillar.",
+      "example": "and a cream coloured satin waistcoat—trimmed with gauze and green worsted chenille—for the Mayor of Gloucester.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
     },
     {
       "word": "conscientious",
@@ -150,6 +167,14 @@
       "firstSeenIn": "jemima-puddle-duck"
     },
     {
+      "word": "floss silk",
+      "definition": "This is a soft, shiny silk embroidery thread that has not been twisted.",
+      "example": "The waistcoat is cut out from peach-coloured satin—tambour stitch and rose-buds in beautiful floss silk.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
       "word": "fortnight",
       "definition": "A length of time that lasts for two weeks, or fourteen days.",
       "example": "It was the second little jacket and pair of shoes that Peter had lost in a fortnight!",
@@ -172,6 +197,14 @@
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "tom-kitten"
+    },
+    {
+      "word": "groat",
+      "definition": "This was an old silver British coin worth four pennies.",
+      "example": "Take this groat (which is our last fourpence) and Simpkin, take a china pipkin;",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
     },
     {
       "word": "hoe",
@@ -198,12 +231,68 @@
       "firstSeenIn": "peter-rabbit"
     },
     {
+      "word": "kyloe cow",
+      "definition": "This is a small, shaggy Scottish highland cow with long horns.",
+      "example": "Like a little kyloe cow,",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "lappets",
+      "definition": "These are decorative hanging flaps or folds on a coat.",
+      "example": "In the time of swords and periwigs and full-skirted coats with flowered lappets—when gentlemen wore ruffles, and gold-laced waistcoats of paduasoy and taffeta—there lived a tailor in Gloucester.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
       "word": "lippity—lippity",
       "definition": "This describes hopping along softly and gently like a little bunny.",
       "example": "After a time he began to wander about, going lippity—lippity—not very fast, and looking all round.",
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "peter-rabbit"
+    },
+    {
+      "word": "lutestring",
+      "definition": "This is a glossy, crisp silk cloth once used for making fine garments.",
+      "example": "All day long while the light lasted he sewed and snippeted, piecing out his satin and pompadour, and lutestring; stuffs had strange names, and were very expensive in the days of the Tailor of Gloucester.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "paduasoy",
+      "definition": "This is a thick, rich silk fabric woven with corded lines.",
+      "example": "when gentlemen wore ruffles, and gold-laced waistcoats of paduasoy and taffeta—there lived a tailor in Gloucester.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "passing",
+      "definition": "This means remarkably, unusually, or very.",
+      "example": "\"This is passing extraordinary!\" said the Tailor of Gloucester, and turned over another tea-cup, which was upside down.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "penn'orth",
+      "definition": "This means a pennyworth, or the amount of an item that one penny can buy.",
+      "example": "buy a penn'orth of bread, a penn'orth of milk and a penn'orth of sausages.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "periwigs",
+      "definition": "These are large, curled wigs that men wore long ago.",
+      "example": "In the time of swords and periwigs and full-skirted coats with flowered lappets—when gentlemen wore ruffles, and gold-laced waistcoats of paduasoy and taffeta—there lived a tailor in Gloucester.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
     },
     {
       "word": "pig-stye",
@@ -222,6 +311,14 @@
       "firstSeenIn": "tom-kitten"
     },
     {
+      "word": "pipkin",
+      "definition": "This is a small clay pot used for cooking or holding liquids.",
+      "example": "Take this groat (which is our last fourpence) and Simpkin, take a china pipkin;",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
       "word": "poke bonnet",
       "definition": "This is a deep hat with a wide curved brim that sticks out around the face.",
       "example": "She was wearing a shawl and a poke bonnet.",
@@ -230,12 +327,28 @@
       "firstSeenIn": "jemima-puddle-duck"
     },
     {
+      "word": "pompadour",
+      "definition": "This is a fancy fabric printed or woven with tiny flower patterns.",
+      "example": "All day long while the light lasted he sewed and snippeted, piecing out his satin and pompadour, and lutestring; stuffs had strange names, and were very expensive in the days of the Tailor of Gloucester.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
       "word": "prick ears",
       "definition": "These are pointed animal ears that stand straight up.",
       "example": "He had black prick ears and sandy coloured whiskers.",
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "ravelling",
+      "definition": "This is a frayed, loose thread that has pulled away from a piece of cloth.",
+      "example": "\"Simpkin, we shall make our fortune, but I am worn to a ravelling.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
     },
     {
       "word": "repose",
@@ -278,6 +391,22 @@
       "firstSeenIn": "jemima-puddle-duck"
     },
     {
+      "word": "skein",
+      "definition": "This is a loose coil or wound bundle of thread or yarn.",
+      "example": "except that there was wanting just one single skein of cherry-coloured twisted silk.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "snippeted",
+      "definition": "This means snipped or cut into small pieces with scissors.",
+      "example": "All day long while the light lasted he sewed and snippeted, piecing out his satin and pompadour, and lutestring; stuffs had strange names, and were very expensive in the days of the Tailor of Gloucester.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
       "word": "superfluous",
       "definition": "This describes someone or something extra that is not needed.",
       "example": "Jemima complained of the superfluous hen.",
@@ -294,12 +423,44 @@
       "firstSeenIn": "peter-rabbit"
     },
     {
+      "word": "taffeta",
+      "definition": "This is a smooth, crisp, and shiny silk cloth.",
+      "example": "For the lining of the coat there was fine yellow taffeta; and for the button-holes of the waistcoat, there was cherry-coloured twist.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "tambour stitch",
+      "definition": "This is an embroidery stitch that forms a pattern of interconnected chain loops.",
+      "example": "The waistcoat is cut out from peach-coloured satin—tambour stitch and rose-buds in beautiful floss silk.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
       "word": "tedious",
       "definition": "This means very long, slow, and boring.",
       "example": "But before you commence your tedious sitting, I intend to give you a treat.",
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "thread-paper",
+      "definition": "This was a thin folded strip of paper that tailors used to wrap and store lengths of thread.",
+      "example": "But do not lose the last penny of the fourpence, Simpkin, or I am undone and worn to a thread-paper, for I have NO MORE TWIST.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "throstles",
+      "definition": "These are song thrushes, which are small brown birds known for their singing.",
+      "example": "and although it was the middle of the night the throstles and robins sang; the air was quite full of little twittering tunes.",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
     },
     {
       "word": "tuckers",
@@ -316,6 +477,30 @@
       "confidence": "high",
       "confidenceNote": "",
       "firstSeenIn": "jemima-puddle-duck"
+    },
+    {
+      "word": "twist",
+      "definition": "This is a strong, tightly wound silk thread used for sewing.",
+      "example": "One-and-twenty button-holes of cherry-coloured twist!",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "wainscots",
+      "definition": "These are wooden boards used to line the lower part of indoor walls.",
+      "example": "For behind the wooden wainscots of all the old houses in Gloucester, there are little mouse staircases and secret trap-doors;",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
+    },
+    {
+      "word": "watch-beetles",
+      "definition": "These are small insects that live inside old wood and make a tapping sound like a ticking watch.",
+      "example": "like watch-beetles in an old worm-eaten window-shutter—",
+      "confidence": "high",
+      "confidenceNote": "",
+      "firstSeenIn": "tailor-of-gloucester"
     }
   ]
 }
