@@ -75,6 +75,20 @@ def test_fix_preamble_outliers_moves_only_leading_large_gaps():
     assert (timings[1].start_ms, timings[1].end_ms) == (5_000, 5_200)
 
 
+def test_fix_preamble_outliers_moves_every_leading_word_before_the_cluster():
+    timings = [
+        WordTiming(0, 2, 7_520, 7_580),
+        WordTiming(3, 6, 26_720, 26_760),
+        WordTiming(7, 11, 43_740, 44_040),
+        WordTiming(12, 14, 44_100, 44_160),
+    ]
+
+    assert fix_preamble_outliers(timings) == 2
+    assert (timings[0].start_ms, timings[0].end_ms) == (43_340, 43_540)
+    assert (timings[1].start_ms, timings[1].end_ms) == (43_540, 43_740)
+    assert (timings[2].start_ms, timings[2].end_ms) == (43_740, 44_040)
+
+
 def test_normalize_word_timings_expands_zero_length_without_overtaking_the_next_word():
     timings = [
         WordTiming(0, 1, 100, 100),

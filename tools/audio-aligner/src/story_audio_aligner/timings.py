@@ -20,17 +20,25 @@ def fix_preamble_outliers(
     gap_threshold_ms: int = DEFAULT_PREAMBLE_GAP_MS,
 ) -> int:
     """Move leading words incorrectly matched to introductory speech forward."""
-    fixed_count = 0
+    if len(timings) < 2:
+        return 0
+
+    cluster_start = None
     for index in range(len(timings) - 1):
-        current = timings[index]
-        following = timings[index + 1]
-        gap = following.start_ms - current.end_ms
+        gap = timings[index + 1].start_ms - timings[index].end_ms
         if gap <= gap_threshold_ms:
+            cluster_start = index
             break
-        current.start_ms = max(0, following.start_ms - 200)
-        current.end_ms = following.start_ms
-        fixed_count += 1
-    return fixed_count
+
+    if cluster_start is None or cluster_start == 0:
+        return 0
+
+    anchor_ms = timings[cluster_start].start_ms
+    for index in range(cluster_start - 1, -1, -1):
+        timings[index].end_ms = anchor_ms
+        timings[index].start_ms = max(0, anchor_ms - 200)
+        anchor_ms = timings[index].start_ms
+    return cluster_start
 
 
 def normalize_word_timings(timings: list[WordTiming]) -> None:
