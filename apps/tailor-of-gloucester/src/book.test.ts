@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,15 +51,11 @@ describe('Tailor of Gloucester book', () => {
     ]);
   });
 
-  it('reads generated aligned narration when present', async () => {
+  it('reads generated aligned narration', async () => {
     const bookJsonPath = path.join(
       path.dirname(fileURLToPath(import.meta.url)),
       '../public/generated/book.json',
     );
-    if (!existsSync(bookJsonPath)) {
-      return;
-    }
-
     const raw = await readFile(bookJsonPath, 'utf8');
 
     const prepared: unknown = JSON.parse(raw);

@@ -1,0 +1,7033 @@
+{
+  "schemaVersion": 1,
+  "id": "peter-rabbit",
+  "title": "The Tale of Peter Rabbit",
+  "author": "Beatrix Potter",
+  "language": "en",
+  "attribution": "Originally published by Frederick Warne & Co. in 1902. Text and illustrations are public domain.",
+  "allowRestart": true,
+  "palette": {
+    "paper": "#fffaf0",
+    "ink": "#27231d"
+  },
+  "sizeMap": {
+    "lg": "clamp(1.2rem, 2.5vw, 2rem)",
+    "large": "clamp(1.8rem, 5vw, 3.5rem)"
+  },
+  "opening": {
+    "title": "The Tale of Peter Rabbit",
+    "subtitle": "By Beatrix Potter · Frederick Warne & Co., 1902",
+    "startLabel": "Begin reading",
+    "background": "paper",
+    "color": "ink",
+    "media": {
+      "type": "image",
+      "role": "illustration",
+      "src": "/peter02.png",
+      "alt": "Peter Rabbit beneath the title of the story."
+    }
+  },
+  "audioTracks": [
+    {
+      "id": "story",
+      "src": "/audio/peter_rabbit.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page-01",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Once upon a time there were four little Rabbits, and their names were—"
+            }
+          ],
+          "size": "lg"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Flopsy,"
+            },
+            {
+              "type": "lineBreak"
+            },
+            {
+              "type": "text",
+              "text": "Mopsy,"
+            },
+            {
+              "type": "lineBreak"
+            },
+            {
+              "type": "text",
+              "text": "Cotton-tail,"
+            },
+            {
+              "type": "lineBreak"
+            },
+            {
+              "type": "text",
+              "text": "and Peter."
+            }
+          ],
+          "size": "lg",
+          "nowrap": true
+        }
+      ],
+      "narrationText": "Once upon a time there were four little Rabbits, and their names were—\n\nFlopsy,\nMopsy,\nCotton-tail,\nand Peter.",
+      "background": "paper",
+      "color": "ink",
+      "layout": "narrow",
+      "textAlign": "center",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 33940,
+        "endMs": 43120,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 4,
+            "startMs": 34040,
+            "endMs": 34240
+          },
+          {
+            "charStart": 5,
+            "charEnd": 9,
+            "startMs": 34300,
+            "endMs": 34560
+          },
+          {
+            "charStart": 10,
+            "charEnd": 11,
+            "startMs": 34660,
+            "endMs": 34661
+          },
+          {
+            "charStart": 12,
+            "charEnd": 16,
+            "startMs": 34780,
+            "endMs": 35180
+          },
+          {
+            "charStart": 17,
+            "charEnd": 22,
+            "startMs": 35260,
+            "endMs": 35400
+          },
+          {
+            "charStart": 23,
+            "charEnd": 27,
+            "startMs": 35440,
+            "endMs": 35580
+          },
+          {
+            "charStart": 28,
+            "charEnd": 32,
+            "startMs": 35700,
+            "endMs": 36040
+          },
+          {
+            "charStart": 33,
+            "charEnd": 39,
+            "startMs": 36240,
+            "endMs": 36480
+          },
+          {
+            "charStart": 40,
+            "charEnd": 48,
+            "startMs": 36600,
+            "endMs": 37100
+          },
+          {
+            "charStart": 49,
+            "charEnd": 52,
+            "startMs": 37720,
+            "endMs": 37800
+          },
+          {
+            "charStart": 53,
+            "charEnd": 58,
+            "startMs": 37840,
+            "endMs": 37980
+          },
+          {
+            "charStart": 59,
+            "charEnd": 64,
+            "startMs": 38080,
+            "endMs": 38480
+          },
+          {
+            "charStart": 65,
+            "charEnd": 69,
+            "startMs": 38580,
+            "endMs": 38800
+          },
+          {
+            "charStart": 72,
+            "charEnd": 79,
+            "startMs": 39380,
+            "endMs": 39840
+          },
+          {
+            "charStart": 80,
+            "charEnd": 86,
+            "startMs": 40300,
+            "endMs": 40700
+          },
+          {
+            "charStart": 87,
+            "charEnd": 99,
+            "startMs": 41240,
+            "endMs": 42040
+          },
+          {
+            "charStart": 100,
+            "charEnd": 103,
+            "startMs": 42460,
+            "endMs": 42560
+          },
+          {
+            "charStart": 104,
+            "charEnd": 110,
+            "startMs": 42660,
+            "endMs": 43020
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-02",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "They lived with their Mother in a sand-bank, underneath the root of a very big fir-tree."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "They lived with their Mother in a sand-bank, underneath the root of a very big fir-tree.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter08.png",
+          "alt": "The rabbit family beneath the roots of a fir tree."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 44060,
+        "endMs": 50220,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 4,
+            "startMs": 44160,
+            "endMs": 44300
+          },
+          {
+            "charStart": 5,
+            "charEnd": 10,
+            "startMs": 44420,
+            "endMs": 44680
+          },
+          {
+            "charStart": 11,
+            "charEnd": 15,
+            "startMs": 44740,
+            "endMs": 44840
+          },
+          {
+            "charStart": 16,
+            "charEnd": 21,
+            "startMs": 44900,
+            "endMs": 45000
+          },
+          {
+            "charStart": 22,
+            "charEnd": 28,
+            "startMs": 45100,
+            "endMs": 45360
+          },
+          {
+            "charStart": 29,
+            "charEnd": 31,
+            "startMs": 45440,
+            "endMs": 45500
+          },
+          {
+            "charStart": 32,
+            "charEnd": 33,
+            "startMs": 45580,
+            "endMs": 45581
+          },
+          {
+            "charStart": 34,
+            "charEnd": 44,
+            "startMs": 45680,
+            "endMs": 46380
+          },
+          {
+            "charStart": 45,
+            "charEnd": 55,
+            "startMs": 46660,
+            "endMs": 47260
+          },
+          {
+            "charStart": 56,
+            "charEnd": 59,
+            "startMs": 47340,
+            "endMs": 47400
+          },
+          {
+            "charStart": 60,
+            "charEnd": 64,
+            "startMs": 47540,
+            "endMs": 47760
+          },
+          {
+            "charStart": 65,
+            "charEnd": 67,
+            "startMs": 48020,
+            "endMs": 48100
+          },
+          {
+            "charStart": 68,
+            "charEnd": 69,
+            "startMs": 48180,
+            "endMs": 48181
+          },
+          {
+            "charStart": 70,
+            "charEnd": 74,
+            "startMs": 48400,
+            "endMs": 48760
+          },
+          {
+            "charStart": 75,
+            "charEnd": 78,
+            "startMs": 49000,
+            "endMs": 49280
+          },
+          {
+            "charStart": 79,
+            "charEnd": 88,
+            "startMs": 49480,
+            "endMs": 50120
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-03",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "'Now my dears,' said old Mrs. Rabbit one morning, 'you may go into the fields or down the lane, but don't go into Mr. McGregor's garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.'"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "'Now my dears,' said old Mrs. Rabbit one morning, 'you may go into the fields or down the lane, but don't go into Mr. McGregor's garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.'",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter11.png",
+          "alt": "Mrs. Rabbit warning her children about Mr. McGregor."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 50480,
+        "endMs": 69260,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 4,
+            "startMs": 50580,
+            "endMs": 51740
+          },
+          {
+            "charStart": 5,
+            "charEnd": 7,
+            "startMs": 51860,
+            "endMs": 52060
+          },
+          {
+            "charStart": 8,
+            "charEnd": 15,
+            "startMs": 52200,
+            "endMs": 52840
+          },
+          {
+            "charStart": 16,
+            "charEnd": 20,
+            "startMs": 53280,
+            "endMs": 53520
+          },
+          {
+            "charStart": 21,
+            "charEnd": 24,
+            "startMs": 53740,
+            "endMs": 53900
+          },
+          {
+            "charStart": 25,
+            "charEnd": 29,
+            "startMs": 54000,
+            "endMs": 54140
+          },
+          {
+            "charStart": 30,
+            "charEnd": 36,
+            "startMs": 54400,
+            "endMs": 54720
+          },
+          {
+            "charStart": 37,
+            "charEnd": 40,
+            "startMs": 54920,
+            "endMs": 55020
+          },
+          {
+            "charStart": 41,
+            "charEnd": 49,
+            "startMs": 55080,
+            "endMs": 55440
+          },
+          {
+            "charStart": 50,
+            "charEnd": 54,
+            "startMs": 55480,
+            "endMs": 56340
+          },
+          {
+            "charStart": 55,
+            "charEnd": 58,
+            "startMs": 56460,
+            "endMs": 56600
+          },
+          {
+            "charStart": 59,
+            "charEnd": 61,
+            "startMs": 56720,
+            "endMs": 56800
+          },
+          {
+            "charStart": 62,
+            "charEnd": 66,
+            "startMs": 57040,
+            "endMs": 57260
+          },
+          {
+            "charStart": 67,
+            "charEnd": 70,
+            "startMs": 57340,
+            "endMs": 57420
+          },
+          {
+            "charStart": 71,
+            "charEnd": 77,
+            "startMs": 57520,
+            "endMs": 57980
+          },
+          {
+            "charStart": 78,
+            "charEnd": 80,
+            "startMs": 58080,
+            "endMs": 58160
+          },
+          {
+            "charStart": 81,
+            "charEnd": 85,
+            "startMs": 58260,
+            "endMs": 58560
+          },
+          {
+            "charStart": 86,
+            "charEnd": 89,
+            "startMs": 58640,
+            "endMs": 58700
+          },
+          {
+            "charStart": 90,
+            "charEnd": 95,
+            "startMs": 58820,
+            "endMs": 59220
+          },
+          {
+            "charStart": 96,
+            "charEnd": 99,
+            "startMs": 59900,
+            "endMs": 60060
+          },
+          {
+            "charStart": 100,
+            "charEnd": 105,
+            "startMs": 60180,
+            "endMs": 60440
+          },
+          {
+            "charStart": 106,
+            "charEnd": 108,
+            "startMs": 60560,
+            "endMs": 60620
+          },
+          {
+            "charStart": 109,
+            "charEnd": 113,
+            "startMs": 60900,
+            "endMs": 61100
+          },
+          {
+            "charStart": 114,
+            "charEnd": 117,
+            "startMs": 61200,
+            "endMs": 61520
+          },
+          {
+            "charStart": 118,
+            "charEnd": 128,
+            "startMs": 61580,
+            "endMs": 62160
+          },
+          {
+            "charStart": 129,
+            "charEnd": 136,
+            "startMs": 62260,
+            "endMs": 62680
+          },
+          {
+            "charStart": 137,
+            "charEnd": 141,
+            "startMs": 63420,
+            "endMs": 63560
+          },
+          {
+            "charStart": 142,
+            "charEnd": 148,
+            "startMs": 63660,
+            "endMs": 64080
+          },
+          {
+            "charStart": 149,
+            "charEnd": 152,
+            "startMs": 64220,
+            "endMs": 64360
+          },
+          {
+            "charStart": 153,
+            "charEnd": 155,
+            "startMs": 64420,
+            "endMs": 64480
+          },
+          {
+            "charStart": 156,
+            "charEnd": 164,
+            "startMs": 64680,
+            "endMs": 65200
+          },
+          {
+            "charStart": 165,
+            "charEnd": 171,
+            "startMs": 65300,
+            "endMs": 65580
+          },
+          {
+            "charStart": 172,
+            "charEnd": 174,
+            "startMs": 66280,
+            "endMs": 66320
+          },
+          {
+            "charStart": 175,
+            "charEnd": 178,
+            "startMs": 66440,
+            "endMs": 66580
+          },
+          {
+            "charStart": 179,
+            "charEnd": 182,
+            "startMs": 66680,
+            "endMs": 66840
+          },
+          {
+            "charStart": 183,
+            "charEnd": 185,
+            "startMs": 66920,
+            "endMs": 66980
+          },
+          {
+            "charStart": 186,
+            "charEnd": 187,
+            "startMs": 67060,
+            "endMs": 67061
+          },
+          {
+            "charStart": 188,
+            "charEnd": 191,
+            "startMs": 67180,
+            "endMs": 67600
+          },
+          {
+            "charStart": 192,
+            "charEnd": 194,
+            "startMs": 67680,
+            "endMs": 67800
+          },
+          {
+            "charStart": 195,
+            "charEnd": 199,
+            "startMs": 67900,
+            "endMs": 68220
+          },
+          {
+            "charStart": 200,
+            "charEnd": 210,
+            "startMs": 68300,
+            "endMs": 69160
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-04",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "'Now run along, and don't get into mischief. I am going out.'"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "'Now run along, and don't get into mischief. I am going out.'",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter12.png",
+          "alt": "Mrs. Rabbit setting out with her basket and umbrella."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 69360,
+        "endMs": 75100,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 4,
+            "startMs": 69460,
+            "endMs": 70380
+          },
+          {
+            "charStart": 5,
+            "charEnd": 8,
+            "startMs": 70500,
+            "endMs": 70660
+          },
+          {
+            "charStart": 9,
+            "charEnd": 15,
+            "startMs": 70720,
+            "endMs": 71140
+          },
+          {
+            "charStart": 16,
+            "charEnd": 19,
+            "startMs": 71380,
+            "endMs": 71480
+          },
+          {
+            "charStart": 20,
+            "charEnd": 25,
+            "startMs": 71580,
+            "endMs": 71820
+          },
+          {
+            "charStart": 26,
+            "charEnd": 29,
+            "startMs": 71900,
+            "endMs": 72040
+          },
+          {
+            "charStart": 30,
+            "charEnd": 34,
+            "startMs": 72120,
+            "endMs": 72360
+          },
+          {
+            "charStart": 35,
+            "charEnd": 44,
+            "startMs": 72460,
+            "endMs": 72940
+          },
+          {
+            "charStart": 45,
+            "charEnd": 46,
+            "startMs": 73860,
+            "endMs": 73861
+          },
+          {
+            "charStart": 47,
+            "charEnd": 49,
+            "startMs": 73920,
+            "endMs": 73940
+          },
+          {
+            "charStart": 50,
+            "charEnd": 55,
+            "startMs": 74080,
+            "endMs": 74380
+          },
+          {
+            "charStart": 56,
+            "charEnd": 61,
+            "startMs": 74580,
+            "endMs": 75000
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-05",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's. She bought a loaf of brown bread and five currant buns."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's. She bought a loaf of brown bread and five currant buns.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter15.png",
+          "alt": "Mrs. Rabbit walking through the wood to the baker."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 75600,
+        "endMs": 86500,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 4,
+            "startMs": 75700,
+            "endMs": 76000
+          },
+          {
+            "charStart": 5,
+            "charEnd": 8,
+            "startMs": 76400,
+            "endMs": 76600
+          },
+          {
+            "charStart": 9,
+            "charEnd": 13,
+            "startMs": 76700,
+            "endMs": 76860
+          },
+          {
+            "charStart": 14,
+            "charEnd": 20,
+            "startMs": 77120,
+            "endMs": 77460
+          },
+          {
+            "charStart": 21,
+            "charEnd": 25,
+            "startMs": 77600,
+            "endMs": 77760
+          },
+          {
+            "charStart": 26,
+            "charEnd": 27,
+            "startMs": 77820,
+            "endMs": 77821
+          },
+          {
+            "charStart": 28,
+            "charEnd": 34,
+            "startMs": 77920,
+            "endMs": 78360
+          },
+          {
+            "charStart": 35,
+            "charEnd": 38,
+            "startMs": 78560,
+            "endMs": 78660
+          },
+          {
+            "charStart": 39,
+            "charEnd": 42,
+            "startMs": 78740,
+            "endMs": 78840
+          },
+          {
+            "charStart": 43,
+            "charEnd": 52,
+            "startMs": 78920,
+            "endMs": 79340
+          },
+          {
+            "charStart": 53,
+            "charEnd": 56,
+            "startMs": 79980,
+            "endMs": 80080
+          },
+          {
+            "charStart": 57,
+            "charEnd": 61,
+            "startMs": 80160,
+            "endMs": 80320
+          },
+          {
+            "charStart": 62,
+            "charEnd": 69,
+            "startMs": 80400,
+            "endMs": 80620
+          },
+          {
+            "charStart": 70,
+            "charEnd": 73,
+            "startMs": 80680,
+            "endMs": 80740
+          },
+          {
+            "charStart": 74,
+            "charEnd": 78,
+            "startMs": 80820,
+            "endMs": 81080
+          },
+          {
+            "charStart": 79,
+            "charEnd": 81,
+            "startMs": 81440,
+            "endMs": 81480
+          },
+          {
+            "charStart": 82,
+            "charEnd": 85,
+            "startMs": 81560,
+            "endMs": 81620
+          },
+          {
+            "charStart": 86,
+            "charEnd": 94,
+            "startMs": 81680,
+            "endMs": 82200
+          },
+          {
+            "charStart": 95,
+            "charEnd": 98,
+            "startMs": 82940,
+            "endMs": 83000
+          },
+          {
+            "charStart": 99,
+            "charEnd": 105,
+            "startMs": 83120,
+            "endMs": 83360
+          },
+          {
+            "charStart": 106,
+            "charEnd": 107,
+            "startMs": 83420,
+            "endMs": 83421
+          },
+          {
+            "charStart": 108,
+            "charEnd": 112,
+            "startMs": 83540,
+            "endMs": 83800
+          },
+          {
+            "charStart": 113,
+            "charEnd": 115,
+            "startMs": 83900,
+            "endMs": 83960
+          },
+          {
+            "charStart": 116,
+            "charEnd": 121,
+            "startMs": 84040,
+            "endMs": 84340
+          },
+          {
+            "charStart": 122,
+            "charEnd": 127,
+            "startMs": 84440,
+            "endMs": 84740
+          },
+          {
+            "charStart": 128,
+            "charEnd": 131,
+            "startMs": 84820,
+            "endMs": 84900
+          },
+          {
+            "charStart": 132,
+            "charEnd": 136,
+            "startMs": 85000,
+            "endMs": 85380
+          },
+          {
+            "charStart": 137,
+            "charEnd": 144,
+            "startMs": 85460,
+            "endMs": 85780
+          },
+          {
+            "charStart": 145,
+            "charEnd": 150,
+            "startMs": 85880,
+            "endMs": 86400
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-06",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Flopsy, Mopsy, and Cotton-tail, who were good little bunnies, went down the lane to gather blackberries:"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Flopsy, Mopsy, and Cotton-tail, who were good little bunnies, went down the lane to gather blackberries:",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter16.png",
+          "alt": "Flopsy, Mopsy, and Cotton-tail gathering blackberries."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 87160,
+        "endMs": 94780,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 7,
+            "startMs": 87260,
+            "endMs": 87720
+          },
+          {
+            "charStart": 8,
+            "charEnd": 14,
+            "startMs": 88060,
+            "endMs": 88460
+          },
+          {
+            "charStart": 15,
+            "charEnd": 18,
+            "startMs": 88720,
+            "endMs": 88800
+          },
+          {
+            "charStart": 19,
+            "charEnd": 31,
+            "startMs": 88880,
+            "endMs": 89620
+          },
+          {
+            "charStart": 32,
+            "charEnd": 35,
+            "startMs": 90260,
+            "endMs": 90340
+          },
+          {
+            "charStart": 36,
+            "charEnd": 40,
+            "startMs": 90420,
+            "endMs": 90560
+          },
+          {
+            "charStart": 41,
+            "charEnd": 45,
+            "startMs": 90700,
+            "endMs": 90880
+          },
+          {
+            "charStart": 46,
+            "charEnd": 52,
+            "startMs": 90980,
+            "endMs": 91180
+          },
+          {
+            "charStart": 53,
+            "charEnd": 61,
+            "startMs": 91260,
+            "endMs": 91700
+          },
+          {
+            "charStart": 62,
+            "charEnd": 66,
+            "startMs": 92280,
+            "endMs": 92440
+          },
+          {
+            "charStart": 67,
+            "charEnd": 71,
+            "startMs": 92540,
+            "endMs": 92780
+          },
+          {
+            "charStart": 72,
+            "charEnd": 75,
+            "startMs": 92840,
+            "endMs": 92920
+          },
+          {
+            "charStart": 76,
+            "charEnd": 80,
+            "startMs": 93020,
+            "endMs": 93300
+          },
+          {
+            "charStart": 81,
+            "charEnd": 83,
+            "startMs": 93360,
+            "endMs": 93400
+          },
+          {
+            "charStart": 84,
+            "charEnd": 90,
+            "startMs": 93500,
+            "endMs": 93800
+          },
+          {
+            "charStart": 91,
+            "charEnd": 104,
+            "startMs": 93880,
+            "endMs": 94680
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-07",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "But Peter, who was very naughty, ran straight away to Mr. McGregor's garden, and squeezed under the gate!"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "But Peter, who was very naughty, ran straight away to Mr. McGregor's garden, and squeezed under the gate!",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter19.png",
+          "alt": "Peter Rabbit squeezing beneath the garden gate."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 95800,
+        "endMs": 104820,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 95900,
+            "endMs": 96040
+          },
+          {
+            "charStart": 4,
+            "charEnd": 10,
+            "startMs": 96180,
+            "endMs": 96540
+          },
+          {
+            "charStart": 11,
+            "charEnd": 14,
+            "startMs": 96940,
+            "endMs": 97020
+          },
+          {
+            "charStart": 15,
+            "charEnd": 18,
+            "startMs": 97120,
+            "endMs": 97260
+          },
+          {
+            "charStart": 19,
+            "charEnd": 23,
+            "startMs": 97440,
+            "endMs": 97760
+          },
+          {
+            "charStart": 24,
+            "charEnd": 32,
+            "startMs": 97920,
+            "endMs": 98260
+          },
+          {
+            "charStart": 33,
+            "charEnd": 36,
+            "startMs": 99100,
+            "endMs": 99300
+          },
+          {
+            "charStart": 37,
+            "charEnd": 45,
+            "startMs": 99460,
+            "endMs": 99960
+          },
+          {
+            "charStart": 46,
+            "charEnd": 50,
+            "startMs": 100020,
+            "endMs": 100340
+          },
+          {
+            "charStart": 51,
+            "charEnd": 53,
+            "startMs": 100500,
+            "endMs": 100560
+          },
+          {
+            "charStart": 54,
+            "charEnd": 57,
+            "startMs": 100660,
+            "endMs": 100960
+          },
+          {
+            "charStart": 58,
+            "charEnd": 68,
+            "startMs": 101020,
+            "endMs": 101560
+          },
+          {
+            "charStart": 69,
+            "charEnd": 76,
+            "startMs": 101660,
+            "endMs": 102040
+          },
+          {
+            "charStart": 77,
+            "charEnd": 80,
+            "startMs": 102680,
+            "endMs": 102780
+          },
+          {
+            "charStart": 81,
+            "charEnd": 89,
+            "startMs": 102920,
+            "endMs": 103680
+          },
+          {
+            "charStart": 90,
+            "charEnd": 95,
+            "startMs": 103860,
+            "endMs": 104100
+          },
+          {
+            "charStart": 96,
+            "charEnd": 99,
+            "startMs": 104200,
+            "endMs": 104260
+          },
+          {
+            "charStart": 100,
+            "charEnd": 105,
+            "startMs": 104340,
+            "endMs": 104720
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-08",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "First he ate some lettuces and some French beans; and then he ate some radishes;"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "First he ate some lettuces and some French beans; and then he ate some radishes;",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter20.png",
+          "alt": "Peter eating vegetables in Mr. McGregor’s garden."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 105820,
+        "endMs": 112560,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 5,
+            "startMs": 105920,
+            "endMs": 106380
+          },
+          {
+            "charStart": 6,
+            "charEnd": 8,
+            "startMs": 106900,
+            "endMs": 106940
+          },
+          {
+            "charStart": 9,
+            "charEnd": 12,
+            "startMs": 107080,
+            "endMs": 107220
+          },
+          {
+            "charStart": 13,
+            "charEnd": 17,
+            "startMs": 107320,
+            "endMs": 107460
+          },
+          {
+            "charStart": 18,
+            "charEnd": 26,
+            "startMs": 107520,
+            "endMs": 108060
+          },
+          {
+            "charStart": 27,
+            "charEnd": 30,
+            "startMs": 108620,
+            "endMs": 108700
+          },
+          {
+            "charStart": 31,
+            "charEnd": 35,
+            "startMs": 108800,
+            "endMs": 108960
+          },
+          {
+            "charStart": 36,
+            "charEnd": 42,
+            "startMs": 109040,
+            "endMs": 109380
+          },
+          {
+            "charStart": 43,
+            "charEnd": 49,
+            "startMs": 109420,
+            "endMs": 109960
+          },
+          {
+            "charStart": 50,
+            "charEnd": 53,
+            "startMs": 110640,
+            "endMs": 110740
+          },
+          {
+            "charStart": 54,
+            "charEnd": 58,
+            "startMs": 110840,
+            "endMs": 111040
+          },
+          {
+            "charStart": 59,
+            "charEnd": 61,
+            "startMs": 111160,
+            "endMs": 111220
+          },
+          {
+            "charStart": 62,
+            "charEnd": 65,
+            "startMs": 111380,
+            "endMs": 111540
+          },
+          {
+            "charStart": 66,
+            "charEnd": 70,
+            "startMs": 111620,
+            "endMs": 111740
+          },
+          {
+            "charStart": 71,
+            "charEnd": 80,
+            "startMs": 111820,
+            "endMs": 112460
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-09",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "And then, feeling rather sick, he went to look for some parsley."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "And then, feeling rather sick, he went to look for some parsley.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter23.png",
+          "alt": "Peter looking among the garden plants for parsley."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 113400,
+        "endMs": 118640,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 113500,
+            "endMs": 113600
+          },
+          {
+            "charStart": 4,
+            "charEnd": 9,
+            "startMs": 113720,
+            "endMs": 114040
+          },
+          {
+            "charStart": 10,
+            "charEnd": 17,
+            "startMs": 114680,
+            "endMs": 115040
+          },
+          {
+            "charStart": 18,
+            "charEnd": 24,
+            "startMs": 115160,
+            "endMs": 115480
+          },
+          {
+            "charStart": 25,
+            "charEnd": 30,
+            "startMs": 115700,
+            "endMs": 115980
+          },
+          {
+            "charStart": 31,
+            "charEnd": 33,
+            "startMs": 116680,
+            "endMs": 116720
+          },
+          {
+            "charStart": 34,
+            "charEnd": 38,
+            "startMs": 116840,
+            "endMs": 117020
+          },
+          {
+            "charStart": 39,
+            "charEnd": 41,
+            "startMs": 117140,
+            "endMs": 117200
+          },
+          {
+            "charStart": 42,
+            "charEnd": 46,
+            "startMs": 117340,
+            "endMs": 117500
+          },
+          {
+            "charStart": 47,
+            "charEnd": 50,
+            "startMs": 117620,
+            "endMs": 117700
+          },
+          {
+            "charStart": 51,
+            "charEnd": 55,
+            "startMs": 117800,
+            "endMs": 117940
+          },
+          {
+            "charStart": 56,
+            "charEnd": 64,
+            "startMs": 118000,
+            "endMs": 118540
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-10",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "But round the end of a cucumber frame, whom should he meet but Mr. McGregor!"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "But round the end of a cucumber frame, whom should he meet but Mr. McGregor!",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter24.png",
+          "alt": "Peter encountering Mr. McGregor in the garden."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 119480,
+        "endMs": 126380,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 119580,
+            "endMs": 119720
+          },
+          {
+            "charStart": 4,
+            "charEnd": 9,
+            "startMs": 119880,
+            "endMs": 120360
+          },
+          {
+            "charStart": 10,
+            "charEnd": 13,
+            "startMs": 120440,
+            "endMs": 120520
+          },
+          {
+            "charStart": 14,
+            "charEnd": 17,
+            "startMs": 120680,
+            "endMs": 120880
+          },
+          {
+            "charStart": 18,
+            "charEnd": 20,
+            "startMs": 120960,
+            "endMs": 121000
+          },
+          {
+            "charStart": 21,
+            "charEnd": 22,
+            "startMs": 121120,
+            "endMs": 121121
+          },
+          {
+            "charStart": 23,
+            "charEnd": 31,
+            "startMs": 121220,
+            "endMs": 121800
+          },
+          {
+            "charStart": 32,
+            "charEnd": 38,
+            "startMs": 121900,
+            "endMs": 122320
+          },
+          {
+            "charStart": 39,
+            "charEnd": 43,
+            "startMs": 122960,
+            "endMs": 123360
+          },
+          {
+            "charStart": 44,
+            "charEnd": 50,
+            "startMs": 123440,
+            "endMs": 123620
+          },
+          {
+            "charStart": 51,
+            "charEnd": 53,
+            "startMs": 123700,
+            "endMs": 123760
+          },
+          {
+            "charStart": 54,
+            "charEnd": 58,
+            "startMs": 123940,
+            "endMs": 124260
+          },
+          {
+            "charStart": 59,
+            "charEnd": 62,
+            "startMs": 124600,
+            "endMs": 124760
+          },
+          {
+            "charStart": 63,
+            "charEnd": 66,
+            "startMs": 125000,
+            "endMs": 125420
+          },
+          {
+            "charStart": 67,
+            "charEnd": 76,
+            "startMs": 125620,
+            "endMs": 126280
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-11",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Mr. McGregor was on his hands and knees planting out young cabbages, but he jumped up and ran after Peter, waving a rake and calling out, 'Stop thief!'"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Mr. McGregor was on his hands and knees planting out young cabbages, but he jumped up and ran after Peter, waving a rake and calling out, 'Stop thief!'",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter27.png",
+          "alt": "Mr. McGregor chasing Peter with a rake."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 127200,
+        "endMs": 139400,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 127300,
+            "endMs": 127640
+          },
+          {
+            "charStart": 4,
+            "charEnd": 12,
+            "startMs": 127720,
+            "endMs": 128199
+          },
+          {
+            "charStart": 13,
+            "charEnd": 16,
+            "startMs": 128320,
+            "endMs": 128460
+          },
+          {
+            "charStart": 17,
+            "charEnd": 19,
+            "startMs": 128580,
+            "endMs": 128680
+          },
+          {
+            "charStart": 20,
+            "charEnd": 23,
+            "startMs": 128780,
+            "endMs": 128900
+          },
+          {
+            "charStart": 24,
+            "charEnd": 29,
+            "startMs": 129000,
+            "endMs": 129320
+          },
+          {
+            "charStart": 30,
+            "charEnd": 33,
+            "startMs": 129400,
+            "endMs": 129479
+          },
+          {
+            "charStart": 34,
+            "charEnd": 39,
+            "startMs": 129539,
+            "endMs": 129900
+          },
+          {
+            "charStart": 40,
+            "charEnd": 48,
+            "startMs": 130020,
+            "endMs": 130500
+          },
+          {
+            "charStart": 49,
+            "charEnd": 52,
+            "startMs": 130600,
+            "endMs": 130759
+          },
+          {
+            "charStart": 53,
+            "charEnd": 58,
+            "startMs": 130860,
+            "endMs": 131020
+          },
+          {
+            "charStart": 59,
+            "charEnd": 68,
+            "startMs": 131120,
+            "endMs": 131720
+          },
+          {
+            "charStart": 69,
+            "charEnd": 72,
+            "startMs": 132360,
+            "endMs": 132480
+          },
+          {
+            "charStart": 73,
+            "charEnd": 75,
+            "startMs": 132560,
+            "endMs": 132620
+          },
+          {
+            "charStart": 76,
+            "charEnd": 82,
+            "startMs": 132880,
+            "endMs": 133200
+          },
+          {
+            "charStart": 83,
+            "charEnd": 85,
+            "startMs": 133260,
+            "endMs": 133400
+          },
+          {
+            "charStart": 86,
+            "charEnd": 89,
+            "startMs": 133800,
+            "endMs": 133920
+          },
+          {
+            "charStart": 90,
+            "charEnd": 93,
+            "startMs": 134120,
+            "endMs": 134480
+          },
+          {
+            "charStart": 94,
+            "charEnd": 99,
+            "startMs": 134700,
+            "endMs": 134940
+          },
+          {
+            "charStart": 100,
+            "charEnd": 106,
+            "startMs": 135040,
+            "endMs": 135320
+          },
+          {
+            "charStart": 107,
+            "charEnd": 113,
+            "startMs": 136040,
+            "endMs": 136440
+          },
+          {
+            "charStart": 114,
+            "charEnd": 115,
+            "startMs": 136520,
+            "endMs": 136521
+          },
+          {
+            "charStart": 116,
+            "charEnd": 120,
+            "startMs": 136660,
+            "endMs": 136940
+          },
+          {
+            "charStart": 121,
+            "charEnd": 124,
+            "startMs": 136980,
+            "endMs": 137060
+          },
+          {
+            "charStart": 125,
+            "charEnd": 132,
+            "startMs": 137140,
+            "endMs": 137460
+          },
+          {
+            "charStart": 133,
+            "charEnd": 137,
+            "startMs": 137560,
+            "endMs": 137660
+          },
+          {
+            "charStart": 138,
+            "charEnd": 143,
+            "startMs": 138040,
+            "endMs": 138540
+          },
+          {
+            "charStart": 144,
+            "charEnd": 151,
+            "startMs": 138720,
+            "endMs": 139300
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-12",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Peter was most dreadfully frightened; he rushed all over the garden, for he had forgotten the way back to the gate."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Peter was most dreadfully frightened; he rushed all over the garden, for he had forgotten the way back to the gate.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter28.png",
+          "alt": "A frightened Peter running through the garden."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 140920,
+        "endMs": 149280,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 5,
+            "startMs": 141020,
+            "endMs": 141340
+          },
+          {
+            "charStart": 6,
+            "charEnd": 9,
+            "startMs": 141520,
+            "endMs": 141680
+          },
+          {
+            "charStart": 10,
+            "charEnd": 14,
+            "startMs": 141800,
+            "endMs": 142000
+          },
+          {
+            "charStart": 15,
+            "charEnd": 25,
+            "startMs": 142100,
+            "endMs": 142780
+          },
+          {
+            "charStart": 26,
+            "charEnd": 37,
+            "startMs": 142980,
+            "endMs": 143560
+          },
+          {
+            "charStart": 38,
+            "charEnd": 40,
+            "startMs": 144080,
+            "endMs": 144120
+          },
+          {
+            "charStart": 41,
+            "charEnd": 47,
+            "startMs": 144360,
+            "endMs": 144740
+          },
+          {
+            "charStart": 48,
+            "charEnd": 51,
+            "startMs": 145060,
+            "endMs": 145320
+          },
+          {
+            "charStart": 52,
+            "charEnd": 56,
+            "startMs": 145520,
+            "endMs": 145740
+          },
+          {
+            "charStart": 57,
+            "charEnd": 60,
+            "startMs": 145820,
+            "endMs": 145880
+          },
+          {
+            "charStart": 61,
+            "charEnd": 68,
+            "startMs": 146000,
+            "endMs": 146380
+          },
+          {
+            "charStart": 69,
+            "charEnd": 72,
+            "startMs": 146940,
+            "endMs": 147040
+          },
+          {
+            "charStart": 73,
+            "charEnd": 75,
+            "startMs": 147140,
+            "endMs": 147180
+          },
+          {
+            "charStart": 76,
+            "charEnd": 79,
+            "startMs": 147260,
+            "endMs": 147360
+          },
+          {
+            "charStart": 80,
+            "charEnd": 89,
+            "startMs": 147420,
+            "endMs": 147820
+          },
+          {
+            "charStart": 90,
+            "charEnd": 93,
+            "startMs": 147880,
+            "endMs": 147920
+          },
+          {
+            "charStart": 94,
+            "charEnd": 97,
+            "startMs": 148000,
+            "endMs": 148120
+          },
+          {
+            "charStart": 98,
+            "charEnd": 102,
+            "startMs": 148220,
+            "endMs": 148440
+          },
+          {
+            "charStart": 103,
+            "charEnd": 105,
+            "startMs": 148540,
+            "endMs": 148600
+          },
+          {
+            "charStart": 106,
+            "charEnd": 109,
+            "startMs": 148660,
+            "endMs": 148720
+          },
+          {
+            "charStart": 110,
+            "charEnd": 115,
+            "startMs": 148800,
+            "endMs": 149180
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-13",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "He lost one of his shoes among the cabbages, and the other shoe amongst the potatoes."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "He lost one of his shoes among the cabbages, and the other shoe amongst the potatoes.",
+      "background": "paper",
+      "color": "ink",
+      "layout": "prose",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 150000,
+        "endMs": 155740,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 2,
+            "startMs": 150100,
+            "endMs": 150140
+          },
+          {
+            "charStart": 3,
+            "charEnd": 7,
+            "startMs": 150320,
+            "endMs": 150680
+          },
+          {
+            "charStart": 8,
+            "charEnd": 11,
+            "startMs": 150800,
+            "endMs": 150880
+          },
+          {
+            "charStart": 12,
+            "charEnd": 14,
+            "startMs": 150940,
+            "endMs": 150960
+          },
+          {
+            "charStart": 15,
+            "charEnd": 18,
+            "startMs": 151020,
+            "endMs": 151120
+          },
+          {
+            "charStart": 19,
+            "charEnd": 24,
+            "startMs": 151240,
+            "endMs": 151560
+          },
+          {
+            "charStart": 25,
+            "charEnd": 30,
+            "startMs": 151660,
+            "endMs": 151860
+          },
+          {
+            "charStart": 31,
+            "charEnd": 34,
+            "startMs": 151920,
+            "endMs": 151960
+          },
+          {
+            "charStart": 35,
+            "charEnd": 44,
+            "startMs": 152020,
+            "endMs": 152640
+          },
+          {
+            "charStart": 45,
+            "charEnd": 48,
+            "startMs": 153280,
+            "endMs": 153360
+          },
+          {
+            "charStart": 49,
+            "charEnd": 52,
+            "startMs": 153420,
+            "endMs": 153480
+          },
+          {
+            "charStart": 53,
+            "charEnd": 58,
+            "startMs": 153660,
+            "endMs": 153860
+          },
+          {
+            "charStart": 59,
+            "charEnd": 63,
+            "startMs": 154020,
+            "endMs": 154220
+          },
+          {
+            "charStart": 64,
+            "charEnd": 71,
+            "startMs": 154460,
+            "endMs": 154820
+          },
+          {
+            "charStart": 72,
+            "charEnd": 75,
+            "startMs": 154860,
+            "endMs": 154920
+          },
+          {
+            "charStart": 76,
+            "charEnd": 85,
+            "startMs": 155000,
+            "endMs": 155640
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-14",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "After losing them, he ran on four legs and went faster, so that I think he might have got away altogether if he had not unfortunately run into a gooseberry net, and got caught by the large buttons on his jacket. It was a blue jacket with brass buttons, quite new."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "After losing them, he ran on four legs and went faster, so that I think he might have got away altogether if he had not unfortunately run into a gooseberry net, and got caught by the large buttons on his jacket. It was a blue jacket with brass buttons, quite new.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter31.png",
+          "alt": "Peter caught by his jacket buttons in a gooseberry net."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "audio": {
+        "trackId": "story",
+        "startMs": 156660,
+        "endMs": 179840,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 5,
+            "startMs": 156760,
+            "endMs": 157000
+          },
+          {
+            "charStart": 6,
+            "charEnd": 12,
+            "startMs": 157120,
+            "endMs": 157460
+          },
+          {
+            "charStart": 13,
+            "charEnd": 18,
+            "startMs": 157540,
+            "endMs": 157700
+          },
+          {
+            "charStart": 19,
+            "charEnd": 21,
+            "startMs": 158280,
+            "endMs": 158320
+          },
+          {
+            "charStart": 22,
+            "charEnd": 25,
+            "startMs": 158480,
+            "endMs": 158660
+          },
+          {
+            "charStart": 26,
+            "charEnd": 28,
+            "startMs": 158760,
+            "endMs": 158820
+          },
+          {
+            "charStart": 29,
+            "charEnd": 33,
+            "startMs": 158960,
+            "endMs": 159160
+          },
+          {
+            "charStart": 34,
+            "charEnd": 38,
+            "startMs": 159260,
+            "endMs": 159640
+          },
+          {
+            "charStart": 39,
+            "charEnd": 42,
+            "startMs": 159820,
+            "endMs": 159920
+          },
+          {
+            "charStart": 43,
+            "charEnd": 47,
+            "startMs": 160000,
+            "endMs": 160160
+          },
+          {
+            "charStart": 48,
+            "charEnd": 55,
+            "startMs": 160260,
+            "endMs": 160740
+          },
+          {
+            "charStart": 56,
+            "charEnd": 58,
+            "startMs": 161440,
+            "endMs": 161520
+          },
+          {
+            "charStart": 59,
+            "charEnd": 63,
+            "startMs": 161620,
+            "endMs": 161760
+          },
+          {
+            "charStart": 64,
+            "charEnd": 65,
+            "startMs": 162000,
+            "endMs": 162001
+          },
+          {
+            "charStart": 66,
+            "charEnd": 71,
+            "startMs": 162040,
+            "endMs": 162340
+          },
+          {
+            "charStart": 72,
+            "charEnd": 74,
+            "startMs": 162440,
+            "endMs": 162500
+          },
+          {
+            "charStart": 75,
+            "charEnd": 80,
+            "startMs": 162640,
+            "endMs": 162840
+          },
+          {
+            "charStart": 81,
+            "charEnd": 85,
+            "startMs": 162880,
+            "endMs": 162960
+          },
+          {
+            "charStart": 86,
+            "charEnd": 89,
+            "startMs": 163040,
+            "endMs": 163160
+          },
+          {
+            "charStart": 90,
+            "charEnd": 94,
+            "startMs": 163400,
+            "endMs": 163740
+          },
+          {
+            "charStart": 95,
+            "charEnd": 105,
+            "startMs": 164060,
+            "endMs": 164760
+          },
+          {
+            "charStart": 106,
+            "charEnd": 108,
+            "startMs": 165460,
+            "endMs": 165520
+          },
+          {
+            "charStart": 109,
+            "charEnd": 111,
+            "startMs": 165620,
+            "endMs": 165680
+          },
+          {
+            "charStart": 112,
+            "charEnd": 115,
+            "startMs": 165820,
+            "endMs": 165980
+          },
+          {
+            "charStart": 116,
+            "charEnd": 119,
+            "startMs": 166140,
+            "endMs": 166400
+          },
+          {
+            "charStart": 120,
+            "charEnd": 133,
+            "startMs": 166660,
+            "endMs": 167680
+          },
+          {
+            "charStart": 134,
+            "charEnd": 137,
+            "startMs": 168500,
+            "endMs": 168800
+          },
+          {
+            "charStart": 138,
+            "charEnd": 142,
+            "startMs": 169140,
+            "endMs": 169460
+          },
+          {
+            "charStart": 143,
+            "charEnd": 144,
+            "startMs": 169860,
+            "endMs": 169861
+          },
+          {
+            "charStart": 145,
+            "charEnd": 155,
+            "startMs": 170020,
+            "endMs": 170580
+          },
+          {
+            "charStart": 156,
+            "charEnd": 160,
+            "startMs": 170700,
+            "endMs": 170960
+          },
+          {
+            "charStart": 161,
+            "charEnd": 164,
+            "startMs": 171620,
+            "endMs": 171720
+          },
+          {
+            "charStart": 165,
+            "charEnd": 168,
+            "startMs": 171820,
+            "endMs": 172020
+          },
+          {
+            "charStart": 169,
+            "charEnd": 175,
+            "startMs": 172160,
+            "endMs": 172500
+          },
+          {
+            "charStart": 176,
+            "charEnd": 178,
+            "startMs": 172760,
+            "endMs": 172880
+          },
+          {
+            "charStart": 179,
+            "charEnd": 182,
+            "startMs": 172940,
+            "endMs": 173020
+          },
+          {
+            "charStart": 183,
+            "charEnd": 188,
+            "startMs": 173180,
+            "endMs": 173600
+          },
+          {
+            "charStart": 189,
+            "charEnd": 196,
+            "startMs": 173680,
+            "endMs": 174080
+          },
+          {
+            "charStart": 197,
+            "charEnd": 199,
+            "startMs": 174200,
+            "endMs": 174260
+          },
+          {
+            "charStart": 200,
+            "charEnd": 203,
+            "startMs": 174340,
+            "endMs": 174480
+          },
+          {
+            "charStart": 204,
+            "charEnd": 211,
+            "startMs": 174580,
+            "endMs": 175020
+          },
+          {
+            "charStart": 212,
+            "charEnd": 214,
+            "startMs": 176000,
+            "endMs": 176060
+          },
+          {
+            "charStart": 215,
+            "charEnd": 218,
+            "startMs": 176120,
+            "endMs": 176260
+          },
+          {
+            "charStart": 219,
+            "charEnd": 220,
+            "startMs": 176360,
+            "endMs": 176361
+          },
+          {
+            "charStart": 221,
+            "charEnd": 225,
+            "startMs": 176480,
+            "endMs": 176840
+          },
+          {
+            "charStart": 226,
+            "charEnd": 232,
+            "startMs": 176980,
+            "endMs": 177380
+          },
+          {
+            "charStart": 233,
+            "charEnd": 237,
+            "startMs": 177520,
+            "endMs": 177640
+          },
+          {
+            "charStart": 238,
+            "charEnd": 243,
+            "startMs": 177740,
+            "endMs": 178100
+          },
+          {
+            "charStart": 244,
+            "charEnd": 252,
+            "startMs": 178220,
+            "endMs": 178720
+          },
+          {
+            "charStart": 253,
+            "charEnd": 258,
+            "startMs": 179160,
+            "endMs": 179460
+          },
+          {
+            "charStart": 259,
+            "charEnd": 263,
+            "startMs": 179580,
+            "endMs": 179740
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-15",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Peter gave himself up for lost, and shed big tears; but his sobs were overheard by some friendly sparrows, who flew to him in great excitement, and implored him to exert himself."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Peter gave himself up for lost, and shed big tears; but his sobs were overheard by some friendly sparrows, who flew to him in great excitement, and implored him to exert himself.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter32.png",
+          "alt": "Sparrows encouraging Peter to free himself."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 180720,
+        "endMs": 195960,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 5,
+            "startMs": 180820,
+            "endMs": 181140
+          },
+          {
+            "charStart": 6,
+            "charEnd": 10,
+            "startMs": 181280,
+            "endMs": 181540
+          },
+          {
+            "charStart": 11,
+            "charEnd": 18,
+            "startMs": 181600,
+            "endMs": 182080
+          },
+          {
+            "charStart": 19,
+            "charEnd": 21,
+            "startMs": 182200,
+            "endMs": 182300
+          },
+          {
+            "charStart": 22,
+            "charEnd": 25,
+            "startMs": 182400,
+            "endMs": 182500
+          },
+          {
+            "charStart": 26,
+            "charEnd": 31,
+            "startMs": 182600,
+            "endMs": 183020
+          },
+          {
+            "charStart": 32,
+            "charEnd": 35,
+            "startMs": 183660,
+            "endMs": 183760
+          },
+          {
+            "charStart": 36,
+            "charEnd": 40,
+            "startMs": 183900,
+            "endMs": 184200
+          },
+          {
+            "charStart": 41,
+            "charEnd": 44,
+            "startMs": 184340,
+            "endMs": 184520
+          },
+          {
+            "charStart": 45,
+            "charEnd": 51,
+            "startMs": 184700,
+            "endMs": 185280
+          },
+          {
+            "charStart": 52,
+            "charEnd": 55,
+            "startMs": 186080,
+            "endMs": 186200
+          },
+          {
+            "charStart": 56,
+            "charEnd": 59,
+            "startMs": 186260,
+            "endMs": 186360
+          },
+          {
+            "charStart": 60,
+            "charEnd": 64,
+            "startMs": 186500,
+            "endMs": 186960
+          },
+          {
+            "charStart": 65,
+            "charEnd": 69,
+            "startMs": 187040,
+            "endMs": 187180
+          },
+          {
+            "charStart": 70,
+            "charEnd": 79,
+            "startMs": 187320,
+            "endMs": 187860
+          },
+          {
+            "charStart": 80,
+            "charEnd": 82,
+            "startMs": 187960,
+            "endMs": 188080
+          },
+          {
+            "charStart": 83,
+            "charEnd": 87,
+            "startMs": 188180,
+            "endMs": 188340
+          },
+          {
+            "charStart": 88,
+            "charEnd": 96,
+            "startMs": 188420,
+            "endMs": 188760
+          },
+          {
+            "charStart": 97,
+            "charEnd": 106,
+            "startMs": 188880,
+            "endMs": 189480
+          },
+          {
+            "charStart": 107,
+            "charEnd": 110,
+            "startMs": 190100,
+            "endMs": 190140
+          },
+          {
+            "charStart": 111,
+            "charEnd": 115,
+            "startMs": 190280,
+            "endMs": 190500
+          },
+          {
+            "charStart": 116,
+            "charEnd": 118,
+            "startMs": 190600,
+            "endMs": 190680
+          },
+          {
+            "charStart": 119,
+            "charEnd": 122,
+            "startMs": 190820,
+            "endMs": 191000
+          },
+          {
+            "charStart": 123,
+            "charEnd": 125,
+            "startMs": 191240,
+            "endMs": 191300
+          },
+          {
+            "charStart": 126,
+            "charEnd": 131,
+            "startMs": 191420,
+            "endMs": 191760
+          },
+          {
+            "charStart": 132,
+            "charEnd": 143,
+            "startMs": 191900,
+            "endMs": 192540
+          },
+          {
+            "charStart": 144,
+            "charEnd": 147,
+            "startMs": 193160,
+            "endMs": 193280
+          },
+          {
+            "charStart": 148,
+            "charEnd": 156,
+            "startMs": 193400,
+            "endMs": 194080
+          },
+          {
+            "charStart": 157,
+            "charEnd": 160,
+            "startMs": 194200,
+            "endMs": 194360
+          },
+          {
+            "charStart": 161,
+            "charEnd": 163,
+            "startMs": 194540,
+            "endMs": 194620
+          },
+          {
+            "charStart": 164,
+            "charEnd": 169,
+            "startMs": 194740,
+            "endMs": 195180
+          },
+          {
+            "charStart": 170,
+            "charEnd": 178,
+            "startMs": 195280,
+            "endMs": 195860
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-16",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Mr. McGregor came up with a sieve, which he intended to pop upon the top of Peter; but Peter wriggled out just in time, leaving his jacket behind him."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Mr. McGregor came up with a sieve, which he intended to pop upon the top of Peter; but Peter wriggled out just in time, leaving his jacket behind him.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter35.png",
+          "alt": "Peter escaping as Mr. McGregor approaches with a sieve."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 197020,
+        "endMs": 209160,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 197120,
+            "endMs": 197400
+          },
+          {
+            "charStart": 4,
+            "charEnd": 12,
+            "startMs": 197480,
+            "endMs": 197940
+          },
+          {
+            "charStart": 13,
+            "charEnd": 17,
+            "startMs": 198080,
+            "endMs": 198300
+          },
+          {
+            "charStart": 18,
+            "charEnd": 20,
+            "startMs": 198360,
+            "endMs": 198440
+          },
+          {
+            "charStart": 21,
+            "charEnd": 25,
+            "startMs": 198520,
+            "endMs": 198640
+          },
+          {
+            "charStart": 26,
+            "charEnd": 27,
+            "startMs": 198720,
+            "endMs": 198721
+          },
+          {
+            "charStart": 28,
+            "charEnd": 34,
+            "startMs": 198860,
+            "endMs": 199200
+          },
+          {
+            "charStart": 35,
+            "charEnd": 40,
+            "startMs": 199800,
+            "endMs": 199940
+          },
+          {
+            "charStart": 41,
+            "charEnd": 43,
+            "startMs": 200000,
+            "endMs": 200040
+          },
+          {
+            "charStart": 44,
+            "charEnd": 52,
+            "startMs": 200140,
+            "endMs": 200700
+          },
+          {
+            "charStart": 53,
+            "charEnd": 55,
+            "startMs": 200800,
+            "endMs": 200840
+          },
+          {
+            "charStart": 56,
+            "charEnd": 59,
+            "startMs": 201020,
+            "endMs": 201220
+          },
+          {
+            "charStart": 60,
+            "charEnd": 64,
+            "startMs": 201280,
+            "endMs": 201480
+          },
+          {
+            "charStart": 65,
+            "charEnd": 68,
+            "startMs": 201560,
+            "endMs": 201620
+          },
+          {
+            "charStart": 69,
+            "charEnd": 72,
+            "startMs": 201780,
+            "endMs": 202000
+          },
+          {
+            "charStart": 73,
+            "charEnd": 75,
+            "startMs": 202100,
+            "endMs": 202140
+          },
+          {
+            "charStart": 76,
+            "charEnd": 82,
+            "startMs": 202260,
+            "endMs": 202580
+          },
+          {
+            "charStart": 83,
+            "charEnd": 86,
+            "startMs": 203700,
+            "endMs": 203840
+          },
+          {
+            "charStart": 87,
+            "charEnd": 92,
+            "startMs": 203980,
+            "endMs": 204280
+          },
+          {
+            "charStart": 93,
+            "charEnd": 101,
+            "startMs": 204440,
+            "endMs": 204820
+          },
+          {
+            "charStart": 102,
+            "charEnd": 105,
+            "startMs": 204920,
+            "endMs": 205080
+          },
+          {
+            "charStart": 106,
+            "charEnd": 110,
+            "startMs": 205460,
+            "endMs": 205780
+          },
+          {
+            "charStart": 111,
+            "charEnd": 113,
+            "startMs": 205860,
+            "endMs": 205940
+          },
+          {
+            "charStart": 114,
+            "charEnd": 119,
+            "startMs": 206040,
+            "endMs": 206460
+          },
+          {
+            "charStart": 120,
+            "charEnd": 127,
+            "startMs": 207220,
+            "endMs": 207560
+          },
+          {
+            "charStart": 128,
+            "charEnd": 131,
+            "startMs": 207700,
+            "endMs": 207820
+          },
+          {
+            "charStart": 132,
+            "charEnd": 138,
+            "startMs": 207920,
+            "endMs": 208300
+          },
+          {
+            "charStart": 139,
+            "charEnd": 145,
+            "startMs": 208400,
+            "endMs": 208840
+          },
+          {
+            "charStart": 146,
+            "charEnd": 150,
+            "startMs": 208920,
+            "endMs": 209060
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-17",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "And rushed into the tool-shed, and jumped into a can. It would have been a beautiful thing to hide in, if it had not had so much water in it."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "And rushed into the tool-shed, and jumped into a can. It would have been a beautiful thing to hide in, if it had not had so much water in it.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter36.png",
+          "alt": "Peter hiding in a watering can inside the tool shed."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 210140,
+        "endMs": 222420,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 210240,
+            "endMs": 210320
+          },
+          {
+            "charStart": 4,
+            "charEnd": 10,
+            "startMs": 210600,
+            "endMs": 210900
+          },
+          {
+            "charStart": 11,
+            "charEnd": 15,
+            "startMs": 210960,
+            "endMs": 211140
+          },
+          {
+            "charStart": 16,
+            "charEnd": 19,
+            "startMs": 211220,
+            "endMs": 211280
+          },
+          {
+            "charStart": 20,
+            "charEnd": 30,
+            "startMs": 211400,
+            "endMs": 212080
+          },
+          {
+            "charStart": 31,
+            "charEnd": 34,
+            "startMs": 212760,
+            "endMs": 212860
+          },
+          {
+            "charStart": 35,
+            "charEnd": 41,
+            "startMs": 213040,
+            "endMs": 213420
+          },
+          {
+            "charStart": 42,
+            "charEnd": 46,
+            "startMs": 213540,
+            "endMs": 213700
+          },
+          {
+            "charStart": 47,
+            "charEnd": 48,
+            "startMs": 213800,
+            "endMs": 213801
+          },
+          {
+            "charStart": 49,
+            "charEnd": 53,
+            "startMs": 213900,
+            "endMs": 214220
+          },
+          {
+            "charStart": 54,
+            "charEnd": 56,
+            "startMs": 215380,
+            "endMs": 215440
+          },
+          {
+            "charStart": 57,
+            "charEnd": 62,
+            "startMs": 215540,
+            "endMs": 215680
+          },
+          {
+            "charStart": 63,
+            "charEnd": 67,
+            "startMs": 215720,
+            "endMs": 215820
+          },
+          {
+            "charStart": 68,
+            "charEnd": 72,
+            "startMs": 215880,
+            "endMs": 216020
+          },
+          {
+            "charStart": 73,
+            "charEnd": 74,
+            "startMs": 216080,
+            "endMs": 216081
+          },
+          {
+            "charStart": 75,
+            "charEnd": 84,
+            "startMs": 216220,
+            "endMs": 216740
+          },
+          {
+            "charStart": 85,
+            "charEnd": 90,
+            "startMs": 216860,
+            "endMs": 217080
+          },
+          {
+            "charStart": 91,
+            "charEnd": 93,
+            "startMs": 217200,
+            "endMs": 217260
+          },
+          {
+            "charStart": 94,
+            "charEnd": 98,
+            "startMs": 217380,
+            "endMs": 217700
+          },
+          {
+            "charStart": 99,
+            "charEnd": 102,
+            "startMs": 217760,
+            "endMs": 217900
+          },
+          {
+            "charStart": 103,
+            "charEnd": 105,
+            "startMs": 218880,
+            "endMs": 219060
+          },
+          {
+            "charStart": 106,
+            "charEnd": 108,
+            "startMs": 219340,
+            "endMs": 219400
+          },
+          {
+            "charStart": 109,
+            "charEnd": 112,
+            "startMs": 219500,
+            "endMs": 219620
+          },
+          {
+            "charStart": 113,
+            "charEnd": 116,
+            "startMs": 219760,
+            "endMs": 219980
+          },
+          {
+            "charStart": 117,
+            "charEnd": 120,
+            "startMs": 220120,
+            "endMs": 220460
+          },
+          {
+            "charStart": 121,
+            "charEnd": 123,
+            "startMs": 220660,
+            "endMs": 220760
+          },
+          {
+            "charStart": 124,
+            "charEnd": 128,
+            "startMs": 220940,
+            "endMs": 221140
+          },
+          {
+            "charStart": 129,
+            "charEnd": 134,
+            "startMs": 221320,
+            "endMs": 221780
+          },
+          {
+            "charStart": 135,
+            "charEnd": 137,
+            "startMs": 222000,
+            "endMs": 222100
+          },
+          {
+            "charStart": 138,
+            "charEnd": 141,
+            "startMs": 222180,
+            "endMs": 222320
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-18",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Mr. McGregor was quite sure that Peter was somewhere in the tool-shed, perhaps hidden underneath a flower-pot. He began to turn them over carefully, looking under each."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Mr. McGregor was quite sure that Peter was somewhere in the tool-shed, perhaps hidden underneath a flower-pot. He began to turn them over carefully, looking under each.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter39.png",
+          "alt": "Mr. McGregor searching beneath flowerpots."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 223500,
+        "endMs": 236520,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 223600,
+            "endMs": 223920
+          },
+          {
+            "charStart": 4,
+            "charEnd": 12,
+            "startMs": 224000,
+            "endMs": 224580
+          },
+          {
+            "charStart": 13,
+            "charEnd": 16,
+            "startMs": 224680,
+            "endMs": 224820
+          },
+          {
+            "charStart": 17,
+            "charEnd": 22,
+            "startMs": 224920,
+            "endMs": 225320
+          },
+          {
+            "charStart": 23,
+            "charEnd": 27,
+            "startMs": 225440,
+            "endMs": 225720
+          },
+          {
+            "charStart": 28,
+            "charEnd": 32,
+            "startMs": 225840,
+            "endMs": 225980
+          },
+          {
+            "charStart": 33,
+            "charEnd": 38,
+            "startMs": 226120,
+            "endMs": 226400
+          },
+          {
+            "charStart": 39,
+            "charEnd": 42,
+            "startMs": 226480,
+            "endMs": 226620
+          },
+          {
+            "charStart": 43,
+            "charEnd": 52,
+            "startMs": 226740,
+            "endMs": 227160
+          },
+          {
+            "charStart": 53,
+            "charEnd": 55,
+            "startMs": 227220,
+            "endMs": 227260
+          },
+          {
+            "charStart": 56,
+            "charEnd": 59,
+            "startMs": 227320,
+            "endMs": 227380
+          },
+          {
+            "charStart": 60,
+            "charEnd": 70,
+            "startMs": 227460,
+            "endMs": 228060
+          },
+          {
+            "charStart": 71,
+            "charEnd": 78,
+            "startMs": 228760,
+            "endMs": 229260
+          },
+          {
+            "charStart": 79,
+            "charEnd": 85,
+            "startMs": 229360,
+            "endMs": 229580
+          },
+          {
+            "charStart": 86,
+            "charEnd": 96,
+            "startMs": 229680,
+            "endMs": 230140
+          },
+          {
+            "charStart": 97,
+            "charEnd": 98,
+            "startMs": 230220,
+            "endMs": 230221
+          },
+          {
+            "charStart": 99,
+            "charEnd": 110,
+            "startMs": 230280,
+            "endMs": 231000
+          },
+          {
+            "charStart": 111,
+            "charEnd": 113,
+            "startMs": 231980,
+            "endMs": 232000
+          },
+          {
+            "charStart": 114,
+            "charEnd": 119,
+            "startMs": 232140,
+            "endMs": 232520
+          },
+          {
+            "charStart": 120,
+            "charEnd": 122,
+            "startMs": 232660,
+            "endMs": 232700
+          },
+          {
+            "charStart": 123,
+            "charEnd": 127,
+            "startMs": 232840,
+            "endMs": 233080
+          },
+          {
+            "charStart": 128,
+            "charEnd": 132,
+            "startMs": 233160,
+            "endMs": 233300
+          },
+          {
+            "charStart": 133,
+            "charEnd": 137,
+            "startMs": 233400,
+            "endMs": 233620
+          },
+          {
+            "charStart": 138,
+            "charEnd": 148,
+            "startMs": 233740,
+            "endMs": 234240
+          },
+          {
+            "charStart": 149,
+            "charEnd": 156,
+            "startMs": 235060,
+            "endMs": 235400
+          },
+          {
+            "charStart": 157,
+            "charEnd": 162,
+            "startMs": 235680,
+            "endMs": 235940
+          },
+          {
+            "charStart": 163,
+            "charEnd": 168,
+            "startMs": 236160,
+            "endMs": 236420
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-19",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Presently Peter sneezed—'Kertyschoo!' Mr. McGregor was after him in no time."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Presently Peter sneezed—'Kertyschoo!' Mr. McGregor was after him in no time.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter40.png",
+          "alt": "Peter fleeing Mr. McGregor after sneezing."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 237660,
+        "endMs": 246320,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 9,
+            "startMs": 237760,
+            "endMs": 238380
+          },
+          {
+            "charStart": 10,
+            "charEnd": 15,
+            "startMs": 239100,
+            "endMs": 239480
+          },
+          {
+            "charStart": 16,
+            "charEnd": 23,
+            "startMs": 239660,
+            "endMs": 240940
+          },
+          {
+            "charStart": 24,
+            "charEnd": 37,
+            "startMs": 240980,
+            "endMs": 241660
+          },
+          {
+            "charStart": 38,
+            "charEnd": 41,
+            "startMs": 243200,
+            "endMs": 243500
+          },
+          {
+            "charStart": 42,
+            "charEnd": 50,
+            "startMs": 243560,
+            "endMs": 244060
+          },
+          {
+            "charStart": 51,
+            "charEnd": 54,
+            "startMs": 244140,
+            "endMs": 244280
+          },
+          {
+            "charStart": 55,
+            "charEnd": 60,
+            "startMs": 244500,
+            "endMs": 244760
+          },
+          {
+            "charStart": 61,
+            "charEnd": 64,
+            "startMs": 244840,
+            "endMs": 245000
+          },
+          {
+            "charStart": 65,
+            "charEnd": 67,
+            "startMs": 245220,
+            "endMs": 245300
+          },
+          {
+            "charStart": 68,
+            "charEnd": 70,
+            "startMs": 245560,
+            "endMs": 245640
+          },
+          {
+            "charStart": 71,
+            "charEnd": 76,
+            "startMs": 245820,
+            "endMs": 246220
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-20",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "And tried to put his foot upon Peter, who jumped out of a window, upsetting three plants. The window was too small for Mr. McGregor, and he was tired of running after Peter. He went back to his work."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "And tried to put his foot upon Peter, who jumped out of a window, upsetting three plants. The window was too small for Mr. McGregor, and he was tired of running after Peter. He went back to his work.",
+      "background": "paper",
+      "color": "ink",
+      "layout": "prose",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 246760,
+        "endMs": 263000,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 246860,
+            "endMs": 246960
+          },
+          {
+            "charStart": 4,
+            "charEnd": 9,
+            "startMs": 247200,
+            "endMs": 247600
+          },
+          {
+            "charStart": 10,
+            "charEnd": 12,
+            "startMs": 247660,
+            "endMs": 247700
+          },
+          {
+            "charStart": 13,
+            "charEnd": 16,
+            "startMs": 247800,
+            "endMs": 247920
+          },
+          {
+            "charStart": 17,
+            "charEnd": 20,
+            "startMs": 247960,
+            "endMs": 248060
+          },
+          {
+            "charStart": 21,
+            "charEnd": 25,
+            "startMs": 248200,
+            "endMs": 248380
+          },
+          {
+            "charStart": 26,
+            "charEnd": 30,
+            "startMs": 248540,
+            "endMs": 248860
+          },
+          {
+            "charStart": 31,
+            "charEnd": 37,
+            "startMs": 249000,
+            "endMs": 249300
+          },
+          {
+            "charStart": 38,
+            "charEnd": 41,
+            "startMs": 249880,
+            "endMs": 249940
+          },
+          {
+            "charStart": 42,
+            "charEnd": 48,
+            "startMs": 250260,
+            "endMs": 250580
+          },
+          {
+            "charStart": 49,
+            "charEnd": 52,
+            "startMs": 250780,
+            "endMs": 250920
+          },
+          {
+            "charStart": 53,
+            "charEnd": 55,
+            "startMs": 250980,
+            "endMs": 251040
+          },
+          {
+            "charStart": 56,
+            "charEnd": 57,
+            "startMs": 251100,
+            "endMs": 251101
+          },
+          {
+            "charStart": 58,
+            "charEnd": 65,
+            "startMs": 251200,
+            "endMs": 251520
+          },
+          {
+            "charStart": 66,
+            "charEnd": 75,
+            "startMs": 252060,
+            "endMs": 252640
+          },
+          {
+            "charStart": 76,
+            "charEnd": 81,
+            "startMs": 252860,
+            "endMs": 253160
+          },
+          {
+            "charStart": 82,
+            "charEnd": 89,
+            "startMs": 253360,
+            "endMs": 253860
+          },
+          {
+            "charStart": 90,
+            "charEnd": 93,
+            "startMs": 254840,
+            "endMs": 254900
+          },
+          {
+            "charStart": 94,
+            "charEnd": 100,
+            "startMs": 254980,
+            "endMs": 255300
+          },
+          {
+            "charStart": 101,
+            "charEnd": 104,
+            "startMs": 255480,
+            "endMs": 255640
+          },
+          {
+            "charStart": 105,
+            "charEnd": 108,
+            "startMs": 255760,
+            "endMs": 255900
+          },
+          {
+            "charStart": 109,
+            "charEnd": 114,
+            "startMs": 256060,
+            "endMs": 256399
+          },
+          {
+            "charStart": 115,
+            "charEnd": 118,
+            "startMs": 256480,
+            "endMs": 256600
+          },
+          {
+            "charStart": 119,
+            "charEnd": 122,
+            "startMs": 256680,
+            "endMs": 256940
+          },
+          {
+            "charStart": 123,
+            "charEnd": 132,
+            "startMs": 257000,
+            "endMs": 257500
+          },
+          {
+            "charStart": 133,
+            "charEnd": 136,
+            "startMs": 258040,
+            "endMs": 258120
+          },
+          {
+            "charStart": 137,
+            "charEnd": 139,
+            "startMs": 258220,
+            "endMs": 258279
+          },
+          {
+            "charStart": 140,
+            "charEnd": 143,
+            "startMs": 258399,
+            "endMs": 258540
+          },
+          {
+            "charStart": 144,
+            "charEnd": 149,
+            "startMs": 258680,
+            "endMs": 259200
+          },
+          {
+            "charStart": 150,
+            "charEnd": 152,
+            "startMs": 259240,
+            "endMs": 259320
+          },
+          {
+            "charStart": 153,
+            "charEnd": 160,
+            "startMs": 259440,
+            "endMs": 259700
+          },
+          {
+            "charStart": 161,
+            "charEnd": 166,
+            "startMs": 259800,
+            "endMs": 260060
+          },
+          {
+            "charStart": 167,
+            "charEnd": 173,
+            "startMs": 260180,
+            "endMs": 260480
+          },
+          {
+            "charStart": 174,
+            "charEnd": 176,
+            "startMs": 261300,
+            "endMs": 261380
+          },
+          {
+            "charStart": 177,
+            "charEnd": 181,
+            "startMs": 261880,
+            "endMs": 262040
+          },
+          {
+            "charStart": 182,
+            "charEnd": 186,
+            "startMs": 262140,
+            "endMs": 262340
+          },
+          {
+            "charStart": 187,
+            "charEnd": 189,
+            "startMs": 262460,
+            "endMs": 262500
+          },
+          {
+            "charStart": 190,
+            "charEnd": 193,
+            "startMs": 262540,
+            "endMs": 262580
+          },
+          {
+            "charStart": 194,
+            "charEnd": 199,
+            "startMs": 262620,
+            "endMs": 262900
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-21",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Peter sat down to rest; he was out of breath and trembling with fright, and he had not the least idea which way to go. Also he was very damp with sitting in that can."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Peter sat down to rest; he was out of breath and trembling with fright, and he had not the least idea which way to go. Also he was very damp with sitting in that can.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter43.png",
+          "alt": "A damp and exhausted Peter resting."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 263780,
+        "endMs": 278180,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 5,
+            "startMs": 263880,
+            "endMs": 264280
+          },
+          {
+            "charStart": 6,
+            "charEnd": 9,
+            "startMs": 264460,
+            "endMs": 264640
+          },
+          {
+            "charStart": 10,
+            "charEnd": 14,
+            "startMs": 264740,
+            "endMs": 264920
+          },
+          {
+            "charStart": 15,
+            "charEnd": 17,
+            "startMs": 265020,
+            "endMs": 265060
+          },
+          {
+            "charStart": 18,
+            "charEnd": 23,
+            "startMs": 265200,
+            "endMs": 265560
+          },
+          {
+            "charStart": 24,
+            "charEnd": 26,
+            "startMs": 266200,
+            "endMs": 266240
+          },
+          {
+            "charStart": 27,
+            "charEnd": 30,
+            "startMs": 266340,
+            "endMs": 266460
+          },
+          {
+            "charStart": 31,
+            "charEnd": 34,
+            "startMs": 266720,
+            "endMs": 266880
+          },
+          {
+            "charStart": 35,
+            "charEnd": 37,
+            "startMs": 266940,
+            "endMs": 266980
+          },
+          {
+            "charStart": 38,
+            "charEnd": 44,
+            "startMs": 267080,
+            "endMs": 267380
+          },
+          {
+            "charStart": 45,
+            "charEnd": 48,
+            "startMs": 267480,
+            "endMs": 267560
+          },
+          {
+            "charStart": 49,
+            "charEnd": 58,
+            "startMs": 267700,
+            "endMs": 268300
+          },
+          {
+            "charStart": 59,
+            "charEnd": 63,
+            "startMs": 268360,
+            "endMs": 268480
+          },
+          {
+            "charStart": 64,
+            "charEnd": 71,
+            "startMs": 268540,
+            "endMs": 268920
+          },
+          {
+            "charStart": 72,
+            "charEnd": 75,
+            "startMs": 269540,
+            "endMs": 269620
+          },
+          {
+            "charStart": 76,
+            "charEnd": 78,
+            "startMs": 269700,
+            "endMs": 269740
+          },
+          {
+            "charStart": 79,
+            "charEnd": 82,
+            "startMs": 269880,
+            "endMs": 270020
+          },
+          {
+            "charStart": 83,
+            "charEnd": 86,
+            "startMs": 270140,
+            "endMs": 270300
+          },
+          {
+            "charStart": 87,
+            "charEnd": 90,
+            "startMs": 270400,
+            "endMs": 270460
+          },
+          {
+            "charStart": 91,
+            "charEnd": 96,
+            "startMs": 270740,
+            "endMs": 271100
+          },
+          {
+            "charStart": 97,
+            "charEnd": 101,
+            "startMs": 271520,
+            "endMs": 271880
+          },
+          {
+            "charStart": 102,
+            "charEnd": 107,
+            "startMs": 272120,
+            "endMs": 272320
+          },
+          {
+            "charStart": 108,
+            "charEnd": 111,
+            "startMs": 272440,
+            "endMs": 272580
+          },
+          {
+            "charStart": 112,
+            "charEnd": 114,
+            "startMs": 272700,
+            "endMs": 272760
+          },
+          {
+            "charStart": 115,
+            "charEnd": 118,
+            "startMs": 272860,
+            "endMs": 272940
+          },
+          {
+            "charStart": 119,
+            "charEnd": 123,
+            "startMs": 274280,
+            "endMs": 274600
+          },
+          {
+            "charStart": 124,
+            "charEnd": 126,
+            "startMs": 275240,
+            "endMs": 275300
+          },
+          {
+            "charStart": 127,
+            "charEnd": 130,
+            "startMs": 275400,
+            "endMs": 275540
+          },
+          {
+            "charStart": 131,
+            "charEnd": 135,
+            "startMs": 275780,
+            "endMs": 276060
+          },
+          {
+            "charStart": 136,
+            "charEnd": 140,
+            "startMs": 276240,
+            "endMs": 276600
+          },
+          {
+            "charStart": 141,
+            "charEnd": 145,
+            "startMs": 276740,
+            "endMs": 276860
+          },
+          {
+            "charStart": 146,
+            "charEnd": 153,
+            "startMs": 276980,
+            "endMs": 277260
+          },
+          {
+            "charStart": 154,
+            "charEnd": 156,
+            "startMs": 277320,
+            "endMs": 277360
+          },
+          {
+            "charStart": 157,
+            "charEnd": 161,
+            "startMs": 277420,
+            "endMs": 277600
+          },
+          {
+            "charStart": 162,
+            "charEnd": 166,
+            "startMs": 277720,
+            "endMs": 278080
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-22",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "After a time he began to wander about, going lippity—lippity—not very fast, and looking all round."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "After a time he began to wander about, going lippity—lippity—not very fast, and looking all round.",
+      "background": "paper",
+      "color": "ink",
+      "layout": "prose",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 279800,
+        "endMs": 289760,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 5,
+            "startMs": 279900,
+            "endMs": 280140
+          },
+          {
+            "charStart": 6,
+            "charEnd": 7,
+            "startMs": 280240,
+            "endMs": 280241
+          },
+          {
+            "charStart": 8,
+            "charEnd": 12,
+            "startMs": 280340,
+            "endMs": 280720
+          },
+          {
+            "charStart": 13,
+            "charEnd": 15,
+            "startMs": 280820,
+            "endMs": 280860
+          },
+          {
+            "charStart": 16,
+            "charEnd": 21,
+            "startMs": 280920,
+            "endMs": 281260
+          },
+          {
+            "charStart": 22,
+            "charEnd": 24,
+            "startMs": 281360,
+            "endMs": 281400
+          },
+          {
+            "charStart": 25,
+            "charEnd": 31,
+            "startMs": 281520,
+            "endMs": 281880
+          },
+          {
+            "charStart": 32,
+            "charEnd": 38,
+            "startMs": 281980,
+            "endMs": 282380
+          },
+          {
+            "charStart": 39,
+            "charEnd": 44,
+            "startMs": 283140,
+            "endMs": 283420
+          },
+          {
+            "charStart": 45,
+            "charEnd": 52,
+            "startMs": 283700,
+            "endMs": 284100
+          },
+          {
+            "charStart": 53,
+            "charEnd": 60,
+            "startMs": 284760,
+            "endMs": 285160
+          },
+          {
+            "charStart": 61,
+            "charEnd": 64,
+            "startMs": 286200,
+            "endMs": 286400
+          },
+          {
+            "charStart": 65,
+            "charEnd": 69,
+            "startMs": 286500,
+            "endMs": 286760
+          },
+          {
+            "charStart": 70,
+            "charEnd": 75,
+            "startMs": 286920,
+            "endMs": 287400
+          },
+          {
+            "charStart": 76,
+            "charEnd": 79,
+            "startMs": 288100,
+            "endMs": 288200
+          },
+          {
+            "charStart": 80,
+            "charEnd": 87,
+            "startMs": 288280,
+            "endMs": 288640
+          },
+          {
+            "charStart": 88,
+            "charEnd": 91,
+            "startMs": 288860,
+            "endMs": 289020
+          },
+          {
+            "charStart": 92,
+            "charEnd": 98,
+            "startMs": 289220,
+            "endMs": 289660
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-23",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "He found a door in a wall; but it was locked, and there was no room for a fat little rabbit to squeeze underneath."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "He found a door in a wall; but it was locked, and there was no room for a fat little rabbit to squeeze underneath.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter44.png",
+          "alt": "An old mouse carrying peas and beans."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 290760,
+        "endMs": 300020,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 2,
+            "startMs": 290860,
+            "endMs": 290900
+          },
+          {
+            "charStart": 3,
+            "charEnd": 8,
+            "startMs": 291040,
+            "endMs": 291420
+          },
+          {
+            "charStart": 9,
+            "charEnd": 10,
+            "startMs": 291520,
+            "endMs": 291521
+          },
+          {
+            "charStart": 11,
+            "charEnd": 15,
+            "startMs": 291700,
+            "endMs": 292000
+          },
+          {
+            "charStart": 16,
+            "charEnd": 18,
+            "startMs": 292300,
+            "endMs": 292360
+          },
+          {
+            "charStart": 19,
+            "charEnd": 20,
+            "startMs": 292420,
+            "endMs": 292421
+          },
+          {
+            "charStart": 21,
+            "charEnd": 26,
+            "startMs": 292540,
+            "endMs": 292880
+          },
+          {
+            "charStart": 27,
+            "charEnd": 30,
+            "startMs": 294160,
+            "endMs": 294300
+          },
+          {
+            "charStart": 31,
+            "charEnd": 33,
+            "startMs": 294380,
+            "endMs": 294440
+          },
+          {
+            "charStart": 34,
+            "charEnd": 37,
+            "startMs": 294500,
+            "endMs": 294620
+          },
+          {
+            "charStart": 38,
+            "charEnd": 45,
+            "startMs": 294740,
+            "endMs": 295100
+          },
+          {
+            "charStart": 46,
+            "charEnd": 49,
+            "startMs": 295580,
+            "endMs": 295680
+          },
+          {
+            "charStart": 50,
+            "charEnd": 55,
+            "startMs": 295740,
+            "endMs": 295860
+          },
+          {
+            "charStart": 56,
+            "charEnd": 59,
+            "startMs": 295900,
+            "endMs": 296020
+          },
+          {
+            "charStart": 60,
+            "charEnd": 62,
+            "startMs": 296160,
+            "endMs": 296240
+          },
+          {
+            "charStart": 63,
+            "charEnd": 67,
+            "startMs": 296540,
+            "endMs": 296820
+          },
+          {
+            "charStart": 68,
+            "charEnd": 71,
+            "startMs": 296960,
+            "endMs": 297080
+          },
+          {
+            "charStart": 72,
+            "charEnd": 73,
+            "startMs": 297160,
+            "endMs": 297161
+          },
+          {
+            "charStart": 74,
+            "charEnd": 77,
+            "startMs": 297340,
+            "endMs": 297580
+          },
+          {
+            "charStart": 78,
+            "charEnd": 84,
+            "startMs": 297700,
+            "endMs": 297920
+          },
+          {
+            "charStart": 85,
+            "charEnd": 91,
+            "startMs": 298060,
+            "endMs": 298400
+          },
+          {
+            "charStart": 92,
+            "charEnd": 94,
+            "startMs": 298580,
+            "endMs": 298640
+          },
+          {
+            "charStart": 95,
+            "charEnd": 102,
+            "startMs": 298760,
+            "endMs": 299240
+          },
+          {
+            "charStart": 103,
+            "charEnd": 114,
+            "startMs": 299340,
+            "endMs": 299920
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-24",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "An old mouse was running in and out over the stone doorstep, carrying peas and beans to her family in the wood. Peter asked her the way to the gate, but she had such a large pea in her mouth that she could not answer. She only shook her head at him. Peter began to cry."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "An old mouse was running in and out over the stone doorstep, carrying peas and beans to her family in the wood. Peter asked her the way to the gate, but she had such a large pea in her mouth that she could not answer. She only shook her head at him. Peter began to cry.",
+      "background": "paper",
+      "color": "ink",
+      "layout": "prose",
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "audio": {
+        "trackId": "story",
+        "startMs": 300800,
+        "endMs": 321100,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 2,
+            "startMs": 300900,
+            "endMs": 300980
+          },
+          {
+            "charStart": 3,
+            "charEnd": 6,
+            "startMs": 301220,
+            "endMs": 301420
+          },
+          {
+            "charStart": 7,
+            "charEnd": 12,
+            "startMs": 301500,
+            "endMs": 301880
+          },
+          {
+            "charStart": 13,
+            "charEnd": 16,
+            "startMs": 301960,
+            "endMs": 302080
+          },
+          {
+            "charStart": 17,
+            "charEnd": 24,
+            "startMs": 302180,
+            "endMs": 302440
+          },
+          {
+            "charStart": 25,
+            "charEnd": 27,
+            "startMs": 302620,
+            "endMs": 302700
+          },
+          {
+            "charStart": 28,
+            "charEnd": 31,
+            "startMs": 302780,
+            "endMs": 302880
+          },
+          {
+            "charStart": 32,
+            "charEnd": 35,
+            "startMs": 303000,
+            "endMs": 303160
+          },
+          {
+            "charStart": 36,
+            "charEnd": 40,
+            "startMs": 303380,
+            "endMs": 303560
+          },
+          {
+            "charStart": 41,
+            "charEnd": 44,
+            "startMs": 303640,
+            "endMs": 303700
+          },
+          {
+            "charStart": 45,
+            "charEnd": 50,
+            "startMs": 303820,
+            "endMs": 304220
+          },
+          {
+            "charStart": 51,
+            "charEnd": 60,
+            "startMs": 304340,
+            "endMs": 304880
+          },
+          {
+            "charStart": 61,
+            "charEnd": 69,
+            "startMs": 305560,
+            "endMs": 305980
+          },
+          {
+            "charStart": 70,
+            "charEnd": 74,
+            "startMs": 306120,
+            "endMs": 306560
+          },
+          {
+            "charStart": 75,
+            "charEnd": 78,
+            "startMs": 306640,
+            "endMs": 306720
+          },
+          {
+            "charStart": 79,
+            "charEnd": 84,
+            "startMs": 306800,
+            "endMs": 307200
+          },
+          {
+            "charStart": 85,
+            "charEnd": 87,
+            "startMs": 307300,
+            "endMs": 307340
+          },
+          {
+            "charStart": 88,
+            "charEnd": 91,
+            "startMs": 307460,
+            "endMs": 307560
+          },
+          {
+            "charStart": 92,
+            "charEnd": 98,
+            "startMs": 307660,
+            "endMs": 308020
+          },
+          {
+            "charStart": 99,
+            "charEnd": 101,
+            "startMs": 308120,
+            "endMs": 308160
+          },
+          {
+            "charStart": 102,
+            "charEnd": 105,
+            "startMs": 308220,
+            "endMs": 308280
+          },
+          {
+            "charStart": 106,
+            "charEnd": 111,
+            "startMs": 308340,
+            "endMs": 308600
+          },
+          {
+            "charStart": 112,
+            "charEnd": 117,
+            "startMs": 309520,
+            "endMs": 309820
+          },
+          {
+            "charStart": 118,
+            "charEnd": 123,
+            "startMs": 310060,
+            "endMs": 310320
+          },
+          {
+            "charStart": 124,
+            "charEnd": 127,
+            "startMs": 310360,
+            "endMs": 310420
+          },
+          {
+            "charStart": 128,
+            "charEnd": 131,
+            "startMs": 310500,
+            "endMs": 310560
+          },
+          {
+            "charStart": 132,
+            "charEnd": 135,
+            "startMs": 310640,
+            "endMs": 310780
+          },
+          {
+            "charStart": 136,
+            "charEnd": 138,
+            "startMs": 310880,
+            "endMs": 310920
+          },
+          {
+            "charStart": 139,
+            "charEnd": 142,
+            "startMs": 311000,
+            "endMs": 311060
+          },
+          {
+            "charStart": 143,
+            "charEnd": 148,
+            "startMs": 311140,
+            "endMs": 311500
+          },
+          {
+            "charStart": 149,
+            "charEnd": 152,
+            "startMs": 312260,
+            "endMs": 312360
+          },
+          {
+            "charStart": 153,
+            "charEnd": 156,
+            "startMs": 312440,
+            "endMs": 312520
+          },
+          {
+            "charStart": 157,
+            "charEnd": 160,
+            "startMs": 312660,
+            "endMs": 312800
+          },
+          {
+            "charStart": 161,
+            "charEnd": 165,
+            "startMs": 312960,
+            "endMs": 313200
+          },
+          {
+            "charStart": 166,
+            "charEnd": 167,
+            "startMs": 313280,
+            "endMs": 313281
+          },
+          {
+            "charStart": 168,
+            "charEnd": 173,
+            "startMs": 313420,
+            "endMs": 313720
+          },
+          {
+            "charStart": 174,
+            "charEnd": 177,
+            "startMs": 313840,
+            "endMs": 314000
+          },
+          {
+            "charStart": 178,
+            "charEnd": 180,
+            "startMs": 314080,
+            "endMs": 314140
+          },
+          {
+            "charStart": 181,
+            "charEnd": 184,
+            "startMs": 314240,
+            "endMs": 314340
+          },
+          {
+            "charStart": 185,
+            "charEnd": 190,
+            "startMs": 314420,
+            "endMs": 314720
+          },
+          {
+            "charStart": 191,
+            "charEnd": 195,
+            "startMs": 314800,
+            "endMs": 314900
+          },
+          {
+            "charStart": 196,
+            "charEnd": 199,
+            "startMs": 314980,
+            "endMs": 315060
+          },
+          {
+            "charStart": 200,
+            "charEnd": 205,
+            "startMs": 315160,
+            "endMs": 315320
+          },
+          {
+            "charStart": 206,
+            "charEnd": 209,
+            "startMs": 315380,
+            "endMs": 315520
+          },
+          {
+            "charStart": 210,
+            "charEnd": 217,
+            "startMs": 315640,
+            "endMs": 316000
+          },
+          {
+            "charStart": 218,
+            "charEnd": 221,
+            "startMs": 316840,
+            "endMs": 316920
+          },
+          {
+            "charStart": 222,
+            "charEnd": 226,
+            "startMs": 317140,
+            "endMs": 317440
+          },
+          {
+            "charStart": 227,
+            "charEnd": 232,
+            "startMs": 317620,
+            "endMs": 317780
+          },
+          {
+            "charStart": 233,
+            "charEnd": 236,
+            "startMs": 317860,
+            "endMs": 317920
+          },
+          {
+            "charStart": 237,
+            "charEnd": 241,
+            "startMs": 318020,
+            "endMs": 318180
+          },
+          {
+            "charStart": 242,
+            "charEnd": 244,
+            "startMs": 318260,
+            "endMs": 318320
+          },
+          {
+            "charStart": 245,
+            "charEnd": 249,
+            "startMs": 318400,
+            "endMs": 318540
+          },
+          {
+            "charStart": 250,
+            "charEnd": 255,
+            "startMs": 319600,
+            "endMs": 319900
+          },
+          {
+            "charStart": 256,
+            "charEnd": 261,
+            "startMs": 320080,
+            "endMs": 320400
+          },
+          {
+            "charStart": 262,
+            "charEnd": 264,
+            "startMs": 320480,
+            "endMs": 320520
+          },
+          {
+            "charStart": 265,
+            "charEnd": 269,
+            "startMs": 320620,
+            "endMs": 321000
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-25",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Then he tried to find his way straight across the garden, but he became more and more puzzled. Presently, he came to a pond where Mr. McGregor filled his water-cans. A white cat was staring at some gold-fish, she sat very, very still, but now and then the tip of her tail twitched as if it were alive. Peter thought it best to go away without speaking to her; he had heard about cats from his cousin, little Benjamin Bunny."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Then he tried to find his way straight across the garden, but he became more and more puzzled. Presently, he came to a pond where Mr. McGregor filled his water-cans. A white cat was staring at some gold-fish, she sat very, very still, but now and then the tip of her tail twitched as if it were alive. Peter thought it best to go away without speaking to her; he had heard about cats from his cousin, little Benjamin Bunny.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter47.png",
+          "alt": "A white cat watching goldfish beside the pond."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "audio": {
+        "trackId": "story",
+        "startMs": 322540,
+        "endMs": 357680,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 4,
+            "startMs": 322640,
+            "endMs": 322900
+          },
+          {
+            "charStart": 5,
+            "charEnd": 7,
+            "startMs": 323100,
+            "endMs": 323140
+          },
+          {
+            "charStart": 8,
+            "charEnd": 13,
+            "startMs": 323260,
+            "endMs": 323520
+          },
+          {
+            "charStart": 14,
+            "charEnd": 16,
+            "startMs": 323580,
+            "endMs": 323600
+          },
+          {
+            "charStart": 17,
+            "charEnd": 21,
+            "startMs": 323680,
+            "endMs": 323960
+          },
+          {
+            "charStart": 22,
+            "charEnd": 25,
+            "startMs": 324020,
+            "endMs": 324140
+          },
+          {
+            "charStart": 26,
+            "charEnd": 29,
+            "startMs": 324240,
+            "endMs": 324420
+          },
+          {
+            "charStart": 30,
+            "charEnd": 38,
+            "startMs": 324580,
+            "endMs": 324840
+          },
+          {
+            "charStart": 39,
+            "charEnd": 45,
+            "startMs": 324900,
+            "endMs": 325220
+          },
+          {
+            "charStart": 46,
+            "charEnd": 49,
+            "startMs": 325300,
+            "endMs": 325360
+          },
+          {
+            "charStart": 50,
+            "charEnd": 57,
+            "startMs": 325420,
+            "endMs": 325780
+          },
+          {
+            "charStart": 58,
+            "charEnd": 61,
+            "startMs": 326700,
+            "endMs": 326840
+          },
+          {
+            "charStart": 62,
+            "charEnd": 64,
+            "startMs": 326920,
+            "endMs": 326960
+          },
+          {
+            "charStart": 65,
+            "charEnd": 71,
+            "startMs": 327080,
+            "endMs": 327460
+          },
+          {
+            "charStart": 72,
+            "charEnd": 76,
+            "startMs": 327540,
+            "endMs": 327760
+          },
+          {
+            "charStart": 77,
+            "charEnd": 80,
+            "startMs": 327820,
+            "endMs": 327900
+          },
+          {
+            "charStart": 81,
+            "charEnd": 85,
+            "startMs": 327960,
+            "endMs": 328100
+          },
+          {
+            "charStart": 86,
+            "charEnd": 94,
+            "startMs": 328180,
+            "endMs": 328660
+          },
+          {
+            "charStart": 95,
+            "charEnd": 105,
+            "startMs": 329520,
+            "endMs": 330060
+          },
+          {
+            "charStart": 106,
+            "charEnd": 108,
+            "startMs": 330240,
+            "endMs": 330260
+          },
+          {
+            "charStart": 109,
+            "charEnd": 113,
+            "startMs": 330380,
+            "endMs": 330620
+          },
+          {
+            "charStart": 114,
+            "charEnd": 116,
+            "startMs": 330680,
+            "endMs": 330720
+          },
+          {
+            "charStart": 117,
+            "charEnd": 118,
+            "startMs": 330840,
+            "endMs": 330841
+          },
+          {
+            "charStart": 119,
+            "charEnd": 123,
+            "startMs": 330960,
+            "endMs": 331360
+          },
+          {
+            "charStart": 124,
+            "charEnd": 129,
+            "startMs": 331480,
+            "endMs": 331620
+          },
+          {
+            "charStart": 130,
+            "charEnd": 133,
+            "startMs": 331700,
+            "endMs": 331960
+          },
+          {
+            "charStart": 134,
+            "charEnd": 142,
+            "startMs": 332000,
+            "endMs": 332480
+          },
+          {
+            "charStart": 143,
+            "charEnd": 149,
+            "startMs": 332600,
+            "endMs": 332860
+          },
+          {
+            "charStart": 150,
+            "charEnd": 153,
+            "startMs": 332920,
+            "endMs": 333040
+          },
+          {
+            "charStart": 154,
+            "charEnd": 165,
+            "startMs": 333120,
+            "endMs": 333900
+          },
+          {
+            "charStart": 166,
+            "charEnd": 167,
+            "startMs": 334860,
+            "endMs": 334861
+          },
+          {
+            "charStart": 168,
+            "charEnd": 173,
+            "startMs": 335000,
+            "endMs": 335260
+          },
+          {
+            "charStart": 174,
+            "charEnd": 177,
+            "startMs": 335380,
+            "endMs": 335720
+          },
+          {
+            "charStart": 178,
+            "charEnd": 181,
+            "startMs": 335800,
+            "endMs": 336040
+          },
+          {
+            "charStart": 182,
+            "charEnd": 189,
+            "startMs": 336480,
+            "endMs": 336960
+          },
+          {
+            "charStart": 190,
+            "charEnd": 192,
+            "startMs": 337200,
+            "endMs": 337280
+          },
+          {
+            "charStart": 193,
+            "charEnd": 197,
+            "startMs": 337360,
+            "endMs": 337540
+          },
+          {
+            "charStart": 198,
+            "charEnd": 208,
+            "startMs": 337620,
+            "endMs": 338280
+          },
+          {
+            "charStart": 209,
+            "charEnd": 212,
+            "startMs": 339200,
+            "endMs": 339280
+          },
+          {
+            "charStart": 213,
+            "charEnd": 216,
+            "startMs": 339480,
+            "endMs": 339760
+          },
+          {
+            "charStart": 217,
+            "charEnd": 222,
+            "startMs": 339920,
+            "endMs": 340240
+          },
+          {
+            "charStart": 223,
+            "charEnd": 227,
+            "startMs": 340520,
+            "endMs": 340840
+          },
+          {
+            "charStart": 228,
+            "charEnd": 234,
+            "startMs": 341080,
+            "endMs": 341440
+          },
+          {
+            "charStart": 235,
+            "charEnd": 238,
+            "startMs": 342460,
+            "endMs": 342580
+          },
+          {
+            "charStart": 239,
+            "charEnd": 242,
+            "startMs": 342720,
+            "endMs": 342880
+          },
+          {
+            "charStart": 243,
+            "charEnd": 246,
+            "startMs": 342960,
+            "endMs": 343040
+          },
+          {
+            "charStart": 247,
+            "charEnd": 251,
+            "startMs": 343100,
+            "endMs": 343380
+          },
+          {
+            "charStart": 252,
+            "charEnd": 255,
+            "startMs": 343620,
+            "endMs": 343680
+          },
+          {
+            "charStart": 256,
+            "charEnd": 259,
+            "startMs": 343820,
+            "endMs": 343960
+          },
+          {
+            "charStart": 260,
+            "charEnd": 262,
+            "startMs": 344040,
+            "endMs": 344100
+          },
+          {
+            "charStart": 263,
+            "charEnd": 266,
+            "startMs": 344180,
+            "endMs": 344280
+          },
+          {
+            "charStart": 267,
+            "charEnd": 271,
+            "startMs": 344380,
+            "endMs": 344620
+          },
+          {
+            "charStart": 272,
+            "charEnd": 280,
+            "startMs": 344760,
+            "endMs": 345260
+          },
+          {
+            "charStart": 281,
+            "charEnd": 283,
+            "startMs": 346040,
+            "endMs": 346140
+          },
+          {
+            "charStart": 284,
+            "charEnd": 286,
+            "startMs": 346340,
+            "endMs": 346460
+          },
+          {
+            "charStart": 287,
+            "charEnd": 289,
+            "startMs": 346680,
+            "endMs": 346720
+          },
+          {
+            "charStart": 290,
+            "charEnd": 294,
+            "startMs": 346800,
+            "endMs": 346920
+          },
+          {
+            "charStart": 295,
+            "charEnd": 301,
+            "startMs": 346980,
+            "endMs": 347540
+          },
+          {
+            "charStart": 302,
+            "charEnd": 307,
+            "startMs": 348520,
+            "endMs": 348820
+          },
+          {
+            "charStart": 308,
+            "charEnd": 315,
+            "startMs": 348940,
+            "endMs": 349160
+          },
+          {
+            "charStart": 316,
+            "charEnd": 318,
+            "startMs": 349220,
+            "endMs": 349280
+          },
+          {
+            "charStart": 319,
+            "charEnd": 323,
+            "startMs": 349400,
+            "endMs": 349680
+          },
+          {
+            "charStart": 324,
+            "charEnd": 326,
+            "startMs": 349760,
+            "endMs": 349800
+          },
+          {
+            "charStart": 327,
+            "charEnd": 329,
+            "startMs": 349880,
+            "endMs": 349940
+          },
+          {
+            "charStart": 330,
+            "charEnd": 334,
+            "startMs": 350100,
+            "endMs": 350460
+          },
+          {
+            "charStart": 335,
+            "charEnd": 342,
+            "startMs": 350620,
+            "endMs": 350960
+          },
+          {
+            "charStart": 343,
+            "charEnd": 351,
+            "startMs": 351060,
+            "endMs": 351480
+          },
+          {
+            "charStart": 352,
+            "charEnd": 354,
+            "startMs": 351560,
+            "endMs": 351600
+          },
+          {
+            "charStart": 355,
+            "charEnd": 359,
+            "startMs": 351720,
+            "endMs": 351880
+          },
+          {
+            "charStart": 360,
+            "charEnd": 362,
+            "startMs": 352960,
+            "endMs": 353020
+          },
+          {
+            "charStart": 363,
+            "charEnd": 366,
+            "startMs": 353200,
+            "endMs": 353380
+          },
+          {
+            "charStart": 367,
+            "charEnd": 372,
+            "startMs": 353480,
+            "endMs": 353720
+          },
+          {
+            "charStart": 373,
+            "charEnd": 378,
+            "startMs": 353780,
+            "endMs": 354040
+          },
+          {
+            "charStart": 379,
+            "charEnd": 383,
+            "startMs": 354140,
+            "endMs": 354600
+          },
+          {
+            "charStart": 384,
+            "charEnd": 388,
+            "startMs": 355160,
+            "endMs": 355300
+          },
+          {
+            "charStart": 389,
+            "charEnd": 392,
+            "startMs": 355400,
+            "endMs": 355560
+          },
+          {
+            "charStart": 393,
+            "charEnd": 400,
+            "startMs": 355680,
+            "endMs": 356040
+          },
+          {
+            "charStart": 401,
+            "charEnd": 407,
+            "startMs": 356340,
+            "endMs": 356560
+          },
+          {
+            "charStart": 408,
+            "charEnd": 416,
+            "startMs": 356700,
+            "endMs": 357180
+          },
+          {
+            "charStart": 417,
+            "charEnd": 423,
+            "startMs": 357300,
+            "endMs": 357580
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-26",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "He went back towards the tool-shed, but suddenly, quite close to him, he heard the noise of a hoe—scr-r-ritch, scratch, scratch, scritch. Peter scuttered underneath the bushes. But presently, as nothing happened, he came out, and climbed upon a wheelbarrow and peeped over. The first thing he saw was Mr. McGregor hoeing onions. His back was turned towards Peter, and beyond him was the gate!"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "He went back towards the tool-shed, but suddenly, quite close to him, he heard the noise of a hoe—scr-r-ritch, scratch, scratch, scritch. Peter scuttered underneath the bushes. But presently, as nothing happened, he came out, and climbed upon a wheelbarrow and peeped over. The first thing he saw was Mr. McGregor hoeing onions. His back was turned towards Peter, and beyond him was the gate!",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter48.png",
+          "alt": "Peter peeping over a wheelbarrow toward the gate."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "audio": {
+        "trackId": "story",
+        "startMs": 358420,
+        "endMs": 396640,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 2,
+            "startMs": 358520,
+            "endMs": 358540
+          },
+          {
+            "charStart": 3,
+            "charEnd": 7,
+            "startMs": 358640,
+            "endMs": 358800
+          },
+          {
+            "charStart": 8,
+            "charEnd": 12,
+            "startMs": 358900,
+            "endMs": 359140
+          },
+          {
+            "charStart": 13,
+            "charEnd": 20,
+            "startMs": 359240,
+            "endMs": 359540
+          },
+          {
+            "charStart": 21,
+            "charEnd": 24,
+            "startMs": 359600,
+            "endMs": 359640
+          },
+          {
+            "charStart": 25,
+            "charEnd": 35,
+            "startMs": 359740,
+            "endMs": 360360
+          },
+          {
+            "charStart": 36,
+            "charEnd": 39,
+            "startMs": 361100,
+            "endMs": 361240
+          },
+          {
+            "charStart": 40,
+            "charEnd": 49,
+            "startMs": 361360,
+            "endMs": 361780
+          },
+          {
+            "charStart": 50,
+            "charEnd": 55,
+            "startMs": 362560,
+            "endMs": 362880
+          },
+          {
+            "charStart": 56,
+            "charEnd": 61,
+            "startMs": 362960,
+            "endMs": 363300
+          },
+          {
+            "charStart": 62,
+            "charEnd": 64,
+            "startMs": 363360,
+            "endMs": 363400
+          },
+          {
+            "charStart": 65,
+            "charEnd": 69,
+            "startMs": 363500,
+            "endMs": 363680
+          },
+          {
+            "charStart": 70,
+            "charEnd": 72,
+            "startMs": 364320,
+            "endMs": 364360
+          },
+          {
+            "charStart": 73,
+            "charEnd": 78,
+            "startMs": 364580,
+            "endMs": 364880
+          },
+          {
+            "charStart": 79,
+            "charEnd": 82,
+            "startMs": 364980,
+            "endMs": 365060
+          },
+          {
+            "charStart": 83,
+            "charEnd": 88,
+            "startMs": 365180,
+            "endMs": 365580
+          },
+          {
+            "charStart": 89,
+            "charEnd": 91,
+            "startMs": 365640,
+            "endMs": 365720
+          },
+          {
+            "charStart": 92,
+            "charEnd": 93,
+            "startMs": 365800,
+            "endMs": 365801
+          },
+          {
+            "charStart": 94,
+            "charEnd": 97,
+            "startMs": 365920,
+            "endMs": 366280
+          },
+          {
+            "charStart": 98,
+            "charEnd": 110,
+            "startMs": 367480,
+            "endMs": 368680
+          },
+          {
+            "charStart": 111,
+            "charEnd": 119,
+            "startMs": 369640,
+            "endMs": 370060
+          },
+          {
+            "charStart": 120,
+            "charEnd": 128,
+            "startMs": 370140,
+            "endMs": 370720
+          },
+          {
+            "charStart": 129,
+            "charEnd": 137,
+            "startMs": 371260,
+            "endMs": 372360
+          },
+          {
+            "charStart": 138,
+            "charEnd": 143,
+            "startMs": 373380,
+            "endMs": 373740
+          },
+          {
+            "charStart": 144,
+            "charEnd": 153,
+            "startMs": 373920,
+            "endMs": 374500
+          },
+          {
+            "charStart": 154,
+            "charEnd": 164,
+            "startMs": 374600,
+            "endMs": 375080
+          },
+          {
+            "charStart": 165,
+            "charEnd": 168,
+            "startMs": 375160,
+            "endMs": 375220
+          },
+          {
+            "charStart": 169,
+            "charEnd": 176,
+            "startMs": 375280,
+            "endMs": 375700
+          },
+          {
+            "charStart": 177,
+            "charEnd": 180,
+            "startMs": 376960,
+            "endMs": 377100
+          },
+          {
+            "charStart": 181,
+            "charEnd": 191,
+            "startMs": 377200,
+            "endMs": 377740
+          },
+          {
+            "charStart": 192,
+            "charEnd": 194,
+            "startMs": 378540,
+            "endMs": 378620
+          },
+          {
+            "charStart": 195,
+            "charEnd": 202,
+            "startMs": 378740,
+            "endMs": 379040
+          },
+          {
+            "charStart": 203,
+            "charEnd": 212,
+            "startMs": 379160,
+            "endMs": 379660
+          },
+          {
+            "charStart": 213,
+            "charEnd": 215,
+            "startMs": 380400,
+            "endMs": 380440
+          },
+          {
+            "charStart": 216,
+            "charEnd": 220,
+            "startMs": 380580,
+            "endMs": 380820
+          },
+          {
+            "charStart": 221,
+            "charEnd": 225,
+            "startMs": 380940,
+            "endMs": 381160
+          },
+          {
+            "charStart": 226,
+            "charEnd": 229,
+            "startMs": 381960,
+            "endMs": 382040
+          },
+          {
+            "charStart": 230,
+            "charEnd": 237,
+            "startMs": 382140,
+            "endMs": 382640
+          },
+          {
+            "charStart": 238,
+            "charEnd": 242,
+            "startMs": 382700,
+            "endMs": 382960
+          },
+          {
+            "charStart": 243,
+            "charEnd": 244,
+            "startMs": 383040,
+            "endMs": 383041
+          },
+          {
+            "charStart": 245,
+            "charEnd": 256,
+            "startMs": 383140,
+            "endMs": 383780
+          },
+          {
+            "charStart": 257,
+            "charEnd": 260,
+            "startMs": 384480,
+            "endMs": 384560
+          },
+          {
+            "charStart": 261,
+            "charEnd": 267,
+            "startMs": 384660,
+            "endMs": 385040
+          },
+          {
+            "charStart": 268,
+            "charEnd": 273,
+            "startMs": 385120,
+            "endMs": 385400
+          },
+          {
+            "charStart": 274,
+            "charEnd": 277,
+            "startMs": 386860,
+            "endMs": 386940
+          },
+          {
+            "charStart": 278,
+            "charEnd": 283,
+            "startMs": 387040,
+            "endMs": 387340
+          },
+          {
+            "charStart": 284,
+            "charEnd": 289,
+            "startMs": 387400,
+            "endMs": 387560
+          },
+          {
+            "charStart": 290,
+            "charEnd": 292,
+            "startMs": 387640,
+            "endMs": 387680
+          },
+          {
+            "charStart": 293,
+            "charEnd": 296,
+            "startMs": 387860,
+            "endMs": 388120
+          },
+          {
+            "charStart": 297,
+            "charEnd": 300,
+            "startMs": 388280,
+            "endMs": 388420
+          },
+          {
+            "charStart": 301,
+            "charEnd": 304,
+            "startMs": 388500,
+            "endMs": 388760
+          },
+          {
+            "charStart": 305,
+            "charEnd": 313,
+            "startMs": 388820,
+            "endMs": 389300
+          },
+          {
+            "charStart": 314,
+            "charEnd": 320,
+            "startMs": 389420,
+            "endMs": 389700
+          },
+          {
+            "charStart": 321,
+            "charEnd": 328,
+            "startMs": 389800,
+            "endMs": 390280
+          },
+          {
+            "charStart": 329,
+            "charEnd": 332,
+            "startMs": 391260,
+            "endMs": 391400
+          },
+          {
+            "charStart": 333,
+            "charEnd": 337,
+            "startMs": 391500,
+            "endMs": 391820
+          },
+          {
+            "charStart": 338,
+            "charEnd": 341,
+            "startMs": 391920,
+            "endMs": 392060
+          },
+          {
+            "charStart": 342,
+            "charEnd": 348,
+            "startMs": 392160,
+            "endMs": 392480
+          },
+          {
+            "charStart": 349,
+            "charEnd": 356,
+            "startMs": 392540,
+            "endMs": 392840
+          },
+          {
+            "charStart": 357,
+            "charEnd": 363,
+            "startMs": 392940,
+            "endMs": 393240
+          },
+          {
+            "charStart": 364,
+            "charEnd": 367,
+            "startMs": 394180,
+            "endMs": 394280
+          },
+          {
+            "charStart": 368,
+            "charEnd": 374,
+            "startMs": 394360,
+            "endMs": 394820
+          },
+          {
+            "charStart": 375,
+            "charEnd": 378,
+            "startMs": 394940,
+            "endMs": 395120
+          },
+          {
+            "charStart": 379,
+            "charEnd": 382,
+            "startMs": 395720,
+            "endMs": 395880
+          },
+          {
+            "charStart": 383,
+            "charEnd": 386,
+            "startMs": 395960,
+            "endMs": 396040
+          },
+          {
+            "charStart": 387,
+            "charEnd": 392,
+            "startMs": 396120,
+            "endMs": 396540
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-27",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Peter got down very quietly off the wheelbarrow; and started running as fast as he could go, along a straight walk behind some black-currant bushes. Mr. McGregor caught sight of him at the corner, but Peter did not care. He slipped underneath the gate, and was safe at last in the wood outside the garden."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Peter got down very quietly off the wheelbarrow; and started running as fast as he could go, along a straight walk behind some black-currant bushes. Mr. McGregor caught sight of him at the corner, but Peter did not care. He slipped underneath the gate, and was safe at last in the wood outside the garden.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter51.png",
+          "alt": "Peter running toward safety beyond the garden gate."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 397360,
+        "endMs": 421100,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 5,
+            "startMs": 397460,
+            "endMs": 397820
+          },
+          {
+            "charStart": 6,
+            "charEnd": 9,
+            "startMs": 398280,
+            "endMs": 398460
+          },
+          {
+            "charStart": 10,
+            "charEnd": 14,
+            "startMs": 398580,
+            "endMs": 398840
+          },
+          {
+            "charStart": 15,
+            "charEnd": 19,
+            "startMs": 398960,
+            "endMs": 399200
+          },
+          {
+            "charStart": 20,
+            "charEnd": 27,
+            "startMs": 399320,
+            "endMs": 399900
+          },
+          {
+            "charStart": 28,
+            "charEnd": 31,
+            "startMs": 400200,
+            "endMs": 400340
+          },
+          {
+            "charStart": 32,
+            "charEnd": 35,
+            "startMs": 400480,
+            "endMs": 400540
+          },
+          {
+            "charStart": 36,
+            "charEnd": 48,
+            "startMs": 400640,
+            "endMs": 401260
+          },
+          {
+            "charStart": 49,
+            "charEnd": 52,
+            "startMs": 401920,
+            "endMs": 402000
+          },
+          {
+            "charStart": 53,
+            "charEnd": 60,
+            "startMs": 402120,
+            "endMs": 402560
+          },
+          {
+            "charStart": 61,
+            "charEnd": 68,
+            "startMs": 402660,
+            "endMs": 402960
+          },
+          {
+            "charStart": 69,
+            "charEnd": 71,
+            "startMs": 403040,
+            "endMs": 403120
+          },
+          {
+            "charStart": 72,
+            "charEnd": 76,
+            "startMs": 403200,
+            "endMs": 403500
+          },
+          {
+            "charStart": 77,
+            "charEnd": 79,
+            "startMs": 403600,
+            "endMs": 403660
+          },
+          {
+            "charStart": 80,
+            "charEnd": 82,
+            "startMs": 403740,
+            "endMs": 403760
+          },
+          {
+            "charStart": 83,
+            "charEnd": 88,
+            "startMs": 403880,
+            "endMs": 404020
+          },
+          {
+            "charStart": 89,
+            "charEnd": 92,
+            "startMs": 404080,
+            "endMs": 404160
+          },
+          {
+            "charStart": 93,
+            "charEnd": 98,
+            "startMs": 405040,
+            "endMs": 405480
+          },
+          {
+            "charStart": 99,
+            "charEnd": 100,
+            "startMs": 405720,
+            "endMs": 405721
+          },
+          {
+            "charStart": 101,
+            "charEnd": 109,
+            "startMs": 405920,
+            "endMs": 406340
+          },
+          {
+            "charStart": 110,
+            "charEnd": 114,
+            "startMs": 406480,
+            "endMs": 406760
+          },
+          {
+            "charStart": 115,
+            "charEnd": 121,
+            "startMs": 406880,
+            "endMs": 407480
+          },
+          {
+            "charStart": 122,
+            "charEnd": 126,
+            "startMs": 407640,
+            "endMs": 407780
+          },
+          {
+            "charStart": 127,
+            "charEnd": 140,
+            "startMs": 407840,
+            "endMs": 408540
+          },
+          {
+            "charStart": 141,
+            "charEnd": 148,
+            "startMs": 408640,
+            "endMs": 409080
+          },
+          {
+            "charStart": 149,
+            "charEnd": 152,
+            "startMs": 409780,
+            "endMs": 410060
+          },
+          {
+            "charStart": 153,
+            "charEnd": 161,
+            "startMs": 410120,
+            "endMs": 410560
+          },
+          {
+            "charStart": 162,
+            "charEnd": 168,
+            "startMs": 410680,
+            "endMs": 410880
+          },
+          {
+            "charStart": 169,
+            "charEnd": 174,
+            "startMs": 410980,
+            "endMs": 411200
+          },
+          {
+            "charStart": 175,
+            "charEnd": 177,
+            "startMs": 411260,
+            "endMs": 411300
+          },
+          {
+            "charStart": 178,
+            "charEnd": 181,
+            "startMs": 411380,
+            "endMs": 411460
+          },
+          {
+            "charStart": 182,
+            "charEnd": 184,
+            "startMs": 411540,
+            "endMs": 411600
+          },
+          {
+            "charStart": 185,
+            "charEnd": 188,
+            "startMs": 411660,
+            "endMs": 411720
+          },
+          {
+            "charStart": 189,
+            "charEnd": 196,
+            "startMs": 411780,
+            "endMs": 412120
+          },
+          {
+            "charStart": 197,
+            "charEnd": 200,
+            "startMs": 412720,
+            "endMs": 412840
+          },
+          {
+            "charStart": 201,
+            "charEnd": 206,
+            "startMs": 412980,
+            "endMs": 413300
+          },
+          {
+            "charStart": 207,
+            "charEnd": 210,
+            "startMs": 413400,
+            "endMs": 413540
+          },
+          {
+            "charStart": 211,
+            "charEnd": 214,
+            "startMs": 413660,
+            "endMs": 413880
+          },
+          {
+            "charStart": 215,
+            "charEnd": 220,
+            "startMs": 414000,
+            "endMs": 414300
+          },
+          {
+            "charStart": 221,
+            "charEnd": 223,
+            "startMs": 414920,
+            "endMs": 414960
+          },
+          {
+            "charStart": 224,
+            "charEnd": 231,
+            "startMs": 415120,
+            "endMs": 415500
+          },
+          {
+            "charStart": 232,
+            "charEnd": 242,
+            "startMs": 415760,
+            "endMs": 416220
+          },
+          {
+            "charStart": 243,
+            "charEnd": 246,
+            "startMs": 416280,
+            "endMs": 416340
+          },
+          {
+            "charStart": 247,
+            "charEnd": 252,
+            "startMs": 416420,
+            "endMs": 416720
+          },
+          {
+            "charStart": 253,
+            "charEnd": 256,
+            "startMs": 417300,
+            "endMs": 417360
+          },
+          {
+            "charStart": 257,
+            "charEnd": 260,
+            "startMs": 417440,
+            "endMs": 417580
+          },
+          {
+            "charStart": 261,
+            "charEnd": 265,
+            "startMs": 417720,
+            "endMs": 418080
+          },
+          {
+            "charStart": 266,
+            "charEnd": 268,
+            "startMs": 418340,
+            "endMs": 418440
+          },
+          {
+            "charStart": 269,
+            "charEnd": 273,
+            "startMs": 418580,
+            "endMs": 418980
+          },
+          {
+            "charStart": 274,
+            "charEnd": 276,
+            "startMs": 419080,
+            "endMs": 419120
+          },
+          {
+            "charStart": 277,
+            "charEnd": 280,
+            "startMs": 419180,
+            "endMs": 419240
+          },
+          {
+            "charStart": 281,
+            "charEnd": 285,
+            "startMs": 419320,
+            "endMs": 419580
+          },
+          {
+            "charStart": 286,
+            "charEnd": 293,
+            "startMs": 419880,
+            "endMs": 420460
+          },
+          {
+            "charStart": 294,
+            "charEnd": 297,
+            "startMs": 420500,
+            "endMs": 420560
+          },
+          {
+            "charStart": 298,
+            "charEnd": 305,
+            "startMs": 420620,
+            "endMs": 421000
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-28",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Mr. McGregor hung up the little jacket and the shoes for a scare-crow to frighten the blackbirds."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Mr. McGregor hung up the little jacket and the shoes for a scare-crow to frighten the blackbirds.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter52.png",
+          "alt": "Peter’s jacket and shoes hung as a scarecrow."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 422260,
+        "endMs": 428680,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 422360,
+            "endMs": 422700
+          },
+          {
+            "charStart": 4,
+            "charEnd": 12,
+            "startMs": 422760,
+            "endMs": 423300
+          },
+          {
+            "charStart": 13,
+            "charEnd": 17,
+            "startMs": 423460,
+            "endMs": 423620
+          },
+          {
+            "charStart": 18,
+            "charEnd": 20,
+            "startMs": 423720,
+            "endMs": 423800
+          },
+          {
+            "charStart": 21,
+            "charEnd": 24,
+            "startMs": 423900,
+            "endMs": 423960
+          },
+          {
+            "charStart": 25,
+            "charEnd": 31,
+            "startMs": 424040,
+            "endMs": 424240
+          },
+          {
+            "charStart": 32,
+            "charEnd": 38,
+            "startMs": 424320,
+            "endMs": 424780
+          },
+          {
+            "charStart": 39,
+            "charEnd": 42,
+            "startMs": 424840,
+            "endMs": 424940
+          },
+          {
+            "charStart": 43,
+            "charEnd": 46,
+            "startMs": 424980,
+            "endMs": 425020
+          },
+          {
+            "charStart": 47,
+            "charEnd": 52,
+            "startMs": 425060,
+            "endMs": 425420
+          },
+          {
+            "charStart": 53,
+            "charEnd": 56,
+            "startMs": 425500,
+            "endMs": 425620
+          },
+          {
+            "charStart": 57,
+            "charEnd": 58,
+            "startMs": 425700,
+            "endMs": 425701
+          },
+          {
+            "charStart": 59,
+            "charEnd": 69,
+            "startMs": 425800,
+            "endMs": 426440
+          },
+          {
+            "charStart": 70,
+            "charEnd": 72,
+            "startMs": 427140,
+            "endMs": 427180
+          },
+          {
+            "charStart": 73,
+            "charEnd": 81,
+            "startMs": 427280,
+            "endMs": 427680
+          },
+          {
+            "charStart": 82,
+            "charEnd": 85,
+            "startMs": 427760,
+            "endMs": 427820
+          },
+          {
+            "charStart": 86,
+            "charEnd": 97,
+            "startMs": 427860,
+            "endMs": 428580
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-29",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Peter never stopped running or looked behind him till he got home to the big fir-tree."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "Peter never stopped running or looked behind him till he got home to the big fir-tree.",
+      "background": "paper",
+      "color": "ink",
+      "layout": "prose",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 429820,
+        "endMs": 435000,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 5,
+            "startMs": 429920,
+            "endMs": 430280
+          },
+          {
+            "charStart": 6,
+            "charEnd": 11,
+            "startMs": 430440,
+            "endMs": 430680
+          },
+          {
+            "charStart": 12,
+            "charEnd": 19,
+            "startMs": 430800,
+            "endMs": 431160
+          },
+          {
+            "charStart": 20,
+            "charEnd": 27,
+            "startMs": 431260,
+            "endMs": 431580
+          },
+          {
+            "charStart": 28,
+            "charEnd": 30,
+            "startMs": 431660,
+            "endMs": 431720
+          },
+          {
+            "charStart": 31,
+            "charEnd": 37,
+            "startMs": 431800,
+            "endMs": 432000
+          },
+          {
+            "charStart": 38,
+            "charEnd": 44,
+            "startMs": 432040,
+            "endMs": 432500
+          },
+          {
+            "charStart": 45,
+            "charEnd": 48,
+            "startMs": 432580,
+            "endMs": 432700
+          },
+          {
+            "charStart": 49,
+            "charEnd": 53,
+            "startMs": 432820,
+            "endMs": 432960
+          },
+          {
+            "charStart": 54,
+            "charEnd": 56,
+            "startMs": 433020,
+            "endMs": 433060
+          },
+          {
+            "charStart": 57,
+            "charEnd": 60,
+            "startMs": 433140,
+            "endMs": 433300
+          },
+          {
+            "charStart": 61,
+            "charEnd": 65,
+            "startMs": 433420,
+            "endMs": 433640
+          },
+          {
+            "charStart": 66,
+            "charEnd": 68,
+            "startMs": 433760,
+            "endMs": 433800
+          },
+          {
+            "charStart": 69,
+            "charEnd": 72,
+            "startMs": 433880,
+            "endMs": 433940
+          },
+          {
+            "charStart": 73,
+            "charEnd": 76,
+            "startMs": 434040,
+            "endMs": 434200
+          },
+          {
+            "charStart": 77,
+            "charEnd": 86,
+            "startMs": 434300,
+            "endMs": 434900
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-30",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "He was so tired that he flopped down upon the nice soft sand on the floor of the rabbit-hole and shut his eyes. His mother was busy cooking; she wondered what he had done with his clothes. It was the second little jacket and pair of shoes that Peter had lost in a fortnight!"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "He was so tired that he flopped down upon the nice soft sand on the floor of the rabbit-hole and shut his eyes. His mother was busy cooking; she wondered what he had done with his clothes. It was the second little jacket and pair of shoes that Peter had lost in a fortnight!",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter55.png",
+          "alt": "Peter returning home exhausted to the rabbit hole."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "audio": {
+        "trackId": "story",
+        "startMs": 436120,
+        "endMs": 458020,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 2,
+            "startMs": 436220,
+            "endMs": 436260
+          },
+          {
+            "charStart": 3,
+            "charEnd": 6,
+            "startMs": 436400,
+            "endMs": 436560
+          },
+          {
+            "charStart": 7,
+            "charEnd": 9,
+            "startMs": 436740,
+            "endMs": 436840
+          },
+          {
+            "charStart": 10,
+            "charEnd": 15,
+            "startMs": 437080,
+            "endMs": 437560
+          },
+          {
+            "charStart": 16,
+            "charEnd": 20,
+            "startMs": 438120,
+            "endMs": 438240
+          },
+          {
+            "charStart": 21,
+            "charEnd": 23,
+            "startMs": 438320,
+            "endMs": 438360
+          },
+          {
+            "charStart": 24,
+            "charEnd": 31,
+            "startMs": 438480,
+            "endMs": 438960
+          },
+          {
+            "charStart": 32,
+            "charEnd": 36,
+            "startMs": 439060,
+            "endMs": 439340
+          },
+          {
+            "charStart": 37,
+            "charEnd": 41,
+            "startMs": 439440,
+            "endMs": 439740
+          },
+          {
+            "charStart": 42,
+            "charEnd": 45,
+            "startMs": 439820,
+            "endMs": 439880
+          },
+          {
+            "charStart": 46,
+            "charEnd": 50,
+            "startMs": 440020,
+            "endMs": 440400
+          },
+          {
+            "charStart": 51,
+            "charEnd": 55,
+            "startMs": 440500,
+            "endMs": 440840
+          },
+          {
+            "charStart": 56,
+            "charEnd": 60,
+            "startMs": 440940,
+            "endMs": 441300
+          },
+          {
+            "charStart": 61,
+            "charEnd": 63,
+            "startMs": 441380,
+            "endMs": 441420
+          },
+          {
+            "charStart": 64,
+            "charEnd": 67,
+            "startMs": 441480,
+            "endMs": 441540
+          },
+          {
+            "charStart": 68,
+            "charEnd": 73,
+            "startMs": 441620,
+            "endMs": 441980
+          },
+          {
+            "charStart": 74,
+            "charEnd": 76,
+            "startMs": 442100,
+            "endMs": 442140
+          },
+          {
+            "charStart": 77,
+            "charEnd": 80,
+            "startMs": 442220,
+            "endMs": 442280
+          },
+          {
+            "charStart": 81,
+            "charEnd": 92,
+            "startMs": 442380,
+            "endMs": 443060
+          },
+          {
+            "charStart": 93,
+            "charEnd": 96,
+            "startMs": 443760,
+            "endMs": 443840
+          },
+          {
+            "charStart": 97,
+            "charEnd": 101,
+            "startMs": 443960,
+            "endMs": 444180
+          },
+          {
+            "charStart": 102,
+            "charEnd": 105,
+            "startMs": 444260,
+            "endMs": 444400
+          },
+          {
+            "charStart": 106,
+            "charEnd": 111,
+            "startMs": 444540,
+            "endMs": 444960
+          },
+          {
+            "charStart": 112,
+            "charEnd": 115,
+            "startMs": 446040,
+            "endMs": 446180
+          },
+          {
+            "charStart": 116,
+            "charEnd": 122,
+            "startMs": 446280,
+            "endMs": 446640
+          },
+          {
+            "charStart": 123,
+            "charEnd": 126,
+            "startMs": 446800,
+            "endMs": 446940
+          },
+          {
+            "charStart": 127,
+            "charEnd": 131,
+            "startMs": 447040,
+            "endMs": 447280
+          },
+          {
+            "charStart": 132,
+            "charEnd": 140,
+            "startMs": 447420,
+            "endMs": 447840
+          },
+          {
+            "charStart": 141,
+            "charEnd": 144,
+            "startMs": 448760,
+            "endMs": 448860
+          },
+          {
+            "charStart": 145,
+            "charEnd": 153,
+            "startMs": 449020,
+            "endMs": 449440
+          },
+          {
+            "charStart": 154,
+            "charEnd": 158,
+            "startMs": 449520,
+            "endMs": 449640
+          },
+          {
+            "charStart": 159,
+            "charEnd": 161,
+            "startMs": 449720,
+            "endMs": 449760
+          },
+          {
+            "charStart": 162,
+            "charEnd": 165,
+            "startMs": 449860,
+            "endMs": 449980
+          },
+          {
+            "charStart": 166,
+            "charEnd": 170,
+            "startMs": 450080,
+            "endMs": 450260
+          },
+          {
+            "charStart": 171,
+            "charEnd": 175,
+            "startMs": 450320,
+            "endMs": 450440
+          },
+          {
+            "charStart": 176,
+            "charEnd": 179,
+            "startMs": 450500,
+            "endMs": 450600
+          },
+          {
+            "charStart": 180,
+            "charEnd": 188,
+            "startMs": 450700,
+            "endMs": 451320
+          },
+          {
+            "charStart": 189,
+            "charEnd": 191,
+            "startMs": 452120,
+            "endMs": 452180
+          },
+          {
+            "charStart": 192,
+            "charEnd": 195,
+            "startMs": 452260,
+            "endMs": 452440
+          },
+          {
+            "charStart": 196,
+            "charEnd": 199,
+            "startMs": 452540,
+            "endMs": 452600
+          },
+          {
+            "charStart": 200,
+            "charEnd": 206,
+            "startMs": 452820,
+            "endMs": 453200
+          },
+          {
+            "charStart": 207,
+            "charEnd": 213,
+            "startMs": 453360,
+            "endMs": 453600
+          },
+          {
+            "charStart": 214,
+            "charEnd": 220,
+            "startMs": 453720,
+            "endMs": 454140
+          },
+          {
+            "charStart": 221,
+            "charEnd": 224,
+            "startMs": 454200,
+            "endMs": 454280
+          },
+          {
+            "charStart": 225,
+            "charEnd": 229,
+            "startMs": 454340,
+            "endMs": 454540
+          },
+          {
+            "charStart": 230,
+            "charEnd": 232,
+            "startMs": 454600,
+            "endMs": 454680
+          },
+          {
+            "charStart": 233,
+            "charEnd": 238,
+            "startMs": 454780,
+            "endMs": 455260
+          },
+          {
+            "charStart": 239,
+            "charEnd": 243,
+            "startMs": 455840,
+            "endMs": 455940
+          },
+          {
+            "charStart": 244,
+            "charEnd": 249,
+            "startMs": 456040,
+            "endMs": 456300
+          },
+          {
+            "charStart": 250,
+            "charEnd": 253,
+            "startMs": 456400,
+            "endMs": 456500
+          },
+          {
+            "charStart": 254,
+            "charEnd": 258,
+            "startMs": 456600,
+            "endMs": 456920
+          },
+          {
+            "charStart": 259,
+            "charEnd": 261,
+            "startMs": 457000,
+            "endMs": 457060
+          },
+          {
+            "charStart": 262,
+            "charEnd": 263,
+            "startMs": 457120,
+            "endMs": 457121
+          },
+          {
+            "charStart": 264,
+            "charEnd": 274,
+            "startMs": 457220,
+            "endMs": 457920
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-31",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "I am sorry to say that Peter was not very well during the evening."
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "I am sorry to say that Peter was not very well during the evening.",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter57.png",
+          "alt": "Peter tucked into bed while his mother tends him."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 459420,
+        "endMs": 463900,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 1,
+            "startMs": 459520,
+            "endMs": 459521
+          },
+          {
+            "charStart": 2,
+            "charEnd": 4,
+            "startMs": 459600,
+            "endMs": 459680
+          },
+          {
+            "charStart": 5,
+            "charEnd": 10,
+            "startMs": 459860,
+            "endMs": 460180
+          },
+          {
+            "charStart": 11,
+            "charEnd": 13,
+            "startMs": 460300,
+            "endMs": 460360
+          },
+          {
+            "charStart": 14,
+            "charEnd": 17,
+            "startMs": 460500,
+            "endMs": 460760
+          },
+          {
+            "charStart": 18,
+            "charEnd": 22,
+            "startMs": 460900,
+            "endMs": 461020
+          },
+          {
+            "charStart": 23,
+            "charEnd": 28,
+            "startMs": 461140,
+            "endMs": 461420
+          },
+          {
+            "charStart": 29,
+            "charEnd": 32,
+            "startMs": 461500,
+            "endMs": 461660
+          },
+          {
+            "charStart": 33,
+            "charEnd": 36,
+            "startMs": 461780,
+            "endMs": 461980
+          },
+          {
+            "charStart": 37,
+            "charEnd": 41,
+            "startMs": 462100,
+            "endMs": 462340
+          },
+          {
+            "charStart": 42,
+            "charEnd": 46,
+            "startMs": 462480,
+            "endMs": 462760
+          },
+          {
+            "charStart": 47,
+            "charEnd": 53,
+            "startMs": 462880,
+            "endMs": 463140
+          },
+          {
+            "charStart": 54,
+            "charEnd": 57,
+            "startMs": 463200,
+            "endMs": 463280
+          },
+          {
+            "charStart": 58,
+            "charEnd": 66,
+            "startMs": 463440,
+            "endMs": 463800
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-32",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "His mother put him to bed, and made some camomile tea; and she gave a dose of it to Peter!"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "His mother put him to bed, and made some camomile tea; and she gave a dose of it to Peter!",
+      "background": "paper",
+      "color": "ink",
+      "layout": "prose",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 464540,
+        "endMs": 470700,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 464640,
+            "endMs": 464760
+          },
+          {
+            "charStart": 4,
+            "charEnd": 10,
+            "startMs": 464860,
+            "endMs": 465120
+          },
+          {
+            "charStart": 11,
+            "charEnd": 14,
+            "startMs": 465280,
+            "endMs": 465420
+          },
+          {
+            "charStart": 15,
+            "charEnd": 18,
+            "startMs": 465480,
+            "endMs": 465560
+          },
+          {
+            "charStart": 19,
+            "charEnd": 21,
+            "startMs": 465640,
+            "endMs": 465700
+          },
+          {
+            "charStart": 22,
+            "charEnd": 26,
+            "startMs": 465780,
+            "endMs": 466100
+          },
+          {
+            "charStart": 27,
+            "charEnd": 30,
+            "startMs": 466200,
+            "endMs": 466280
+          },
+          {
+            "charStart": 31,
+            "charEnd": 35,
+            "startMs": 466360,
+            "endMs": 466560
+          },
+          {
+            "charStart": 36,
+            "charEnd": 40,
+            "startMs": 466640,
+            "endMs": 466780
+          },
+          {
+            "charStart": 41,
+            "charEnd": 49,
+            "startMs": 466840,
+            "endMs": 467460
+          },
+          {
+            "charStart": 50,
+            "charEnd": 54,
+            "startMs": 467560,
+            "endMs": 467820
+          },
+          {
+            "charStart": 55,
+            "charEnd": 58,
+            "startMs": 468720,
+            "endMs": 468800
+          },
+          {
+            "charStart": 59,
+            "charEnd": 62,
+            "startMs": 468860,
+            "endMs": 468920
+          },
+          {
+            "charStart": 63,
+            "charEnd": 67,
+            "startMs": 469060,
+            "endMs": 469300
+          },
+          {
+            "charStart": 68,
+            "charEnd": 69,
+            "startMs": 469340,
+            "endMs": 469341
+          },
+          {
+            "charStart": 70,
+            "charEnd": 74,
+            "startMs": 469460,
+            "endMs": 469700
+          },
+          {
+            "charStart": 75,
+            "charEnd": 77,
+            "startMs": 469760,
+            "endMs": 469820
+          },
+          {
+            "charStart": 78,
+            "charEnd": 80,
+            "startMs": 469880,
+            "endMs": 469960
+          },
+          {
+            "charStart": 81,
+            "charEnd": 83,
+            "startMs": 470100,
+            "endMs": 470160
+          },
+          {
+            "charStart": 84,
+            "charEnd": 90,
+            "startMs": 470280,
+            "endMs": 470600
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-33",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "'One table-spoonful to be taken at bed-time.'"
+            }
+          ],
+          "size": "lg"
+        }
+      ],
+      "narrationText": "'One table-spoonful to be taken at bed-time.'",
+      "background": "paper",
+      "color": "ink",
+      "layout": "prose",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 470720,
+        "endMs": 475020,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 4,
+            "startMs": 470820,
+            "endMs": 472100
+          },
+          {
+            "charStart": 5,
+            "charEnd": 19,
+            "startMs": 472200,
+            "endMs": 473200
+          },
+          {
+            "charStart": 20,
+            "charEnd": 22,
+            "startMs": 473320,
+            "endMs": 473380
+          },
+          {
+            "charStart": 23,
+            "charEnd": 25,
+            "startMs": 473440,
+            "endMs": 473500
+          },
+          {
+            "charStart": 26,
+            "charEnd": 31,
+            "startMs": 473620,
+            "endMs": 473920
+          },
+          {
+            "charStart": 32,
+            "charEnd": 34,
+            "startMs": 474000,
+            "endMs": 474080
+          },
+          {
+            "charStart": 35,
+            "charEnd": 45,
+            "startMs": 474140,
+            "endMs": 474920
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-34",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "But Flopsy, Mopsy, and Cotton-tail had bread and milk and blackberries for supper."
+            }
+          ],
+          "size": "lg"
+        },
+        {
+          "kind": "heading",
+          "content": [
+            {
+              "type": "text",
+              "text": "THE END"
+            }
+          ],
+          "size": "large",
+          "align": "center"
+        }
+      ],
+      "narrationText": "But Flopsy, Mopsy, and Cotton-tail had bread and milk and blackberries for supper.\n\nTHE END",
+      "media": [
+        {
+          "type": "image",
+          "role": "illustration",
+          "src": "/peter58.png",
+          "alt": "Flopsy, Mopsy, and Cotton-tail eating their supper."
+        }
+      ],
+      "background": "paper",
+      "color": "ink",
+      "layout": "illustrated",
+      "textAlign": "left",
+      "verticalAlign": "center",
+      "audio": {
+        "trackId": "story",
+        "startMs": 476220,
+        "endMs": 505956,
+        "confidence": 1.0,
+        "status": "aligned",
+        "wordTimings": [
+          {
+            "charStart": 0,
+            "charEnd": 3,
+            "startMs": 476320,
+            "endMs": 476460
+          },
+          {
+            "charStart": 4,
+            "charEnd": 11,
+            "startMs": 476580,
+            "endMs": 477080
+          },
+          {
+            "charStart": 12,
+            "charEnd": 18,
+            "startMs": 477680,
+            "endMs": 478080
+          },
+          {
+            "charStart": 19,
+            "charEnd": 22,
+            "startMs": 478600,
+            "endMs": 478680
+          },
+          {
+            "charStart": 23,
+            "charEnd": 34,
+            "startMs": 478800,
+            "endMs": 479540
+          },
+          {
+            "charStart": 35,
+            "charEnd": 38,
+            "startMs": 480240,
+            "endMs": 480420
+          },
+          {
+            "charStart": 39,
+            "charEnd": 44,
+            "startMs": 480520,
+            "endMs": 480900
+          },
+          {
+            "charStart": 45,
+            "charEnd": 48,
+            "startMs": 481160,
+            "endMs": 481260
+          },
+          {
+            "charStart": 49,
+            "charEnd": 53,
+            "startMs": 481360,
+            "endMs": 481700
+          },
+          {
+            "charStart": 54,
+            "charEnd": 57,
+            "startMs": 482040,
+            "endMs": 482120
+          },
+          {
+            "charStart": 58,
+            "charEnd": 70,
+            "startMs": 482200,
+            "endMs": 483040
+          },
+          {
+            "charStart": 71,
+            "charEnd": 74,
+            "startMs": 483420,
+            "endMs": 483540
+          },
+          {
+            "charStart": 75,
+            "charEnd": 82,
+            "startMs": 483660,
+            "endMs": 484000
+          },
+          {
+            "charStart": 84,
+            "charEnd": 87,
+            "startMs": 489120,
+            "endMs": 489200
+          },
+          {
+            "charStart": 88,
+            "charEnd": 91,
+            "startMs": 500080,
+            "endMs": 505940
+          }
+        ]
+      }
+    }
+  ]
+}

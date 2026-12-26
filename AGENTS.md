@@ -102,11 +102,11 @@ audioTracks: [
 
 `src` must start with `/`. Do not add a second track. Do not trim, split, or rename the audio beyond removing spaces.
 
-**7. Test.** Add `src/book.test.ts`, modelled on `apps/jemima-puddle-duck/src/book.test.ts`. Assert the page count, a sentence from a middle page, `THE END` on the last page, a non-empty alt on every image, the cover `src`, the `credits` object, and the single audio track. Also read `public/generated/book.json` when present and assert that some page has `audio`. Resolve that path with `fileURLToPath` and check `existsSync` before reading so tests pass on fresh clones and in CI where `public/generated/` is absent (do not use a blanket `try/catch` around `new URL(..., import.meta.url)`, which throws under Vitest's jsdom and hides errors).
+**7. Test.** Add `src/book.test.ts`, modelled on `apps/jemima-puddle-duck/src/book.test.ts`. Assert the page count, a sentence from a middle page, `THE END` on the last page, a non-empty alt on every image, the cover `src`, the `credits` object, and the single audio track. Also read `public/generated/book.json` and assert that some page has `audio`. Resolve that path with `fileURLToPath` (do not use a blanket `try/catch` around `new URL(..., import.meta.url)`, which throws under Vitest's jsdom and hides errors).
 
 **8. Align.** `npm run prepare-book -- <story-id>` compiles and aligns. The aligner venv is expected to exist already (`tools/audio-aligner/.venv`, set up in `README.md`). FFmpeg must be on `PATH`. If the command reports that the venv is missing, or that FFmpeg is missing, stop. Do not create the venv or install Python packages or FFmpeg. If model download fails, stop and report that; a Hugging Face token may be required.
 
-The aligner prints a line like `story: aligned 37/37 pages (0 low confidence)`. If any page is low confidence, stop and report that line and the page ids. Leave the generated files in place. Do not trim the MP3 and do not run again with `--force` hoping for a different result.
+The aligner prints a line like `story: aligned 37/37 pages (0 low confidence)`. If any page is low confidence, stop and report that line and the page ids. Leave the generated files in place. `public/generated/book.json` is committed with the story. If that file already exists, pass `--force` to replace it. Do not trim the MP3 and do not run again with `--force` hoping for a different result.
 
 If the task itself says the recording has a spoken intro, outro, or more than one tale, stop before this step and report that.
 
@@ -122,13 +122,13 @@ npm run build --workspace @story-engine/<story-id>
 
 Do not run `npm run dev` to check the story. It serves until interrupted. The build output is `apps/<story-id>/dist/`.
 
-`public/generated/` is gitignored. The MP3, the PNGs, and `glossary/dictionary.json` stay in the working tree.
+`public/generated/book.source.json` and `public/generated/recordings.json` are gitignored. The MP3, the PNGs, `public/generated/book.json`, and `glossary/dictionary.json` stay in the working tree.
 
 ## Report
 
 Leave the changes uncommitted. Report:
 
-- the story id and the files added
+- the story id and the files added, including `public/generated/book.json`
 - the source folder, and the Gutenberg zip and MP3 URLs when those files were downloaded
 - the page count and illustration count
 - pages deleted as front matter, plates restored after import, images moved, and the cover chosen

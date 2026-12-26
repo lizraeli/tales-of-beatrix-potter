@@ -1,4 +1,12 @@
-import { compileBook, validateBookManifest } from '@story-engine/book-schema';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  assertValidBookManifest,
+  compileBook,
+  validateBookManifest,
+} from '@story-engine/book-schema';
 import { describe, expect, it } from 'vitest';
 
 import bookDefinition from './book';
@@ -29,5 +37,17 @@ describe('Tom Kitten book', () => {
     expect(manifest.opening?.media?.src).toBe('/tom04.png');
     expect(manifest.pages[0]?.media?.[0]?.src).toBe('/tom11.png');
     expect(manifest.pages[4]?.media?.[0]?.src).toBe('/tom15.png');
+  });
+
+  it('reads generated aligned narration', async () => {
+    const bookJsonPath = path.join(
+      path.dirname(fileURLToPath(import.meta.url)),
+      '../public/generated/book.json',
+    );
+    const raw = await readFile(bookJsonPath, 'utf8');
+
+    const prepared: unknown = JSON.parse(raw);
+    assertValidBookManifest(prepared);
+    expect(prepared.pages.some((page) => page.audio !== undefined)).toBe(true);
   });
 });
