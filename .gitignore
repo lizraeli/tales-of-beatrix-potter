@@ -13,7 +13,8 @@ __pycache__/
 
 # Generated book artifacts
 *.source.json
-apps/*/public/generated/
+apps/*/public/generated/*
+!apps/*/public/generated/book.json
 apps/gallery/public/library.json
 examples/*/book.json
 examples/*/audio/*.mp3

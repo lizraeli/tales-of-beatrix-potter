@@ -263,7 +263,7 @@ npm run book:compile -- apps/my-story/src/book.ts \
 
 Then write `public/generated/recordings.json` by hand (format in `tools/audio-aligner/README.md`) and run `npm run align -- my-story`. `prepare-book` does not work for these books, because it runs `compile` first.
 
-The narration MP3s are committed. The generated manifests (`public/generated/`) are gitignored, so a fresh clone has no word timings until `align` runs. Keep them locally or produce them in the deploy pipeline.
+The narration MP3s and each story’s `public/generated/book.json` are committed. `book.source.json` and `recordings.json` stay gitignored; compile can recreate them. A fresh clone already has word timings. After a page-text edit, run `npm run prepare-book -- <story> --force` and commit the updated `book.json`.
 
 ## Adding a new book
 
@@ -316,7 +316,7 @@ Run `npm install` afterwards so `package-lock.json` picks up the new workspace.
 
 `vite.config.mjs` only calls `storyAppConfig()` from `scripts/vite-story.mjs`, which sets the Vite `base` to `/<folder-name>/` so the story can sit next to the gallery. `src/style.css` holds the story's typography and theme: set `--story-*` colour and font variables on `#app`, and page-transition variables (`--story-page-transition-*`) on `:root`. Layout for illustrated pages comes from the engine via `layout: 'illustrated'` in `book.ts`; see `packages/browser-engine/README.md` for the full list of variables.
 
-**4. Add narration** (optional) — add an MP3 under `public/audio/`, add `audioTracks` to `book.ts`, then compile and align as above (`npm run prepare-book -- my-story` does both). Without `generated/book.json` the reader shows the book as text only.
+**4. Add narration** (optional) — add an MP3 under `public/audio/`, add `audioTracks` to `book.ts`, then compile and align as above (`npm run prepare-book -- my-story` does both). Commit the resulting `public/generated/book.json`. Without that file the reader shows the book as text only.
 
 **5. Glossary** (optional) — `npm run generate-glossary -- my-story` adds that story’s uncommon words to `glossary/dictionary.json`. See Story commands above.
 

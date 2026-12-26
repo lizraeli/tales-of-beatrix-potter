@@ -1,4 +1,6 @@
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import {
   assertValidBookManifest,
@@ -39,16 +41,12 @@ describe('Peter Rabbit book', () => {
     ]);
   });
 
-  it('accepts generated aligned narration when present', async () => {
-    let raw: string;
-    try {
-      raw = await readFile(
-        new URL('../public/generated/book.json', import.meta.url),
-        'utf8',
-      );
-    } catch {
-      return;
-    }
+  it('reads generated aligned narration', async () => {
+    const bookJsonPath = path.join(
+      path.dirname(fileURLToPath(import.meta.url)),
+      '../public/generated/book.json',
+    );
+    const raw = await readFile(bookJsonPath, 'utf8');
 
     const prepared: unknown = JSON.parse(raw);
     assertValidBookManifest(prepared);
