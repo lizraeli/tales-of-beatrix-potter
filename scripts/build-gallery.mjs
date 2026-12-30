@@ -32,12 +32,22 @@ function run(command, args) {
   });
 }
 
+let code = await run('npm', [
+  'run',
+  'build',
+  '--workspace',
+  '@story-engine/book-schema',
+]);
+if (code !== 0) {
+  process.exit(code);
+}
+
 const { outPath, catalog } = await writeLibraryCatalog();
 process.stdout.write(
   `Catalog: ${catalog.stories.length} stories → ${path.relative(repoRoot, outPath)}\n`,
 );
 
-let code = await run('npm', [
+code = await run('npm', [
   'run',
   'build',
   '--workspace',
