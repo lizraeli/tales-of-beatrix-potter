@@ -199,7 +199,19 @@ export function findGlossarySpans({
     }
   }
 
-  return preferLongerSpans(candidates);
+  return firstSpanPerWord(preferLongerSpans(candidates));
+}
+
+function firstSpanPerWord(spans: readonly GlossarySpan[]): GlossarySpan[] {
+  const seen = new Set<string>();
+  return spans.filter((span) => {
+    const key = glossaryWordKey(span.word);
+    if (seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  });
 }
 
 function readStoryIds({

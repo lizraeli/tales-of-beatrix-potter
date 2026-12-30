@@ -46,9 +46,9 @@ unless auto-advance is enabled. The screen stays awake during that wait. Audio
 tracks shared by many pages reuse the same browser audio element.
 
 Pass `glossary` (a validated `Glossary` from `@story-engine/book-schema`) to
-underline matched words and phrases on each page. Tapping an underlined span
-opens a popover with its definition without pausing narration or turning the
-page.
+underline the first match of each word or phrase on each page. Tapping an
+underlined span opens a popover with its definition without pausing narration
+or turning the page.
 
 ## Styling
 

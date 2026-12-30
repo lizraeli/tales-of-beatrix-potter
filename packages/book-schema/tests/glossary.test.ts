@@ -210,7 +210,7 @@ describe('findGlossarySpans', () => {
     ]);
   });
 
-  it('matches a capitalized word and prefers the longer overlapping phrase', () => {
+  it('matches a capitalized word, prefers the longer overlapping phrase, and keeps only the first match of each word', () => {
     const page =
       'Presently he ran into a gooseberry net. Later, presently, he stopped.';
     const spans = findGlossarySpans({
@@ -225,9 +225,25 @@ describe('findGlossarySpans', () => {
     expect(spans.map((span) => page.slice(span.start, span.end))).toEqual([
       'Presently',
       'gooseberry net',
-      'presently',
     ]);
     expect(spans[0]?.definition).toBe('Soon.');
+  });
+
+  it('underlines the next occurrence when the first is inside a longer phrase', () => {
+    const page = 'a gooseberry net and a net';
+    const spans = findGlossarySpans({
+      pageText: page,
+      glossary: glossary([
+        glossaryEntry('net'),
+        glossaryEntry('gooseberry net'),
+      ]),
+    });
+
+    expect(spans.map((span) => page.slice(span.start, span.end))).toEqual([
+      'gooseberry net',
+      'net',
+    ]);
+    expect(spans[1]?.start).toBe(page.lastIndexOf('net'));
   });
 
   it('underlines lippity—lippity as one span', () => {
